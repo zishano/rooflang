@@ -1,0 +1,11 @@
+--- P19/programs/models/kimi_k3/hybrid.py
++++ P23/programs/models/kimi_k3/hybrid.py
+@@ -115,7 +115,7 @@
+     logits_copies = [logits]
+     # Edge column distribution is enabled for the single-stage layout.
+     # PP boundaries retain the original full edge operators and placement.
+-    if T > 1 and config.pp == 1:
++    if T > 1:
+         emb_prev, embedding_copies, emb_next = g.split_kernel(embedding_column_split, emb, T)
+         for comm in (*emb_prev.values(), *emb_next.values()):
+             comm.layer_id = 0

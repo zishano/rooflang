@@ -1,0 +1,5 @@
+20f8fbf9c49e92a6ecfd6748df2fbc5dadb1e703e7b4b9b31717316414c63295  /workspace/artifacts/candidates/B2/programs/models/kimi_k3/hybrid.py
+6150cd04174257a6d799e6915b9d08a8e3dbe49fbc5d31fb3ddeb4e29f91ee9d  /workspace/artifacts/candidates/B2/programs/models/kimi_k3/hybrid_optimizations/__init__.py
+8d00d11185f41f16f5fd495b7654b9b4f9f60c084027b52f06bb869f4a4b623f  /workspace/artifacts/candidates/B2/programs/models/kimi_k3/hybrid_optimizations/embedding_shard.py
+e065f788ec76054e9dd75988e3936657cfed64649d4866d8f14c7504481d1646  /workspace/artifacts/candidates/B2/programs/models/kimi_k3/hybrid_optimizations/local_fusion.py
+65e1a7118fe1721e15b1dc8a51ac7c954a07ab0745adcf04356da4ce4834b939  /workspace/artifacts/candidates/B2/programs/experiments/kimi_k3_v3_report.py

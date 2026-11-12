@@ -1,0 +1,16 @@
+--- a/programs/models/kimi_k3/hybrid.py
++++ b/programs/models/kimi_k3/hybrid.py
+@@
+-                    reshape=add(CostOp('mla_output_view_copy',{'x':Tensor('bf16',(b,h,128))},
+-                                       {'y':Tensor('bf16',(b,1,h*128))}),rank,lid)
+-                    connect(out,'y',reshape,'x');connect(reshape,'y',mul,'a');connect(gate,'y',mul,'b')
++                    # Byte-identical contiguous view; fuse shape into producer.
++                    out.outputs['y'].shape=(b,1,h*128)
++                    connect(out,'y',mul,'a');connect(gate,'y',mul,'b')
+@@
+-                    qshape=add(CostOp('mla_query_view_copy',{'x':Tensor('bf16',(b,1,h*192))},
+-                                      {'y':Tensor('bf16',(b,h,192))}),rank,lid)
+-                    connect(q,'y',qshape,'x');connect(qshape,'y',core.operations['q_absorb'][r],'q')
++                    # Byte-identical contiguous view; fuse shape into producer.
++                    q.outputs['y'].shape=(b,h,192)
++                    connect(q,'y',core.operations['q_absorb'][r],'q')

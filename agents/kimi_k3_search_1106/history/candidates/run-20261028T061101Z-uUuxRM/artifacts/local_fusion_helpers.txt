@@ -1,0 +1,161 @@
+class _LocalDecodeFusion(Kernel):
+    """A local tile-fused subgraph, retaining its original operations.
+
+    Only internal intermediates and repeated reads of the same alias remain
+    on chip. External tensors, weight identities, sparse read fractions and
+    mixed-precision arithmetic are inherited from the member operations.
+    """
+
+    def __init__(self, members, inputs, outputs, read_fractions):
+        super().__init__(
+            inputs=inputs, outputs=outputs,
+            has_side_effect=any(k.has_side_effect for k in members))
+        self.members = tuple(members)
+        self._read_fractions = read_fractions
+        self._flops = defaultdict(float)
+        fractions = set()
+        for index, member in enumerate(members):
+            arithmetic = member.flops_by_dtype
+            if arithmetic is None:
+                arithmetic = {Simulator._infer_dtype(member): member.flops}
+            for dtype, count in arithmetic.items():
+                self._flops[dtype] += count
+            for name, tensor in member.weights.items():
+                self.weights[f"k{index}_{name}"] = tensor
+            if member.weights:
+                fractions.add(member.weight_read_fraction)
+        if len(fractions) > 1:
+            raise ValueError("Cannot combine different weight read fractions")
+        if fractions:
+            self.weight_read_fraction = fractions.pop()
+
+    @property
+    def flops_by_dtype(self):
+        return dict(self._flops)
+
+    @property
+    def flops(self):
+        return sum(self._flops.values())
+
+    def input_read_fraction(self, port):
+        return self._read_fractions[port]
+
+
+def _fuse_local_decode_group(g, placement, members):
+    """Contract a local acyclic group, preserving its complete boundary."""
+    chosen = set(members)
+    device = placement.get_kernel_device(next(
+        k for k in members if not isinstance(k, CommKernel))).device
+    if not all((placement.infer_comm_devices(k) == [device]
+                if isinstance(k, CommKernel) else
+                placement.get_kernel_device(k).device is device) for k in members):
+        raise ValueError("Fusion requires one device")
+    incoming, inputs, outputs, fractions = {}, {}, {}, {}
+    outgoing, controls_in, controls_out, source_fans = [], set(), set(), set()
+    for index, kernel in enumerate(members):
+        for edge in g._in_edges(kernel):
+            if edge.src in chosen:
+                continue
+            for source_port, port in edge.mapping.items():
+                source, tensor = edge.src, kernel.inputs[port]
+                alias = (isinstance(source, Spawn) and len(source.inputs) == 1
+                         and tensor.shape == next(iter(source.inputs.values())).shape)
+                identity = (source, None if alias else source_port,
+                            tensor.dtype, tensor.shape,
+                            kernel.input_read_fraction(port))
+                if identity not in incoming:
+                    name = f"i{len(incoming)}"
+                    incoming[identity] = source, source_port, name
+                    inputs[name] = tensor
+                    fractions[name] = kernel.input_read_fraction(port)
+                if isinstance(source, Spawn):
+                    source_fans.add(source)
+        for edge in g._out_edges(kernel):
+            if edge.dst in chosen:
+                continue
+            for source_port, port in edge.mapping.items():
+                name = f"k{index}_{source_port}"
+                outputs[name] = kernel.outputs[source_port]
+                outgoing.append((name, edge.dst, port))
+        for pred in g._dag.predecessors(kernel):
+            if pred not in chosen and not g._dag.edges[pred, kernel]["mapping"]:
+                controls_in.add(pred)
+        for succ in g._dag.successors(kernel):
+            if succ not in chosen and not g._dag.edges[kernel, succ]["mapping"]:
+                controls_out.add(succ)
+    fused = _LocalDecodeFusion(members, inputs, outputs, fractions)
+    g.add_kernel(fused)
+    for source, port, name in incoming.values():
+        g.add_data_edge(source, fused, {port: name})
+    for name, target, port in outgoing:
+        g.add_data_edge(fused, target, {name: port})
+    for pred in controls_in:
+        g.add_control_edge(pred, fused)
+    for succ in controls_out:
+        g.add_control_edge(fused, succ)
+    for kernel in members:
+        g.remove_kernel(kernel)
+        placement._mapping.pop(kernel, None)
+    for fan in source_fans:
+        used = {port for edge in g._out_edges(fan) for port in edge.mapping}
+        fan.outputs = {name: tensor for name, tensor in fan.outputs.items()
+                       if name in used}
+        fan.world = len(fan.outputs)
+    placement.set_kernel_device(fused, device)
+    return fused
+
+
+def _fuse_local_decode(g, placement, layers):
+    """Fuse independent experts, head-local KDA and short local chains."""
+    experts_by_layer_device = defaultdict(list)
+    for layer in layers:
+        for up, down in zip(layer.experts[::2], layer.experts[1::2]):
+            device = placement.get_kernel_device(up).device
+            members = [up, down]
+            incoming, outgoing = g._in_edges(up), g._out_edges(down)
+            if len(incoming) == 1 and isinstance(incoming[0].src, Gather):
+                gather = incoming[0].src
+                if (len(g._out_edges(gather)) == 1
+                        and placement.infer_comm_devices(gather) == [device]):
+                    members.insert(0, gather)
+            if len(outgoing) == 1 and isinstance(outgoing[0].dst, Scatter):
+                scatter = outgoing[0].dst
+                if (len(g._in_edges(scatter)) == 1
+                        and placement.infer_comm_devices(scatter) == [device]):
+                    members.append(scatter)
+            fused = _fuse_local_decode_group(g, placement, members)
+            if fused.weight_read_fraction == 1:
+                experts_by_layer_device[id(layer), device].append(fused)
+    for layer in layers:
+        fields = layer._decode_copies["cp_dp"]
+        dp_fields = layer._decode_copies["dp"]
+        if layer.is_kda:
+            for rank in range(len(fields["sa"])):
+                _fuse_local_decode_group(g, placement, [fields[name][rank] for name in (
+                    "kda_wq", "kda_wk", "kda_wv", "kda_f_b", "kda_beta",
+                    "output_gate", "sa", "sa_fan", "state_store")])
+        else:
+            for rank in range(len(dp_fields["wq_a"])):
+                _fuse_local_decode_group(g, placement, [dp_fields[name][rank]
+                    for name in ("wq_a", "wkv", "output_gate")])
+        if layer.experts:
+            for up, down in zip(fields["sw_up"], fields["sw_down"]):
+                device = placement.get_kernel_device(up).device
+                experts = experts_by_layer_device.get((id(layer), device), [])
+                if experts:
+                    assert g._in_edges(down)[0].src is up
+                    _fuse_local_decode_group(g, placement, [up, down, *experts])
+            for rank in range(len(fields["gate"])):
+                _fuse_local_decode_group(g, placement, [fields[name][rank]
+                    for name in ("gate", "routed_down")])
+        for group in (dp_fields, fields):
+            for left, right in (("pre_attn_res", "attn_norm"),
+                                ("mlp_res", "ffn_norm"),
+                                ("attn_out_norm", "attn_gate")):
+                if left in group and right in group:
+                    for first, second in zip(group[left], group[right]):
+                        _fuse_local_decode_group(g, placement, [first, second])
+    g.validate()
+    placement.validate(g)
+
+

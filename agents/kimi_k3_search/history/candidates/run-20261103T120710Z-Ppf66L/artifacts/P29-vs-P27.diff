@@ -1,0 +1,24 @@
+--- P27/hybrid.py
++++ P29/hybrid.py
+@@ -117,15 +117,16 @@
+         raise ValueError("hybrid requires one sharded-capable logits producer")
+     logits = logits_sources[0]
+     logits_copies = [logits]
+-    # Edge column distribution is enabled for the single-stage layout.
+-    # PP boundaries retain the original full edge operators and placement.
+-    if T > 1 and (config.pp == 1 or config.projection_tp):
+-        emb_prev, embedding_copies, emb_next = g.split_kernel(embedding_column_split, emb, T)
++    # Explicit projection layout uses every rank in each edge stage.
++    # Restore the full hidden/logit outputs before existing consumers.
++    edge_degree = config.ep if config.projection_tp else T
++    if edge_degree > 1 and (config.pp == 1 or config.projection_tp):
++        emb_prev, embedding_copies, emb_next = g.split_kernel(embedding_column_split, emb, edge_degree)
+         for comm in (*emb_prev.values(), *emb_next.values()):
+             comm.layer_id = 0
+         for rank, copy in enumerate(embedding_copies):
+             desired[copy] = rank
+-        logit_prev, logits_copies, logit_next = g.split_kernel(column_split, logits, T)
++        logit_prev, logits_copies, logit_next = g.split_kernel(column_split, logits, edge_degree)
+         for comm in (*logit_prev.values(), *logit_next.values()):
+             comm.layer_id = len(layers)-1
+         last_stage_offset = (config.pp - 1) * config.ep

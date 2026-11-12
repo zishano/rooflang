@@ -1,0 +1,111 @@
+--- P17/programs/models/kimi_k3/hybrid.py
++++ P21/programs/models/kimi_k3/hybrid.py
+@@ -339,6 +339,99 @@
+                     g.add_control_edge(fused,consumer)
+             g.remove_kernel(norm);g.remove_kernel(up);g.remove_kernel(join);g.remove_kernel(final)
+             layer.routed_norm=fused;layer.routed_up=fused;layer.moe_add=fused;layer.ffn_add=fused
++    # B architecture: all stage ranks hold paired expert-intermediate columns
++    # and matching down rows for every expert. Local weighted sums commute
++    # with the final full hidden Reduce; nonlinear gates stay within each
++    # paired intermediate slice. Routing is recomputed and charged per rank.
++    if config.ep > 1:
++        for lid,layer in enumerate(layers):
++            if not layer.experts:
++                continue
++            dispatch,combine=layer.dispatch,layer.combine
++            old_experts=list(layer.experts)
++            involved=[dispatch,combine,*old_experts]
++            if any(not e.mapping for op in involved for e in (*g._in_edges(op),*g._out_edges(op))):
++                raise ValueError('expert TP requires review of external controls')
++            allowed=set(involved)
++            for op in old_experts:
++                if any(e.src not in allowed for e in g._in_edges(op)) or any(e.dst not in allowed for e in g._out_edges(op)):
++                    raise ValueError('expert has an unhandled external consumer/producer')
++            stage=layer_stages[lid]*config.ep
++            group=all_devices[stage:stage+config.ep]
++            before={}
++            for name,tensor in dispatch.inputs.items():
++                broad=Broadcast(tensor.size_bytes,config.ep)
++                broad.inputs={'x':Tensor(tensor.dtype,tensor.shape)}
++                broad.outputs={f'o{rank}':Tensor(tensor.dtype,tensor.shape) for rank in range(config.ep)}
++                broad.layer_id=lid;g.add_kernel(broad);desired[broad]=stage
++                edges=[e for e in g._in_edges(dispatch) if name in e.mapping.values()]
++                if len(edges)!=1:raise ValueError('ambiguous dispatch input version')
++                edge=edges[0];port=next(p for p,n in edge.mapping.items() if n==name)
++                connect(edge.src,port,broad,'x')
++                explicit[broad.inputs['x']]=hw.find_local_memory(all_devices[desired[edge.src]])
++                for rank in range(config.ep):explicit[broad.outputs[f'o{rank}']]=hw.find_local_memory(group[rank])
++                before[name]=broad
++            rank_dispatch=[];rank_combine=[];partials=[]
++            output=combine.outputs['y']
++            for rank in range(config.ep):
++                local_dispatch=type(dispatch)(dispatch.M,dispatch.D,dispatch.N_experts,
++                    dispatch.topk,dispatch.a_dtype,scoring_func=dispatch.scoring_func)
++                local_dispatch.inputs={name:Tensor(t.dtype,t.shape) for name,t in dispatch.inputs.items()}
++                local_dispatch.outputs={name:Tensor(t.dtype,t.shape) for name,t in dispatch.outputs.items()}
++                local_combine=type(combine)(combine.M,combine.D,combine.N_experts,combine.topk,combine.a_dtype)
++                local_combine.inputs={name:Tensor(t.dtype,t.shape) for name,t in combine.inputs.items()}
++                local_combine.outputs={'y':Tensor(output.dtype,output.shape)}
++                for op in (local_dispatch,local_combine):
++                    op.layer_id=lid;g.add_kernel(op);desired[op]=stage+rank
++                for name,broad in before.items():connect(broad,f'o{rank}',local_dispatch,name)
++                rank_dispatch.append(local_dispatch);rank_combine.append(local_combine)
++            for expert_id,(up,down) in enumerate(zip(old_experts[::2],old_experts[1::2])):
++                width=up.outputs['y'].shape[-1]
++                if up.N!=2*width or down.K!=width or width%(32*config.ep):
++                    raise ValueError('FP4 expert paired columns/K32 blocks not aligned')
++                if up.weight_read_fraction!=down.weight_read_fraction:
++                    raise ValueError('expert-pair read fractions differ')
++                _,ups,_=column_split(up,config.ep)
++                _,downs,_=row_split(down,config.ep)
++                work={}
++                for op in (up,down):
++                    for dtype,value in (op.flops_by_dtype or {op.w_dtype:op.flops}).items():
++                        work[dtype]=work.get(dtype,0)+value/config.ep
++                for rank,(up_part,down_part) in enumerate(zip(ups,downs)):
++                    start,stop=rank*(width//config.ep),(rank+1)*(width//config.ep)
++                    up_part.weights['w'].weight_id=(up.weights['w'].weight_id,'paired_gate_up_columns',(start,stop),(width+start,width+stop))
++                    if 's' in up_part.weights:
++                        up_part.weights['s'].weight_id=(up.weights['s'].weight_id,'fp4_output_columns_K32_blocks',(start,stop),(width+start,width+stop),(0,up.K//32))
++                    down_part.weights['w'].weight_id=(down.weights['w'].weight_id,'contracting_rows',(start,stop))
++                    if 's' in down_part.weights:
++                        down_part.weights['s'].weight_id=(down.weights['s'].weight_id,'fp4_all_output_columns_K32_blocks',(0,down.N),(start//32,stop//32))
++                    weights={f'up_{name}':t for name,t in up_part.weights.items()}
++                    weights.update({f'down_{name}':t for name,t in down_part.weights.items()})
++                    part=CostOp('fused_tp_expert_up_down',
++                        {'x':Tensor(up.inputs['x'].dtype,up.inputs['x'].shape)},
++                        {'y':Tensor(down.outputs['y'].dtype,down.outputs['y'].shape)},dict(work),weights)
++                    part.weight_read_fraction=up.weight_read_fraction
++                    part.layer_id=lid;part.expert_id=expert_id;part.expert_shard_rank=rank
++                    g.add_kernel(part);desired[part]=stage+rank;partials.append(part)
++                    connect(rank_dispatch[rank],f'o{expert_id}',part,'x')
++                    connect(part,'y',rank_combine[rank],f'i{expert_id}')
++            class ExpertPartialReduce(BatchedOutputReduce):
++                @property
++                def flops(self):return self.batch_factor*(self.world-1)*self.output_width
++            reduce=ExpertPartialReduce(output.size_bytes,config.ep)
++            reduce.batch_factor=B;reduce.output_width=output.shape[-1]
++            reduce.inputs={f'i{rank}':Tensor(output.dtype,output.shape) for rank in range(config.ep)}
++            reduce.outputs={'y':Tensor(output.dtype,output.shape)}
++            reduce.layer_id=lid;g.add_kernel(reduce);desired[reduce]=stage
++            for rank,local_combine in enumerate(rank_combine):
++                connect(local_combine,'y',reduce,f'i{rank}')
++                explicit[reduce.inputs[f'i{rank}']]=hw.find_local_memory(group[rank])
++            outgoing=list(g._out_edges(combine))
++            for edge in outgoing:g.add_data_edge(reduce,edge.dst,edge.mapping)
++            explicit[reduce.outputs['y']]=hw.find_local_memory(all_devices[desired[outgoing[0].dst]])
++            for op in involved:g.remove_kernel(op);desired.pop(op,None)
++            layer.experts=[];layer.expert_tp_parts=partials
++            layer.dispatch=before['x'];layer.combine=reduce
+     for lid,layer in enumerate(layers):
+         fused_experts=[]
+         for expert_id in range(len(layer.experts)//2):
+@@ -375,7 +468,7 @@
+         layer.experts=fused_experts
+     # EXP-001: unchanged logical shards; default placement charges remote inputs.
+     for lid,layer in enumerate(layers):
+-        if layer.experts and config.ep > 1:
++        if (layer.experts or getattr(layer,'expert_tp_parts',None)) and config.ep > 1:
+             for op in (layer.sw_up, layer.sw_down):
+                 desired[op]=layer_stages[lid]*config.ep+(1+lid%(config.ep-1) if A==1 and config.ep>=4 else config.ep-1)
+             desired[layer.routed_down]=layer_stages[lid]*config.ep+(1+(lid-1)%(config.ep-1) if A==1 and config.ep>=4 else config.ep-2)

@@ -1,0 +1,22 @@
+{
+  "declared_weight_bytes": 1510940649464.0,
+  "physical_weight_bytes": 1962332733376.0,
+  "physical_weights_by_memory": {
+    "n0-hbm3e-5": 245291591672.0,
+    "n0-hbm3e-2": 245291591672.0,
+    "n0-hbm3e-1": 245291591672.0,
+    "n0-hbm3e-6": 245291591672.0,
+    "n0-hbm3e-4": 245291591672.0,
+    "n0-hbm3e-0": 245291591672.0,
+    "n0-hbm3e-3": 245291591672.0,
+    "n0-hbm3e-7": 245291591672.0
+  },
+  "kernel_weight_bytes_with_references": 1962332733376.0,
+  "layer_types": {
+    "KDA": 69,
+    "MLA": 24
+  },
+  "kernel_count": 356493,
+  "flops": 6930879584144.0,
+  "layer_records": []
+}

@@ -1,0 +1,101 @@
+usage: find_pareto_frontier.py [-h]
+                               [--model {dsv4_pro,dsv4_flash,glm_5_2_fp8,kimi_k3}]
+                               [--parallel-families {legacy,hybrid} [{legacy,hybrid} ...]]
+                               [--hybrid-batch-sizes HYBRID_BATCH_SIZES [HYBRID_BATCH_SIZES ...]]
+                               [--attn-tp-degrees {1,2,4,8} [{1,2,4,8} ...]]
+                               [--dcp-degrees {1,2,4,8} [{1,2,4,8} ...]]
+                               [--output-dir OUTPUT_DIR] [--workers WORKERS]
+                               [--workloads {prefill-8k,decode-8k,prefill-16k,decode-16k,prefill-32k,decode-32k,prefill-64k,decode-64k,prefill-128k,decode-128k,prefill-256k,decode-256k,prefill-1m,decode-1m} [{prefill-8k,decode-8k,prefill-16k,decode-16k,prefill-32k,decode-32k,prefill-64k,decode-64k,prefill-128k,decode-128k,prefill-256k,decode-256k,prefill-1m,decode-1m} ...]]
+                               [--hardware {h200,gh200,b300,gb300,ascend950dt,rtx6000d} [{h200,gh200,b300,gb300,ascend950dt,rtx6000d} ...]]
+                               [--gpu-counts {8,16,32,64,128,256,512} [{8,16,32,64,128,256,512} ...]]
+                               [--batch-multipliers BATCH_MULTIPLIERS [BATCH_MULTIPLIERS ...]]
+                               [--pp-degrees PP_DEGREES [PP_DEGREES ...]]
+                               [--max-batch-size MAX_BATCH_SIZE] [--overwrite]
+                               [--rerun-failures] [--plot-only]
+                               [--plot-batch-sizes PLOT_BATCH_SIZES [PLOT_BATCH_SIZES ...]]
+                               [--plot-cp-degrees PLOT_CP_DEGREES [PLOT_CP_DEGREES ...]]
+                               [--plot-dcp-degrees {1,2,4,8} [{1,2,4,8} ...]]
+                               [--dry-run] [--no-plot] [--point-labels]
+                               [--axis-scale {linear,log}]
+
+Search and plot DSV4 Pro throughput/latency Pareto frontiers. The two
+maximized Pareto metrics are: * tokens/s/GPU: aggregate token throughput
+divided by the physical GPU count; * tokens/s/user: one user's token
+throughput (S / TTFT for prefill and 1 / TPOT for one-step decode). Each
+successful point also records pipeline-steady-state tokens/s/user and
+tokens/s/GPU variants. A GPU's active span runs from its first measured kernel
+through its final kernel, excluding leading and trailing idle time. Each
+pipeline stage runs from its earliest GPU start through its latest GPU
+completion, and the pipeline cycle is set by the slowest stage. Compute time
+is each kernel's elapsed local compute/memory path after resource contention;
+communication time is only the elapsed network path exposed beyond that local
+path. The ratios use the full GPU pool over one slowest-stage cycle, so PP
+imbalance is reported as bubble. Ideal-overlap variants additionally hide,
+independently on each GPU, the shorter of total compute and exposed
+communication time before selecting the slowest stage. The simulator executes
+and accounts for one batch. Memory feasibility for the derived elapsed and
+ideal-overlap frontiers uses the same KV concurrency: prefill uses one copy
+and decode uses ``PP`` concurrent copies. Ideal overlap does not represent
+multi-batch overlap or double buffering. It assumes that each kernel's data
+can be divided finely enough for local compute/memory work and exposed
+communication to overlap as a dataflow, for example at tile granularity. Only
+the tagged KV-cache footprint is replicated; weights and activations keep
+their simulated peak usage. Each simulation is an independent process. Results
+are appended to JSONL as they finish, so an interrupted search can resume
+without repeating completed cases. Cases with the same workload, hardware, GPU
+count, and parallel configuration form a sweep: batches run in ascending
+order, and the first baseline OOM skips all larger batches in that sweep.
+Independent sweeps remain parallel up to the requested worker limit. CSV files
+retain separate original, elapsed, and ideal-overlap frontiers. A plot
+combines the feasible points from all three timing/memory projections and
+finds one frontier over the combined candidates.
+
+options:
+  -h, --help            show this help message and exit
+  --model {dsv4_pro,dsv4_flash,glm_5_2_fp8,kimi_k3}
+                        Model implementation (default: dsv4_pro)
+  --parallel-families {legacy,hybrid} [{legacy,hybrid} ...]
+                        legacy CP/DP/EP/PP and/or validated Kimi TP/DCP
+  --hybrid-batch-sizes HYBRID_BATCH_SIZES [HYBRID_BATCH_SIZES ...]
+                        Optional finite hybrid batch list; default doubles
+                        from Attention DP until OOM
+  --attn-tp-degrees {1,2,4,8} [{1,2,4,8} ...]
+                        Hybrid TP filter; default enumerates divisors of eight
+  --dcp-degrees {1,2,4,8} [{1,2,4,8} ...]
+                        Hybrid DCP filter; default is 1 (disabled); pass 1 2 4
+                        8 to enumerate legal divisors of TP
+  --output-dir OUTPUT_DIR
+                        Result directory (default: dsv4_pro_pareto)
+  --workers WORKERS     Parallel simulation processes (default: 8)
+  --workloads {prefill-8k,decode-8k,prefill-16k,decode-16k,prefill-32k,decode-32k,prefill-64k,decode-64k,prefill-128k,decode-128k,prefill-256k,decode-256k,prefill-1m,decode-1m} [{prefill-8k,decode-8k,prefill-16k,decode-16k,prefill-32k,decode-32k,prefill-64k,decode-64k,prefill-128k,decode-128k,prefill-256k,decode-256k,prefill-1m,decode-1m} ...]
+  --hardware {h200,gh200,b300,gb300,ascend950dt,rtx6000d} [{h200,gh200,b300,gb300,ascend950dt,rtx6000d} ...]
+  --gpu-counts {8,16,32,64,128,256,512} [{8,16,32,64,128,256,512} ...]
+  --batch-multipliers BATCH_MULTIPLIERS [BATCH_MULTIPLIERS ...]
+                        Explicit multipliers applied to each configuration's
+                        legal batch quantum; by default doubles until baseline
+                        OOM
+  --pp-degrees PP_DEGREES [PP_DEGREES ...]
+                        Restrict PP degrees; default enumerates every legal
+                        divisor
+  --max-batch-size MAX_BATCH_SIZE
+                        Skip generated batch sizes above this value
+  --overwrite           Discard an existing raw_results.jsonl instead of
+                        resuming
+  --rerun-failures      On resume, rerun non-successful cases
+  --plot-only           Only regenerate CSV and plots from raw_results.jsonl
+  --plot-batch-sizes PLOT_BATCH_SIZES [PLOT_BATCH_SIZES ...]
+                        Also write separate Pareto CSVs and plots for these
+                        exact batch sizes
+  --plot-cp-degrees PLOT_CP_DEGREES [PLOT_CP_DEGREES ...]
+                        Also plot separate multi-batch Pareto curves by CP
+                        degree
+  --plot-dcp-degrees {1,2,4,8} [{1,2,4,8} ...]
+                        Also plot separate multi-batch hybrid Pareto curves by
+                        DCP degree
+  --dry-run             Print the generated case count without running
+                        simulations
+  --no-plot             Collect JSONL data without producing CSV and plots
+  --point-labels        Label Pareto points with batch size and parallelism
+  --axis-scale {linear,log}
+                        Plot axes using linear or base-2 logarithmic scale
+                        (default: linear)

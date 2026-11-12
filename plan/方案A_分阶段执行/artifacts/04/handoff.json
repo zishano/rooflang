@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "scope": "阶段04：Kimi-K3完整93层Decode单步耗时仿真集成，GB300×8，PP1/EP8，B1/B8，TP8 DCP1/DCP8；旧DPA8同评价器对照",
+  "source_hashes": {
+    "programs/models/kimi_k3/model.py": "ccbd2f2e23252ff60defc07e851e2767abffad7b522fb9a39a31b9ee43170b51",
+    "programs/models/kimi_k3/config.py": "723f63f417577844d1dad37fdd30bb336f9e5df1060af2ff84ced20e02a12a36",
+    "programs/models/kimi_k3/optimization.py": "8260176c10990ba22af15481b060b303bd3a9e79556e0320c0a41de5d3fbedeb",
+    "programs/models/kimi_k3/dcp.py": "9e6057ae7d06f2e507d221d577213797026797a114f52d99c68ba5edcfa3d5a6",
+    "programs/models/kimi_k3/kda_tp.py": "9ddaf24c2fe2efd5c653e4f46d12cc03e277e9e40be72af4efa0e6eff549a772",
+    "programs/models/kimi_k3/hybrid.py": "07c15556e9247e2f886845f95d71c4ba339d427d2db4cd6f9c09d084caba1b6e",
+    "runtime/simulator.py": "40d6dcfc3d06513c8372480dbdf3a3f37d42996b51029525385ff6dbcd704d13",
+    "language/kernels/forward.py": "693044b3acf3c2bb7212cc11509ca7574f4a83c49c89766e5804eb777b5a51d2",
+    "language/kernels/comm.py": "ae76a30241a3d757c0180189d8ab0e5c333d094ef06f7731ad28144f07fbe306",
+    "programs/presets/gb300.py": "ac43f182f475d5b450f0d912cdb987663eef594c57ea333acfe89d24f3cec2db",
+    "programs/experiments/find_pareto_frontier.py": "2d15345abbf7326bf7aac8601ec34a473c47e20b0bbc25fad9022fb9ecb5e6ba",
+    "programs/experiments/kimi_k3_hybrid.py": "f38a3a95a0c4f03a1368340a32af709a08b2264ffd6ebd38becbf6f69e940d3b"
+  },
+  "modified_files": [
+    "programs/models/kimi_k3/hybrid.py",
+    "programs/experiments/kimi_k3_hybrid.py",
+    "tests/unit_tests/programs/test_kimi_k3_hybrid.py",
+    "plan/方案A_分阶段执行/artifacts/04/"
+  ],
+  "checks": {
+    "tests_passed": 59,
+    "tests_deselected": 2,
+    "stage02_stage03_hash_compatible": true,
+    "full_cases_ok": 8,
+    "full_cases_error": 0,
+    "full_cases_oom": 0,
+    "layer_counts": {
+      "KDA": 69,
+      "MLA": 24
+    },
+    "per_layer_replaced_weight_bytes_conserved": true,
+    "full_physical_weight_bytes_conserved": true,
+    "state_trace_verified": true,
+    "all_default_stream": true,
+    "batch1_no_batch_partition": true,
+    "same_source_evaluator_for_all_cases": true,
+    "repeatability": [
+      {
+        "repeat": "repeat-hybrid-b8-l131072-c8",
+        "original": "full-hybrid-b8-l131072-c8",
+        "absolute_latency_difference_us": 0,
+        "relative_difference": 0
+      }
+    ]
+  },
+  "known_limits": [
+    "完整93层单步成本图；无实际GPU kernel、checkpoint数值精度验证或多步KV append。",
+    "支持B1/B8、A1/T8/C1或C8、EP8/PP1；没有扩大到任意batch、TP、DPA或上下文的全域可行性。",
+    "MoE保持approximate_balanced_routing；固定route仅验证小参考，不能预测实际低batch偏斜tail latency。",
+    "公共runtime的集合通信DMA HBM、launch/占用率及标量FLOP近似尚未标定；所有比较使用相同源码评价器。",
+    "新路径保守保留旧/新KDA状态到整步完成；旧DPA状态释放策略不同，不把容量差异全归因于DCP。",
+    "旧DPA8只是当前源码在B8/128K的代表基线，不是对历史438点逐项复现或证明全局最佳DPA。",
+    "36.78%为同batch吞吐预测提升，延迟下降为26.89%；DCP单独相对TP8/DCP1的吞吐提升是17.12%。",
+    "未验证同一SLO下最大吞吐、跨负载泛化、Agent候选选择效率或自主优化闭环；未启动阶段05。",
+    "初次4层fixture有错误专家权重放置，已修复；原记录只作诊断，不纳入完整模型收益。",
+    "两次同候选token/state时间及HBM峰值一致；不保证所有Python对象遍历、CPU/SSD端点选择或宿主wall逐位可复现。"
+  ],
+  "blocked_items": [],
+  "next_stage_allowed": true,
+  "next_stage": "05_评价与搜索_AGENT.md：需用户单独启动；冻结能力后先枚举少量配置，本轮未执行",
+  "budget_used": {
+    "full_model_runs": 8,
+    "full_model_limit": 8,
+    "unique_full_cases": 7,
+    "repeat_full_cases": 1,
+    "standalone_fixtures": 2,
+    "per_full_case_timeout_seconds": 900,
+    "workers": 1,
+    "optimization_agents": 0
+  },
+  "performance_claim": {
+    "workload": "B8/context131072",
+    "baseline": "current-code CP1/DP8/EP8/PP1",
+    "candidate": "A1/TP8/DCP8/EP8/PP1",
+    "token_latency_reduction": 0.26892461818038627,
+    "same_batch_throughput_gain": 0.3678480015440335,
+    "agent_effectiveness_validated": false,
+    "precision_validated": false,
+    "hardware_measured": false
+  },
+  "commands": {
+    "bounded_cases": "bash plan/方案A_分阶段执行/artifacts/04/run_bounded_cases.sh",
+    "repeat": "env PYTHONPATH=.. timeout 900 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_hybrid --mode hybrid --batch 8 --context 131072 --dcp 8 --run-id repeat-hybrid-b8-l131072-c8",
+    "audit": "python3 plan/方案A_分阶段执行/artifacts/04/audit_results.py",
+    "tests_log": "plan/方案A_分阶段执行/artifacts/04/tests.log"
+  }
+}

@@ -1,0 +1,192 @@
+--- initial/hybrid.py
++++ final/hybrid.py
+@@ -11,6 +11,7 @@
+ from rooflang.programs.models.kimi_k3.dcp import build_mla_core, CostOp, KeepAlive
+ from rooflang.programs.models.kimi_k3.mla_parallel import build_mla_parallel
+ from rooflang.programs.models.kimi_k3.kda_tp import build_kda_tp, KdaOutputReduce
++from rooflang.programs.models.kimi_k3.hybrid_optimizations.edge_tp import shard_edge_weights
+ from rooflang.programs.models.kimi_k3.optimization import (
+     _place_experts_and_routes, _set_expert_weight_read_fraction,
+     _place_comm_tensor_memories,
+@@ -265,11 +266,102 @@
+         g.add_control_edge(sampling,hold);g.add_control_edge(hold,state_ready)
+     for k in preloads:g.add_control_edge(k,read_input)
+     _set_expert_weight_read_fraction(layers,B,1,config.ep)
++    # Each routed expert already has one EP owner.  Consume the gated-up tile
++    # directly in its down projection while preserving both weight identities,
++    # read fraction, arithmetic and all external edges.
++    for lid,layer in enumerate(layers):
++        fused_experts=[]
++        for expert_id in range(len(layer.experts)//2):
++            up=layer.experts[2*expert_id]
++            down=layer.experts[2*expert_id+1]
++            incoming=list(g._in_edges(up))
++            outgoing=list(g._dag.out_edges(down,data=True))
++            work={}
++            for op in (up,down):
++                op_work=op.flops_by_dtype or {op.w_dtype:op.flops}
++                for dtype,flops in op_work.items():
++                    work[dtype]=work.get(dtype,0)+flops
++            weights={f'up_{name}':tensor for name,tensor in up.weights.items()}
++            weights.update({f'down_{name}':tensor for name,tensor in down.weights.items()})
++            fused=CostOp('fused_routed_expert_up_down',
++                         {'x':Tensor(up.inputs['x'].dtype,up.inputs['x'].shape)},
++                         {'y':Tensor(down.outputs['y'].dtype,down.outputs['y'].shape)},
++                         work,weights)
++            fused.layer_id=lid
++            fused.expert_id=expert_id
++            fused.weight_read_fraction=up.weight_read_fraction
++            g.add_kernel(fused)
++            for edge in incoming:
++                g.add_data_edge(edge.src,fused,edge.mapping)
++            for _,consumer,data in outgoing:
++                if data['mapping']:
++                    g.add_data_edge(fused,consumer,data['mapping'])
++                else:
++                    g.add_control_edge(fused,consumer)
++            g.remove_kernel(up);g.remove_kernel(down)
++            fused_experts.extend((fused,fused))
++        layer.experts=fused_experts
++    # Fuse the same-leader MoE norm/up and its two sole-consumer joins.  The
++    # shared and residual branches remain explicit external inputs, so their
++    # arrival dependencies and all original arithmetic/weights are retained.
++    for lid,layer in enumerate(layers):
++        if layer.routed_norm is None or layer.routed_up is None:
++            continue
++        norm=layer.routed_norm
++        up=layer.routed_up
++        incoming=list(g._in_edges(norm))
++        join=layer.moe_add
++        shared_edge=next(edge for edge in g._in_edges(join)
++                         if edge.src is not up and edge.mapping)
++        final=layer.ffn_add
++        residual_edge=next(edge for edge in g._in_edges(final)
++                           if edge.src is not join and edge.mapping)
++        outgoing=list(g._dag.out_edges(final,data=True))
++        work={}
++        for op in (norm,up,join,final):
++            op_work=op.flops_by_dtype or {getattr(op,'w_dtype','bf16'):op.flops}
++            for dtype,flops in op_work.items():
++                work[dtype]=work.get(dtype,0)+flops
++        weights={f'routed_norm_{name}':tensor for name,tensor in norm.weights.items()}
++        weights.update({f'routed_up_{name}':tensor for name,tensor in up.weights.items()})
++        residual_port=next(iter(residual_edge.mapping))
++        fused=CostOp('fused_routed_norm_up_moe_ffn_join',
++                     {'x':Tensor(norm.inputs['x'].dtype,norm.inputs['x'].shape),
++                      'shared':Tensor(shared_edge.src.outputs[next(iter(shared_edge.mapping))].dtype,
++                                      shared_edge.src.outputs[next(iter(shared_edge.mapping))].shape),
++                      'residual':Tensor(residual_edge.src.outputs[residual_port].dtype,
++                                        residual_edge.src.outputs[residual_port].shape)},
++                     {'y':Tensor(final.outputs['y'].dtype,final.outputs['y'].shape)},
++                     work,weights)
++        fused.layer_id=lid
++        g.add_kernel(fused)
++        desired[fused]=desired[norm]
++        for edge in incoming:
++            g.add_data_edge(edge.src,fused,edge.mapping)
++        g.add_data_edge(shared_edge.src,fused,
++                        {next(iter(shared_edge.mapping)):'shared'})
++        g.add_data_edge(residual_edge.src,fused,{residual_port:'residual'})
++        for _,consumer,data in outgoing:
++            if data['mapping']:
++                g.add_data_edge(fused,consumer,data['mapping'])
++            else:
++                g.add_control_edge(fused,consumer)
++        g.remove_kernel(norm);g.remove_kernel(up);g.remove_kernel(join);g.remove_kernel(final)
++        layer.routed_norm=fused;layer.routed_up=fused
++        layer.moe_add=fused;layer.ffn_add=fused
+     # Placement preserves existing tensor memories on subsequent device changes.
+     # Assign expert ownership before the first tensor-memory placement.
+     for lid,layer in enumerate(layers):
+         for index,k in enumerate(layer.experts):
+             desired[k]=layer_stages[lid]*config.ep+(index//2)//(model.N_EXPERTS//config.ep)
++        # Keep logical shards unchanged while separating the two fixed
++        # non-expert hotspots from the stage leader.  Inputs/outputs retain
++        # their original tensor identities, so placement accounts for every
++        # resulting remote transfer.
++        stage_start = layer_stages[lid] * config.ep
++        desired[layer.sw_up] = stage_start + config.ep - 1
++        desired[layer.sw_down] = stage_start + config.ep - 1
++        desired[layer.routed_down] = stage_start + max(0, config.ep - 2)
+     for k in output_head:desired[k]=(config.pp-1)*config.ep
+     desired[emb]=desired[read_input]=0
+     # Explicitly materialize each cross-stage hidden/AttnRes tensor once.
+@@ -293,6 +385,13 @@
+             g._remove_data_mapping(src,dst,port)
+             connect(src,port,send,'x');connect(send,'y',dst,target)
+             pp_sends.append(send)
++    edge_tp = shard_edge_weights(g, emb, output_head[-2], T)
++    if edge_tp is not None:
++        last_stage_start = (config.pp - 1) * config.ep
++        for rank, kernel in enumerate(edge_tp['embedding_shards']):
++            desired[kernel] = rank
++        for rank, kernel in enumerate(edge_tp['logits_shards']):
++            desired[kernel] = last_stage_start + rank
+     for k in g.topological_sort():
+         if not isinstance(k,CommKernel):placement.set_kernel_device(k,all_devices[desired.get(k,0)])
+     for t,m in explicit.items():placement.set_tensor_memory(t,m)
+@@ -310,6 +409,7 @@
+     meta={'layer_records':layer_records,'state_ready':state_ready,
+                        'sampling':sampling,'preloads':preloads,'holds':holds,
+                        'pp_sends':pp_sends,'pp_partition':partition,
++                       'edge_tp':edge_tp,
+                        'routing':'approximate_balanced_routing','cache':'snapshot; context is supplied historical KV, no append'}
+     from rooflang.programs.models.kimi_k3.hybrid_contract import validate_hybrid
+     meta['contract'] = validate_hybrid(g, placement, config, read_input, meta)
+--- initial/mla_parallel.py
++++ final/mla_parallel.py
+@@ -69,31 +69,36 @@
+         packs=[]
+         for c in range(dcp):
+             r=base+c;n=len(range(c,context,dcp));heads=h*dcp
+-            k=add(CostOp('local_attention',{'q':Tensor('bf16',(1,heads,576)),
+-                         'kv':Tensor('fp8',(1,n,576))},
+-                         {'partial':Tensor('fp32',(1,heads,512)),'lse':Tensor('fp32',(1,heads))},
+-                         {'fp8':2*heads*n*(576+512),'fp32':heads*(5*n+2)}),r)
+-            edge(*qsrc[c],k,'q');edge(cache_fans[r],'a',k,'kv');scans[r]=k;merged[r]=k
+             if dcp>1:
+-                pack=add(CostOp('pack',{'partial':Tensor('fp32',(1,heads,512)),
+-                                      'lse':Tensor('fp32',(1,heads))},
+-                                {'packed':Tensor('fp32',(dcp,h*513))}),r)
+-                edge(k,'partial',pack,'partial');edge(k,'lse',pack,'lse');packs.append(pack)
++                pack=add(CostOp('fused_local_attention_pack',
++                                {'q':Tensor('bf16',(1,heads,576)),
++                                 'kv':Tensor('fp8',(1,n,576))},
++                                {'packed':Tensor('fp32',(dcp,h*513))},
++                                {'fp8':2*heads*n*(576+512),
++                                 'fp32':heads*(5*n+2)}),r)
++                edge(*qsrc[c],pack,'q');edge(cache_fans[r],'a',pack,'kv')
++                packs.append(pack)
++            else:
++                k=add(CostOp('local_attention',{'q':Tensor('bf16',(1,heads,576)),
++                             'kv':Tensor('fp8',(1,n,576))},
++                             {'partial':Tensor('fp32',(1,heads,512)),
++                              'lse':Tensor('fp32',(1,heads))},
++                             {'fp8':2*heads*n*(576+512),
++                              'fp32':heads*(5*n+2)}),r)
++                edge(*qsrc[c],k,'q');edge(cache_fans[r],'a',k,'kv')
++                scans[r]=k;merged[r]=k
+         if dcp>1:
+             a2a=AllToAll(payload,dcp)
+             a2a.inputs={f'i{c}':Tensor('fp32',(dcp,h*513)) for c in range(dcp)}
+             a2a.outputs={f'o{c}':Tensor('fp32',(dcp,h*513)) for c in range(dcp)}
+             add(a2a);place_ports(a2a,base)
+             for c in range(dcp):
+-                r=base+c;edge(packs[c],'packed',a2a,f'i{c}');recv=fan(a2a,f'o{c}',r)
+-                stats=add(CostOp('merge_stats',{'packed':Tensor('fp32',(dcp,h*513))},
+-                                 {'weights':Tensor('fp32',(dcp,h))},
+-                                 {'fp32':h*((dcp-1)*2+dcp*3)}),r)
+-                edge(recv,'a',stats,'packed')
+-                m=add(CostOp('merge_sum',{'packed':Tensor('fp32',(dcp,h*513)),
+-                                        'weights':Tensor('fp32',(dcp,h))},
+-                            {'partial':Tensor('fp32',(1,h,512))},{'fp32':h*512*(2*dcp-1)}),r)
+-                edge(recv,'b',m,'packed');edge(stats,'weights',m,'weights');merged[r]=m
++                r=base+c;edge(packs[c],'packed',a2a,f'i{c}')
++                m=add(CostOp('fused_merge_stats_sum',
++                            {'packed':Tensor('fp32',(dcp,h*513))},
++                            {'partial':Tensor('fp32',(1,h,512))},
++                            {'fp32':h*((dcp-1)*2+dcp*3)+h*512*(2*dcp-1)}),r)
++                edge(a2a,f'o{c}',m,'packed');merged[r]=m
+     finishes=[]
+     for r in range(tp):
+         cast=add(CostOp('latent_cast',{'x':Tensor('fp32',(1,h,512))},

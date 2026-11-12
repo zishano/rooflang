@@ -1,0 +1,5 @@
+Generated 4 cases; 4 remaining; workers=8
+[1/2]           ok decode-16k:gb300:g8:b8:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (26.6s)
+[2/3]           ok decode-8k:gb300:g8:b8:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (27.9s)
+[3/4]           ok decode-8k:gb300:g8:b128:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (28.9s)
+[4/4]           ok decode-16k:gb300:g8:b128:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (30.3s)

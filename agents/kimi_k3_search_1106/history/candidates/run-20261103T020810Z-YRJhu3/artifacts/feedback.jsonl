@@ -1,0 +1,11 @@
+{"feedback_id":"B0-B128-8K","candidate_id":"B0_INITIAL_STRATEGY_AUDIT","source_fingerprint":"59268c4ba7ebe26128b3bcd5f3027e11b91aeb9a702f17cc7cc4102b2aae206f","cases":20,"ok":20,"contract_pass":20,"finding":"PP1 ATP8 DCP8 is the measured B128 maximum on both overlapped coordinates; reference gain 10.447%."}
+{"feedback_id":"B0-B128-16K","candidate_id":"B0_INITIAL_STRATEGY_AUDIT","source_fingerprint":"59268c4ba7ebe26128b3bcd5f3027e11b91aeb9a702f17cc7cc4102b2aae206f","cases":20,"ok":20,"contract_pass":20,"finding":"PP1 ATP8 DCP8 repeats the B128 result; reference gain 10.373%."}
+{"feedback_id":"B0-CURVES","candidate_id":"B0_RESULT","source_fingerprint":"59268c4ba7ebe26128b3bcd5f3027e11b91aeb9a702f17cc7cc4102b2aae206f","generated":82,"recorded":79,"ok":71,"oom":8,"finding":"Significant same-workload gain at B8-B256; 8k B512 gain 3.11%; 16k B512 capacity-only; skipped points are not reclassified as measured OOM."}
+{"feedback_id":"A1","candidate_id":"A1_MLA_QUERY_ABSORB_FUSION","cases":6,"ok":6,"finding":"Legal same-layout fusion; no significant increment."}
+{"feedback_id":"A2","candidate_id":"A2_MLA_VALUE_VIEW_FUSION","cases":6,"ok":6,"finding":"Legal same-layout fusion; no significant increment."}
+{"feedback_id":"A3","candidate_id":"A3_ROUTED_EXPERT_FUSION","cases":3,"ok":0,"timeout":3,"finding":"No case completed within one supervised 900-second pool; requires bulk contraction/development support."}
+{"feedback_id":"A4","candidate_id":"A4_SHARED_EXPERT_FUSION","cases":12,"ok":12,"finding":"Legal same-layout fusion and anchor coverage; no significant increment."}
+{"feedback_id":"B1","candidate_id":"B1_EMBEDDING_COLUMN_SHARD","cases":4,"ok":4,"finding":"Legal new embedding layout; HBM -2.06 GB; fixed-strategy gain below 5%."}
+{"feedback_id":"B2-FAILED-INDEX","candidate_id":"B2_BAD_LOGITS_INDEX","cases":4,"error":4,"finding":"Wrong tuple index selected RMSNorm; preserved as implementation failure and corrected via Sampling predecessor."}
+{"feedback_id":"B2-LOW","candidate_id":"B2_EMBEDDING_LOGITS_COLUMN_SHARD","cases":18,"ok":18,"finding":"Formal NEW_ARCHITECTURE_GAIN at both contexts B1/B2/B4; B8 below threshold."}
+{"feedback_id":"B2-MID-HIGH","candidate_id":"B2_EMBEDDING_LOGITS_COLUMN_SHARD","cases":8,"ok":7,"oom":1,"finding":"Gain decays with batch; 8k B1024 capacity boundary moves to feasible, 16k B1024 remains OOM."}

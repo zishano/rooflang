@@ -1,0 +1,441 @@
+workload,context,batch_size,parallel_family,pp,pp_partition,ep,attn_tp,attn_dp,dcp,legality,exclusion_reason,baseline_status,baseline_fingerprint,candidate_status,candidate_fingerprint,pending_reason
+decode-8k,8192,1,hybrid,1,[93],8,1,8,1,INVALID,batch 1 is not divisible by ADP 8,INVALID,,INVALID,,batch 1 is not divisible by ADP 8
+decode-8k,8192,2,hybrid,1,[93],8,1,8,1,INVALID,batch 2 is not divisible by ADP 8,INVALID,,INVALID,,batch 2 is not divisible by ADP 8
+decode-8k,8192,4,hybrid,1,[93],8,1,8,1,INVALID,batch 4 is not divisible by ADP 8,INVALID,,INVALID,,batch 4 is not divisible by ADP 8
+decode-8k,8192,8,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,16,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,32,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,64,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,128,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,256,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,512,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,1024,hybrid,1,[93],8,1,8,1,LEGAL,,oom,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,oom,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,1,hybrid,1,[93],8,2,4,1,INVALID,batch 1 is not divisible by ADP 4,INVALID,,INVALID,,batch 1 is not divisible by ADP 4
+decode-8k,8192,2,hybrid,1,[93],8,2,4,1,INVALID,batch 2 is not divisible by ADP 4,INVALID,,INVALID,,batch 2 is not divisible by ADP 4
+decode-8k,8192,4,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,1,[93],8,2,4,2,INVALID,batch 1 is not divisible by ADP 4,INVALID,,INVALID,,batch 1 is not divisible by ADP 4
+decode-8k,8192,2,hybrid,1,[93],8,2,4,2,INVALID,batch 2 is not divisible by ADP 4,INVALID,,INVALID,,batch 2 is not divisible by ADP 4
+decode-8k,8192,4,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,8,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,16,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,32,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,64,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,128,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,256,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,512,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,1024,hybrid,1,[93],8,2,4,2,LEGAL,,oom,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-8k,8192,1,hybrid,1,[93],8,4,2,1,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-8k,8192,2,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,1,[93],8,4,2,1,LEGAL,,ok,59268c4ba7ebe26128b3bcd5f3027e11b91aeb9a702f17cc7cc4102b2aae206f,ok,5690ef6c7c4076c3d71db9e81c07378d033ecd8c5aae44eb210f85bedc448c32,
+decode-8k,8192,256,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,1,[93],8,4,2,2,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-8k,8192,2,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,1,[93],8,4,2,4,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-8k,8192,2,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,2,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,4,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,8,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,16,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,32,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,64,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,128,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,256,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,512,hybrid,1,[93],8,8,1,1,LEGAL,,oom,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,1024,hybrid,1,[93],8,8,1,1,LEGAL,,NOT_RUN,,oom,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,1,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,2,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,2,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,2,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,1,[93],8,8,1,8,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,1024,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,2,"[47, 46]",4,1,4,1,INVALID,batch 1 is not divisible by ADP 4,INVALID,,INVALID,,batch 1 is not divisible by ADP 4
+decode-8k,8192,2,hybrid,2,"[47, 46]",4,1,4,1,INVALID,batch 2 is not divisible by ADP 4,INVALID,,INVALID,,batch 2 is not divisible by ADP 4
+decode-8k,8192,4,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,2,"[47, 46]",4,2,2,1,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-8k,8192,2,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,2,"[47, 46]",4,2,2,2,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-8k,8192,2,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,2,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,ok,59268c4ba7ebe26128b3bcd5f3027e11b91aeb9a702f17cc7cc4102b2aae206f,ok,5690ef6c7c4076c3d71db9e81c07378d033ecd8c5aae44eb210f85bedc448c32,
+decode-8k,8192,256,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,2,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,2,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,4,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,8,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,16,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,32,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,64,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,128,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,256,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,512,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,1024,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,1,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-8k,8192,2,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,2,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,2,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,256,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1024,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,1,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,2,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,4,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,8,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,16,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,32,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,64,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,128,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,256,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-8k,8192,512,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-8k,8192,1024,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,1,[93],8,1,8,1,INVALID,batch 1 is not divisible by ADP 8,INVALID,,INVALID,,batch 1 is not divisible by ADP 8
+decode-16k,16384,2,hybrid,1,[93],8,1,8,1,INVALID,batch 2 is not divisible by ADP 8,INVALID,,INVALID,,batch 2 is not divisible by ADP 8
+decode-16k,16384,4,hybrid,1,[93],8,1,8,1,INVALID,batch 4 is not divisible by ADP 8,INVALID,,INVALID,,batch 4 is not divisible by ADP 8
+decode-16k,16384,8,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,16,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,32,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,64,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,128,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,256,hybrid,1,[93],8,1,8,1,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,512,hybrid,1,[93],8,1,8,1,LEGAL,,oom,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,1024,hybrid,1,[93],8,1,8,1,LEGAL,,NOT_RUN,,oom,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,1,hybrid,1,[93],8,2,4,1,INVALID,batch 1 is not divisible by ADP 4,INVALID,,INVALID,,batch 1 is not divisible by ADP 4
+decode-16k,16384,2,hybrid,1,[93],8,2,4,1,INVALID,batch 2 is not divisible by ADP 4,INVALID,,INVALID,,batch 2 is not divisible by ADP 4
+decode-16k,16384,4,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,1,[93],8,2,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,1,[93],8,2,4,2,INVALID,batch 1 is not divisible by ADP 4,INVALID,,INVALID,,batch 1 is not divisible by ADP 4
+decode-16k,16384,2,hybrid,1,[93],8,2,4,2,INVALID,batch 2 is not divisible by ADP 4,INVALID,,INVALID,,batch 2 is not divisible by ADP 4
+decode-16k,16384,4,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,8,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,16,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,32,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,64,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,128,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,256,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,512,hybrid,1,[93],8,2,4,2,LEGAL,,ok,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,ok,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,1024,hybrid,1,[93],8,2,4,2,LEGAL,,oom,187093b317748a42fd6258c7661c2521128f181ff09229354a19048ec5769ebf,oom,f9036187129482a7f92ae25eb47ab6979a47218d168f4c570fdc8ff30a885085,
+decode-16k,16384,1,hybrid,1,[93],8,4,2,1,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-16k,16384,2,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,1,[93],8,4,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,1,[93],8,4,2,2,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-16k,16384,2,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,1,[93],8,4,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,1,[93],8,4,2,4,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-16k,16384,2,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,1,[93],8,4,2,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,2,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,4,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,8,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,16,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,32,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,64,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,128,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,256,hybrid,1,[93],8,8,1,1,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,512,hybrid,1,[93],8,8,1,1,LEGAL,,oom,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,oom,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,1024,hybrid,1,[93],8,8,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,2,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,1,[93],8,8,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,2,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,1,[93],8,8,1,4,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,2,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,1,[93],8,8,1,8,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,2,"[47, 46]",4,1,4,1,INVALID,batch 1 is not divisible by ADP 4,INVALID,,INVALID,,batch 1 is not divisible by ADP 4
+decode-16k,16384,2,hybrid,2,"[47, 46]",4,1,4,1,INVALID,batch 2 is not divisible by ADP 4,INVALID,,INVALID,,batch 2 is not divisible by ADP 4
+decode-16k,16384,4,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,2,"[47, 46]",4,1,4,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,2,"[47, 46]",4,2,2,1,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-16k,16384,2,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,2,"[47, 46]",4,2,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,2,"[47, 46]",4,2,2,2,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-16k,16384,2,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,2,"[47, 46]",4,2,2,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,2,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,2,"[47, 46]",4,4,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,2,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,2,"[47, 46]",4,4,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,2,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,4,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,8,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,16,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,32,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,64,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,128,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,256,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,512,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,1024,hybrid,2,"[47, 46]",4,4,1,4,LEGAL,,oom,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,1,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,INVALID,batch 1 is not divisible by ADP 2,INVALID,,INVALID,,batch 1 is not divisible by ADP 2
+decode-16k,16384,2,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,4,"[24, 23, 23, 23]",2,1,2,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,2,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,4,"[24, 23, 23, 23]",2,2,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,2,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,ok,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,ok,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,
+decode-16k,16384,1024,hybrid,4,"[24, 23, 23, 23]",2,2,1,2,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,2,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,4,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,8,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,16,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,32,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,64,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,128,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,256,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,512,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,PENDING,,PENDING,,paired simulation pending
+decode-16k,16384,1024,hybrid,8,"[12, 12, 12, 12, 12, 11, 11, 11]",1,1,1,1,LEGAL,,oom,ab959f2c2304f30c7fa17cdde50ba2a50f9f97d2c759771c1bc18d2f9a51d520,oom,9e95310d45fc544484292423cf2e32e490285df4778ce76056db8160a2d5fad6,

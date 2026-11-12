@@ -1,0 +1,84 @@
+{
+  "scope": "performance-only structural and cost validation",
+  "stage01_source_hash_mismatches": {},
+  "tests": {
+    "command": "env PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3_dcp.py tests/unit_tests/programs/test_kimi_k3.py -k 'cost_conservation or position_ownership or packed_layout or invalid or config_matches or text_graph_layer_types' -q -p no:cacheprovider",
+    "passed": 16,
+    "deselected": 10,
+    "failed": 0,
+    "new_tests": 13
+  },
+  "simulation": {
+    "count": 6,
+    "successful": 6,
+    "full_model_count": 0,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "heads": 96,
+    "heads_per_tp_rank": 12,
+    "latent": 512,
+    "rope": 64,
+    "kv_dimension": 576,
+    "output_head_dimension": 128,
+    "kv_dtype": "fp8",
+    "q_dtype": "bf16",
+    "partial_lse_dtype": "fp32",
+    "cast_and_output_dtype": "bf16",
+    "global_scan_fp8_flops": "2 * 96 * context * (576 + 512) for both C1 and C8",
+    "global_q_absorb_fp8_flops": 12582912,
+    "global_value_project_fp8_flops": 12582912,
+    "weights_and_scales_bytes_per_rank": 1572960,
+    "kv_global_bytes": {
+      "C1": "8 * context * 576",
+      "C8": "context * 576"
+    },
+    "C8": {
+      "q_allgather_input_bytes_per_rank": 13824,
+      "q_allgather_output_bytes_per_rank": 110592,
+      "q_allgather_remote_send_bytes_per_rank": 96768,
+      "q_allgather_group_remote_send_bytes": 774144,
+      "partial_bytes_per_rank": 196608,
+      "lse_bytes_per_rank": 384,
+      "pack_read_bytes_per_rank": 196992,
+      "pack_write_bytes_per_rank": 196992,
+      "a2a_total_bytes_argument": 196992,
+      "a2a_remote_send_bytes_per_rank": 172368,
+      "a2a_remote_receive_bytes_per_rank": 172368,
+      "a2a_group_remote_send_bytes": 1378944,
+      "merge_stats_read_bytes": 196992,
+      "merge_stats_write_bytes": 384,
+      "merge_sum_read_bytes": 197376,
+      "merge_sum_write_bytes": 24576,
+      "latent_cast_read_bytes": 24576,
+      "latent_cast_write_bytes": 12288,
+      "all_live_extra_buffer_upper_bound_bytes": 631296,
+      "upper_bound_note": "partial + LSE + send + receive + merge scratch + merged output + cast; excludes Q/KV/weights; actual liveness differs"
+    },
+    "C1": {
+      "collectives": 0,
+      "partial_bytes_per_rank": 24576,
+      "lse_bytes_per_rank": 48
+    }
+  },
+  "checks": [
+    "graph.validate and placement.validate on all six runs",
+    "position coverage and uniqueness, lengths 1/7/8/13/8192/131072",
+    "packed-offset bijection over all destinations/heads/components",
+    "independent scan/projection/KV formula assertions",
+    "unique 32 weight/scale identifiers",
+    "explicit Spawn shares storage for multiple consumers",
+    "KeepAlive retains KV to output boundary without reread"
+  ],
+  "precision_validation": "not required by user; not performed",
+  "known_limits": [
+    "仅 B1、TP8、DCP1/8 的单 MLA attention core；不是完整 Transformer 层或 93 层模型。",
+    "输入为 wq_b 后的 head-sharded Q 与已驻留 KV；不含 wq_a/q_norm/wq_b、新 KV 生成/写入、输出 gate/wo、AttnRes、MoE、输出头。",
+    "按用户更新不运行数值精度验证；CostOp 仅表达工作量/依赖，未执行真实 pack 或 softmax 数值运算。",
+    "exp/log/div/compare 按每次 1 FP32 FLOP 计费，未校准真实 kernel、launch、占用率或低 batch 效率。",
+    "preload 为 HBM 内物化拷贝，不是 SSD 加载；peak_hbm 含 preload 双缓冲，不能当稳态 KV。",
+    "采用现有集体通信及模拟调度模型；预测不代表真实 GB300 实测或后端已实现。",
+    "尚无完整模型 TP8 基线，未与当前最佳 DPA 作同口径比较；无端到端 30% 收益结论。",
+    "空分片仅验证位置/形状/依赖及初始化计费，未执行 -inf LSE 的数值参考。"
+  ]
+}

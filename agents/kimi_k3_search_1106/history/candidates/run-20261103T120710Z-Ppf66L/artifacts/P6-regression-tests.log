@@ -1,0 +1,13 @@
+......................F.......................                           [100%]
+=================================== FAILURES ===================================
+_________________ test_pp_projection_does_not_span_whole_model _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d9fbf0961e0>
+
+>   ???
+E   assert (7.895392123571074 / 8) < (1.0647417453352754 * 0.9)
+
+/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/tests/unit_tests/programs/test_kimi_k3_hybrid_contract.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit_tests/programs/test_kimi_k3_hybrid_contract.py::test_pp_projection_does_not_span_whole_model
+1 failed, 45 passed in 22.63s

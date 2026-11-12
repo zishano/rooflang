@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "阶段02性能仿真原型：B1 TP8 C1/C8 的单 MLA attention core，仅在此边界内通过",
+  "source_hashes": {
+    "programs/models/kimi_k3/dcp.py": "9e6057ae7d06f2e507d221d577213797026797a114f52d99c68ba5edcfa3d5a6",
+    "programs/presets/gb300.py": "ac43f182f475d5b450f0d912cdb987663eef594c57ea333acfe89d24f3cec2db",
+    "runtime/simulator.py": "40d6dcfc3d06513c8372480dbdf3a3f37d42996b51029525385ff6dbcd704d13",
+    "language/kernels/comm.py": "ae76a30241a3d757c0180189d8ab0e5c333d094ef06f7731ad28144f07fbe306",
+    "programs/experiments/kimi_k3_dcp_core.py": "fab4520c9fbf818bb275d1e1141ade73ed62efc4cbbdb2e9e5db91c6d6bb4cf9"
+  },
+  "modified_files": [
+    "programs/models/kimi_k3/dcp.py",
+    "programs/experiments/kimi_k3_dcp_core.py",
+    "tests/unit_tests/programs/test_kimi_k3_dcp.py",
+    "plan/方案A_分阶段执行/artifacts/02/reference_report.md",
+    "plan/方案A_分阶段执行/artifacts/02/cost_checks.json",
+    "plan/方案A_分阶段执行/artifacts/02/small_graph_results.jsonl",
+    "plan/方案A_分阶段执行/artifacts/02/handoff.json"
+  ],
+  "commands": [
+    "env PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3_dcp.py tests/unit_tests/programs/test_kimi_k3.py -k 'cost_conservation or position_ownership or packed_layout or invalid or config_matches or text_graph_layer_types' -q -p no:cacheprovider",
+    "env PYTHONPATH=.. timeout 120 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_dcp_core --context 8192 --dcp 1",
+    "env PYTHONPATH=.. timeout 120 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_dcp_core --context 8192 --dcp 8",
+    "env PYTHONPATH=.. timeout 120 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_dcp_core --context 131072 --dcp 1",
+    "env PYTHONPATH=.. timeout 120 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_dcp_core --context 131072 --dcp 8",
+    "env PYTHONPATH=.. timeout 120 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_dcp_core --context 3 --dcp 1",
+    "env PYTHONPATH=.. timeout 120 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_dcp_core --context 3 --dcp 8"
+  ],
+  "checks": [
+    "graph.validate and placement.validate on all six runs",
+    "position coverage and uniqueness, lengths 1/7/8/13/8192/131072",
+    "packed-offset bijection over all destinations/heads/components",
+    "independent scan/projection/KV formula assertions",
+    "unique 32 weight/scale identifiers",
+    "explicit Spawn shares storage for multiple consumers",
+    "KeepAlive retains KV to output boundary without reread"
+  ],
+  "known_limits": [
+    "仅 B1、TP8、DCP1/8 的单 MLA attention core；不是完整 Transformer 层或 93 层模型。",
+    "输入为 wq_b 后的 head-sharded Q 与已驻留 KV；不含 wq_a/q_norm/wq_b、新 KV 生成/写入、输出 gate/wo、AttnRes、MoE、输出头。",
+    "按用户更新不运行数值精度验证；CostOp 仅表达工作量/依赖，未执行真实 pack 或 softmax 数值运算。",
+    "exp/log/div/compare 按每次 1 FP32 FLOP 计费，未校准真实 kernel、launch、占用率或低 batch 效率。",
+    "preload 为 HBM 内物化拷贝，不是 SSD 加载；peak_hbm 含 preload 双缓冲，不能当稳态 KV。",
+    "采用现有集体通信及模拟调度模型；预测不代表真实 GB300 实测或后端已实现。",
+    "尚无完整模型 TP8 基线，未与当前最佳 DPA 作同口径比较；无端到端 30% 收益结论。",
+    "空分片仅验证位置/形状/依赖及初始化计费，未执行 -inf LSE 的数值参考。"
+  ],
+  "blocked_items": [],
+  "next_stage_allowed": true,
+  "next_stage": "03_KDA_TP_AGENT.md; 需要用户单独启动，本次不执行",
+  "budget_used": {
+    "small_graph_simulations": 6,
+    "limit": 8,
+    "full_model_simulations": 0,
+    "optimization_agents": 0,
+    "per_run_timeout_seconds": 120
+  },
+  "precision_validation": "out_of_scope_per_user",
+  "end_to_end_speedup_validated": false
+}

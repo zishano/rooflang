@@ -1,0 +1,52 @@
+--- P27/programs/models/kimi_k3/hybrid.py
++++ P28/programs/models/kimi_k3/hybrid.py
+@@ -1,5 +1,6 @@
+ """Hybrid attention integration with PP stages and stage-local EP on eight GPUs."""
+ from dataclasses import dataclass
++from fractions import Fraction
+ from rooflang.programs.models.kimi_k3.hybrid_optimizations.embedding_shard import embedding_column_split
+ from rooflang.language.optimization.split import column_split, row_split
+ 
+@@ -410,6 +411,7 @@
+                 for rank in range(config.ep):explicit[broad.outputs[f'o{rank}']]=hw.find_local_memory(group[rank])
+                 before[name]=broad
+             rank_dispatch=[];rank_combine=[];partials=[]
++            rank_pairs=[[] for _ in range(config.ep)]
+             output=combine.outputs['y']
+             for rank in range(config.ep):
+                 local_dispatch=type(dispatch)(dispatch.M,dispatch.D,dispatch.N_experts,
+@@ -450,9 +452,31 @@
+                         {'y':Tensor(down.outputs['y'].dtype,down.outputs['y'].shape)},dict(work),weights)
+                     part.weight_read_fraction=up.weight_read_fraction
+                     part.layer_id=lid;part.expert_id=expert_id;part.expert_shard_rank=rank
+-                    g.add_kernel(part);desired[part]=stage+rank;partials.append(part)
+-                    connect(rank_dispatch[rank],f'o{expert_id}',part,'x')
+-                    connect(part,'y',rank_combine[rank],f'i{expert_id}')
++                    # Draft A implementation: preserve every expert port, slice,
++                    # and materialized dispatch/partial-output tensor. No common
++                    # input, weight-read or accumulator cache credit is taken.
++                    rank_pairs[rank].append(part)
++            for rank,pairs in enumerate(rank_pairs):
++                fractions={part.weight_read_fraction for part in pairs}
++                if len(fractions)!=1:
++                    raise ValueError('grouped expert launch needs equal declared read fractions')
++                grouped_work={}
++                for part in pairs:
++                    for dtype,value in part.flops_by_dtype.items():
++                        grouped_work[dtype]=grouped_work.get(dtype,Fraction(0))+Fraction(value)
++                grouped=CostOp('grouped_tp_expert_pairs',
++                    {f'x{part.expert_id}':part.inputs['x'] for part in pairs},
++                    {f'y{part.expert_id}':part.outputs['y'] for part in pairs},
++                    grouped_work,
++                    {f'e{part.expert_id}_{name}':tensor for part in pairs for name,tensor in part.weights.items()})
++                grouped.weight_read_fraction=next(iter(fractions))
++                grouped.layer_id=lid;grouped.expert_shard_rank=rank
++                grouped.expert_ids=tuple(part.expert_id for part in pairs)
++                g.add_kernel(grouped);desired[grouped]=stage+rank;partials.append(grouped)
++                g.add_data_edge(rank_dispatch[rank],grouped,
++                    {f'o{eid}':f'x{eid}' for eid in grouped.expert_ids})
++                g.add_data_edge(grouped,rank_combine[rank],
++                    {f'y{eid}':f'i{eid}' for eid in grouped.expert_ids})
+             class ExpertPartialReduce(BatchedOutputReduce):
+                 @property
+                 def flops(self):return self.batch_factor*(self.world-1)*self.output_width

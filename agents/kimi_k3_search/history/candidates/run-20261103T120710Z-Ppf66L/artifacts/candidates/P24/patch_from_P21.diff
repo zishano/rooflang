@@ -1,0 +1,43 @@
+--- P21/programs/models/kimi_k3/hybrid.py
++++ P24/programs/models/kimi_k3/hybrid.py
+@@ -293,6 +293,40 @@
+     for k in preloads:g.add_control_edge(k,read_input)
+     _set_expert_weight_read_fraction(layers,B,1,config.ep)
+     for lid,layer in enumerate(layers):
++        # B trial: preserve original full routed norm, split only the following
++        # linear contraction rows. All partial hidden outputs are fully reduced
++        # before the unchanged MoE/residual joins. EP1 keeps parent fusion.
++        if config.ep > 1 and layer.routed_up is not None:
++            up=layer.routed_up
++            if up.K % config.ep:
++                raise ValueError('routed-up contraction rows not divisible by EP')
++            def routed_up_rows(kernel,degree):
++                before,parts,after=row_split(kernel,degree)
++                old=after['y']
++                full=BatchedOutputReduce(old.total_bytes,degree)
++                full.batch_factor=B;full.inputs=old.inputs;full.outputs=old.outputs
++                after['y']=full
++                for part in parts:part.weight_read_fraction=kernel.weight_read_fraction
++                return before,parts,after
++            incoming_controls=[e.src for e in g._in_edges(up) if not e.mapping]
++            outgoing_controls=[e.dst for e in g._out_edges(up) if not e.mapping]
++            prev,parts,nxt=g.split_kernel(routed_up_rows,up,config.ep)
++            scatter,reduce=prev['x'],nxt['y']
++            for predecessor in incoming_controls:g.add_control_edge(predecessor,scatter)
++            for successor in outgoing_controls:g.add_control_edge(reduce,successor)
++            stage=layer_stages[lid]*config.ep
++            scatter.layer_id=reduce.layer_id=lid
++            for rank,part in enumerate(parts):
++                part.layer_id=lid;desired[part]=stage+rank
++                memory=hw.find_local_memory(all_devices[stage+rank])
++                explicit[scatter.outputs[f'o{rank}']]=memory
++                explicit[reduce.inputs[f'i{rank}']]=memory
++            source=next(e.src for e in g._in_edges(scatter) if e.mapping)
++            consumer=next(e.dst for e in g._out_edges(reduce) if e.mapping)
++            explicit[scatter.inputs['x']]=hw.find_local_memory(all_devices[desired[source]])
++            explicit[reduce.outputs['y']]=hw.find_local_memory(all_devices[desired[consumer]])
++            layer.routed_up=reduce
++            continue
+         # Keep the routed branch on its existing leader, but consume the
+         # normalized combine tile directly in the sole routed-up projection.
+         # This retains normalization/GEMM work and routed-up weights while

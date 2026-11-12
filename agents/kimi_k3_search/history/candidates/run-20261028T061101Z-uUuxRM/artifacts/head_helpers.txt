@@ -1,0 +1,92 @@
+def _decode_head_split(kernel, n):
+    """Shard independent KDA heads, including persistent recurrent state."""
+    def shape(tensor):
+        result = list(tensor.shape)
+        result[1 if len(result) >= 4 else -1] //= n
+        return tuple(result)
+
+    previous = {}
+    for port, tensor in kernel.inputs.items():
+        dim = 1 if len(tensor.shape) >= 4 else len(tensor.shape) - 1
+        comm = Scatter(tensor.size_bytes, n, dim=dim)
+        comm.inputs = {"x": Tensor(tensor.dtype, tensor.shape)}
+        comm.outputs = {
+            f"o{rank}": Tensor(tensor.dtype, shape(tensor))
+            for rank in range(n)
+        }
+        previous[port] = comm
+    following = {}
+    for port, tensor in kernel.outputs.items():
+        dim = 1 if len(tensor.shape) >= 4 else len(tensor.shape) - 1
+        comm = Gather(tensor.size_bytes, n, dim=dim)
+        comm.inputs = {
+            f"i{rank}": Tensor(tensor.dtype, shape(tensor))
+            for rank in range(n)
+        }
+        comm.outputs = {"y": Tensor(tensor.dtype, tensor.shape)}
+        following[port] = comm
+    copies = []
+    for rank in range(n):
+        if isinstance(kernel, KimiK3DeltaAttn):
+            copy = KimiK3DeltaAttn(
+                kernel.B, kernel.H // n, kernel.S, kernel.K, kernel.V,
+                kernel.mode, kernel.chunk_size, kernel.conv_size,
+                kernel.dtype_, kernel.state_dtype)
+        elif isinstance(kernel, KimiK3DeltaAttnStateStore):
+            copy = KimiK3DeltaAttnStateStore(
+                kernel.B, kernel.H // n, kernel.S, kernel.K, kernel.V,
+                kernel.conv_size, kernel.state_dtype)
+        elif isinstance(kernel, ReadInput):
+            copy = ReadInput(kernel.n_elements // n, kernel.dtype_)
+        elif isinstance(kernel, Spawn):
+            copy = Spawn(kernel.world)
+        else:
+            raise TypeError(f"Unsupported KDA head split: {type(kernel).__name__}")
+        copy.inputs = {port: Tensor(tensor.dtype, shape(tensor))
+                       for port, tensor in kernel.inputs.items()}
+        copy.outputs = {port: Tensor(tensor.dtype, shape(tensor))
+                        for port, tensor in kernel.outputs.items()}
+        for port, tensor in kernel.weights.items():
+            dims = list(tensor.shape)
+            dims[1 if port.startswith("conv_") else 0] //= n
+            copy.weights[port] = Tensor(
+                tensor.dtype, tuple(dims),
+                weight_id=(tensor.weight_id, "head", rank))
+        copies.append(copy)
+    return previous, copies, following
+
+
+def _decode_head_persistence_split(kernel, n):
+    """Match KDA head shards and MLA batch shards at the persistence sink."""
+    previous = {}
+    for port, tensor in kernel.inputs.items():
+        dim = 1 if len(tensor.shape) >= 4 else 0
+        dims = list(tensor.shape)
+        dims[dim] //= n
+        comm = Scatter(tensor.size_bytes, n, dim=dim)
+        comm.inputs = {"x": Tensor(tensor.dtype, tensor.shape)}
+        comm.outputs = {
+            f"o{rank}": Tensor(tensor.dtype, tuple(dims))
+            for rank in range(n)
+        }
+        previous[port] = comm
+    copies = []
+    for _ in range(n):
+        copy = Nop()
+        for port, tensor in kernel.inputs.items():
+            dims = list(tensor.shape)
+            dims[1 if len(dims) >= 4 else 0] //= n
+            copy.inputs[port] = Tensor(tensor.dtype, tuple(dims))
+        copy.outputs = {port: Tensor(tensor.dtype, tensor.shape)
+                        for port, tensor in kernel.outputs.items()}
+        copies.append(copy)
+    following = {}
+    for port, tensor in kernel.outputs.items():
+        comm = Gather(tensor.size_bytes, n, dim=0)
+        comm.inputs = {f"i{rank}": Tensor(tensor.dtype, tensor.shape)
+                       for rank in range(n)}
+        comm.outputs = {"y": Tensor(tensor.dtype, tensor.shape)}
+        following[port] = comm
+    return previous, copies, following
+
+

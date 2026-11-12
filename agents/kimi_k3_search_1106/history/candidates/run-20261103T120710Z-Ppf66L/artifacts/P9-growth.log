@@ -1,0 +1,20 @@
+GROWTH_BATCH 1056
+[1/1]           ok decode-16k:gb300:g8:b1056:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (27.2s)
+GROWTH_BATCH 1088
+[1/1]          oom decode-16k:gb300:g8:b1088:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (28.6s)
+GROWTH_BATCH 1152
+[1/4]           ok decode-8k:gb300:g8:b1152:cp1:dp2:ep8:pp93:hybrid-v3:adp2:atp4:dcp4:ep8:pp93 (26.9s)
+[2/4]           ok decode-8k:gb300:g8:b1152:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (27.3s)
+[3/4]          oom decode-8k:gb300:g8:b1152:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp4:ep8:pp93 (29.1s)
+[4/4]          oom decode-8k:gb300:g8:b1152:cp1:dp4:ep8:pp93:hybrid-v3:adp4:atp2:dcp2:ep8:pp93 (29.5s)
+GROWTH_BATCH 1280
+[1/4]          oom decode-8k:gb300:g8:b1280:cp1:dp4:ep8:pp93:hybrid-v3:adp4:atp2:dcp2:ep8:pp93 (24.6s)
+[2/4]          oom decode-8k:gb300:g8:b1280:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp4:ep8:pp93 (25.5s)
+[3/4]          oom decode-8k:gb300:g8:b1280:cp1:dp2:ep8:pp93:hybrid-v3:adp2:atp4:dcp4:ep8:pp93 (27.6s)
+[4/4]           ok decode-8k:gb300:g8:b1280:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (28.6s)
+GROWTH_BATCH 2048
+[1/5]          oom decode-8k:gb300:g8:b2048:cp1:dp2:ep8:pp93:hybrid-v3:adp2:atp4:dcp4:ep8:pp93 (21.8s)
+[2/5]          oom decode-8k:gb300:g8:b2048:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp4:ep8:pp93 (21.7s)
+[3/5]          oom decode-8k:gb300:g8:b2048:cp1:dp4:ep8:pp93:hybrid-v3:adp4:atp2:dcp2:ep8:pp93 (21.8s)
+[4/5]          oom decode-8k:gb300:g8:b2048:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (22.2s)
+[5/5]          oom decode-16k:gb300:g8:b2048:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (22.8s)

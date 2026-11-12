@@ -1,0 +1,53 @@
+{
+  "run_id": "full-dpa-b8-l131072-c1",
+  "mode": "dpa",
+  "batch": 8,
+  "context": 131072,
+  "dcp": null,
+  "layers": 93,
+  "full_model": true,
+  "status": "ok",
+  "config": {
+    "cp": 1,
+    "dp": 8,
+    "ep": 8,
+    "pp": 1
+  },
+  "routing": "approximate_balanced_routing",
+  "graph_valid": true,
+  "placement_valid": true,
+  "kernel_count": 356493,
+  "layer_types": {
+    "KDA": 69,
+    "MLA": 24
+  },
+  "preload_us": 146688.52187428562,
+  "original_latency_us": 11615.151499774482,
+  "token_ready_us": 11615.151499774482,
+  "state_ready_us": 11616.151503663365,
+  "elapsed_us": 11615.151499774482,
+  "ideal_overlapped_us": 11594.170867776498,
+  "post_output_us": 1.0000038888829295,
+  "peak_memory_bytes": {
+    "n0-hbm3e-5": 247341277176.0,
+    "n0-hbm3e-2": 247341277176.0,
+    "n0-hbm3e-1": 247341277176.0,
+    "n0-hbm3e-6": 247341277176.0,
+    "n0-hbm3e-4": 247341277176.0,
+    "n0-hbm3e-0": 247341277176.0,
+    "n0-hbm3e-3": 247341277176.0,
+    "n0-hbm3e-7": 247341277176.0,
+    "n0-ssd-0": 16397991936.0,
+    "n0-dram-0": 32.0,
+    "n0-ssd-1": 1695744000.0,
+    "n0-ssd-2": 1695744000.0,
+    "n0-ssd-3": 1695744000.0,
+    "n0-ssd-4": 1695744000.0,
+    "n0-ssd-5": 1695744000.0,
+    "n0-ssd-6": 1695744000.0,
+    "n0-ssd-7": 1695744000.0
+  },
+  "tokens_per_s": 688.7555448721721,
+  "state_ready_tokens_per_s": 688.6962517213257,
+  "wall_time_s": 143.60818579792976
+}

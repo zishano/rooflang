@@ -1,0 +1,13 @@
+--- P7/programs/models/kimi_k3/hybrid.py
++++ P9/programs/models/kimi_k3/hybrid.py
+@@ -376,8 +376,8 @@
+     for lid,layer in enumerate(layers):
+         if layer.experts and config.ep > 1:
+             for op in (layer.sw_up, layer.sw_down):
+-                desired[op]=layer_stages[lid]*config.ep+config.ep-1
+-            desired[layer.routed_down]=layer_stages[lid]*config.ep+config.ep-2
++                desired[op]=layer_stages[lid]*config.ep+(1+lid%(config.ep-1) if A==1 and config.ep>=4 else config.ep-1)
++            desired[layer.routed_down]=layer_stages[lid]*config.ep+(1+(lid-1)%(config.ep-1) if A==1 and config.ep>=4 else config.ep-2)
+     # Placement preserves existing tensor memories on subsequent device changes.
+     # Assign expert ownership before the first tensor-memory placement.
+     for lid,layer in enumerate(layers):

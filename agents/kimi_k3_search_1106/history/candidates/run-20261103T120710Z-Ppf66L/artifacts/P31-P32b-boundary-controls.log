@@ -1,0 +1,6 @@
+ACTUAL_BOUNDARY parent 896
+[1/1]           ok decode-8k:gb300:g8:b896:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93:expert-tp:projection-tp (173.4s)
+ACTUAL_BOUNDARY parent 1024
+[1/2]           ok decode-8k:gb300:g8:b1024:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93:expert-tp:projection-tp (164.1s)
+[2/2]           ok decode-16k:gb300:g8:b1024:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93:expert-tp:projection-tp (165.5s)
+BOUNDARY_COMPLETE parent

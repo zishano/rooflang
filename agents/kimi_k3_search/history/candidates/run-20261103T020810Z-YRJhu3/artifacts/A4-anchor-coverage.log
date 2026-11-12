@@ -1,0 +1,13 @@
+Generated 12 cases; 12 remaining; workers=8
+[1/6]           ok decode-8k:gb300:g8:b8:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp1:ep8:pp93 (47.5s)
+[2/7]           ok decode-8k:gb300:g8:b8:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (47.5s)
+[3/8]           ok decode-8k:gb300:g8:b8:cp1:dp8:ep8:pp93:hybrid-v3:adp8:atp1:dcp1:ep8:pp93 (48.1s)
+[4/9]           ok decode-16k:gb300:g8:b8:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (48.1s)
+[5/10]           ok decode-16k:gb300:g8:b8:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp1:ep8:pp93 (48.4s)
+[6/11]           ok decode-16k:gb300:g8:b8:cp1:dp8:ep8:pp93:hybrid-v3:adp8:atp1:dcp1:ep8:pp93 (48.7s)
+[7/12]           ok decode-8k:gb300:g8:b128:cp1:dp8:ep8:pp93:hybrid-v3:adp8:atp1:dcp1:ep8:pp93 (48.8s)
+[8/12]           ok decode-16k:gb300:g8:b128:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (50.7s)
+[9/12]           ok decode-16k:gb300:g8:b128:cp1:dp8:ep8:pp93:hybrid-v3:adp8:atp1:dcp1:ep8:pp93 (50.9s)
+[10/12]           ok decode-16k:gb300:g8:b128:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp1:ep8:pp93 (52.5s)
+[11/12]           ok decode-8k:gb300:g8:b128:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp1:ep8:pp93 (54.7s)
+[12/12]           ok decode-8k:gb300:g8:b128:cp1:dp1:ep8:pp93:hybrid-v3:adp1:atp8:dcp8:ep8:pp93 (54.7s)

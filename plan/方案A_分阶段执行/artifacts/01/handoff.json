@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "acceptance_scope": "Timing simulation only; numerical precision validation waived explicitly by user on 2026-10-29. Structural, dependency and cost invariants remain mandatory.",
+  "scope": "Stage01 read-only audit and proposed latent contract",
+  "source_hashes": {
+    "programs/models/kimi_k3/config.py": "723f63f417577844d1dad37fdd30bb336f9e5df1060af2ff84ced20e02a12a36",
+    "programs/models/kimi_k3/model.py": "ccbd2f2e23252ff60defc07e851e2767abffad7b522fb9a39a31b9ee43170b51",
+    "programs/models/kimi_k3/optimization.py": "8260176c10990ba22af15481b060b303bd3a9e79556e0320c0a41de5d3fbedeb",
+    "programs/models/kimi_k3/__init__.py": "2187ce70f0be2bc482394f2bbf6cfe09b49525742c8d83f563fc073a144945a7",
+    "programs/presets/gb300.py": "ac43f182f475d5b450f0d912cdb987663eef594c57ea333acfe89d24f3cec2db",
+    "language/optimization/split.py": "039a46a74c70c6206578ce05476f6a11f3912b362b8cb64edf818e5ad9559330",
+    "language/kernels/forward.py": "693044b3acf3c2bb7212cc11509ca7574f4a83c49c89766e5804eb777b5a51d2",
+    "language/kernels/comm.py": "ae76a30241a3d757c0180189d8ab0e5c333d094ef06f7731ad28144f07fbe306",
+    "language/kernels/kernel.py": "8ecfb426200a63ec6dd02eee36335cfcbbae48d88799844e8540f16f81b55ffe",
+    "language/utils.py": "b133f4325bd9136ca95f6828e6c53fc5afdf7f114b9ee00370aaf4132f734c94",
+    "language/placement.py": "a2264080c1e648b5b06f8117ba6faa9ebd6d4cd9c335d8be7baab0b9247d0f19",
+    "runtime/simulator.py": "40d6dcfc3d06513c8372480dbdf3a3f37d42996b51029525385ff6dbcd704d13",
+    "programs/experiments/find_pareto_frontier.py": "2d15345abbf7326bf7aac8601ec34a473c47e20b0bbc25fad9022fb9ecb5e6ba",
+    "agents/find_pareto_frontier/AGENTS.md": "25b23362d9f2b3a640c8bfcdbc58c2e1c52b2a1a5722bd16f27b3250f6a73836",
+    "agents/find_pareto_frontier/run-agent.sh": "174c36ea94d45263bb6aac07a3441d3b69ab492b7f5b17d65604599f9e33f50c",
+    "agents/find_pareto_frontier/entrypoint.sh": "dd4934bebd8290e8b9bb765cda8f92e2d672bd42376baab652655f7b87daaf05",
+    "tests/unit_tests/programs/test_kimi_k3.py": "7638d20e2619bdb98a6c1094ea4bcbacb8d1c44029527996ee7af885638cff78",
+    "run_kimik3_pareto.sh": "af9940dc0b940e0899a114be051ca595e998cdc09b31fa2d6b58ef12cd0d0df2",
+    "run_kimik3_layer_timeline.sh": "935afa2ac464b802c1b606687c7071b7d2764e274eb50324184b4d5ce790b1f7",
+    "run_kimik3_agent.sh": "af09de84e7c4aa2d6c16f644c3ea77972d090e1a75bc409c8a21bf968e63aced",
+    "run_kimik3_prefill_layer_timeline.sh": "20f5c7fccbc2e4c2ad37d5389dea6ff2eca7491bf5e8758df620c4103da76aef",
+    "run_kimik3.sh": "09e7ae730ee276d5b5df22e2ee75e1e0924dda2b632289cbf8bc3396d0fbed1b"
+  },
+  "data_hashes": {
+    "results/kimi_k3_gb300_8gpu_decode/raw_results.jsonl": "4bbf83931e18efe5dfa9a333d5475485425180b889e395c857c49c4cd37fb88f",
+    "results/kimi_k3_gb300_8gpu_decode/all_points.csv": "d359dd6b313bd01f28758d51be85a9a9482202cce0c1cb7989836f1d9c342acd",
+    "results/kimi_k3_gb300_8gpu_decode/batch_16/all_points.csv": "71c13a24b24002e57b92252e23110bfea45bbf3c81832478d60842c4ec620e0e",
+    "results/kimi_k3_gb300_8gpu_decode/batch_16/pareto_frontier.csv": "3f50d21054a4e3d07d42192421e6f5659ce0e084f0981bbcc4e16d8d420f48ec",
+    "results/kimi_k3_gb300_8gpu_decode/batch_256/all_points.csv": "477cefbfa9c99c992c8c9f9f5795bcfc6eabefb437ee4007b5374b9af952d365",
+    "results/kimi_k3_gb300_8gpu_decode/batch_256/pareto_frontier.csv": "22fe34ffffd35b92cca99e0a65ba4b6361cca55cdcef3e7406c0321c71113cc4",
+    "results/kimi_k3_gb300_8gpu_decode/pareto_by_cp_frontier.csv": "303c6b64ac9bb9c6cfb29d2cdc3fdf30b8aabb7eda3cad158fc9acdf57cdbab7",
+    "results/kimi_k3_gb300_8gpu_decode/pareto_frontier.csv": "8704a92e9365b51c5b61e79670a4c0b8742ac2faf6f61eac02a8ea5577e9ac3f"
+  },
+  "modified_files": [
+    "plan/方案A_分阶段执行/artifacts/01/audit_readonly.py",
+    "plan/方案A_分阶段执行/artifacts/01/audit.json",
+    "plan/方案A_分阶段执行/artifacts/01/contract.md",
+    "plan/方案A_分阶段执行/artifacts/01/cost_ledger.json",
+    "plan/方案A_分阶段执行/artifacts/01/handoff.json"
+  ],
+  "commands": [
+    "git status --short",
+    "read-only sed/rg inspection",
+    "python3 plan/方案A_分阶段执行/artifacts/01/audit_readonly.py"
+  ],
+  "checks": {
+    "jsonl_count": 438,
+    "ok": 388,
+    "oom": 50,
+    "errors": 0,
+    "csv_field_consistency": true,
+    "combined_frontiers_match": true,
+    "simulations": 0,
+    "per_cp_frontier_match": true
+  },
+  "known_limits": [
+    "actual fp8 accumulator and quantization boundary",
+    "exact softmax scale/RoPE implementation omitted by current scalar kernel",
+    "MNNVL backend calibration",
+    "cross-kernel precision rounding equivalence"
+  ],
+  "blocked_items": [],
+  "next_stage_allowed": true,
+  "budget_used": {
+    "simulations": 0,
+    "gpu_runs": 0,
+    "agent_runs": 0,
+    "note": "Bounded read-only analysis; no 2–4 hour wall-time claim"
+  },
+  "next_action": "Stage02 timing/cost prototype is eligible under the revised scope; do not auto-start. Keep dtype accounting fixed and validate all structural and cost invariants."
+}

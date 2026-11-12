@@ -1,0 +1,62 @@
+FFFF..................F................................................. [ 64%]
+........................................                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_thirteen_layer_integration[1-1] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e775a886390>
+batch = 1, dcp = 1
+
+>   ???
+E   assert 0 == 1792
+E    +  where 0 = len([])
+E    +    where [] = LayerMeta(bridge=<rooflang.language.kernels.identity.Spawn object at 0x7e76b7361df0>, block_in_fan=<rooflang.language.... 0x7e76b512f800>, kv_sink=None, conv_state_read=<rooflang.language.kernels.forward.ReadInput object at 0x7e76b512c650>).experts
+
+/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/tests/unit_tests/programs/test_kimi_k3_hybrid.py:48: AssertionError
+_____________________ test_thirteen_layer_integration[1-8] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e76b3c156d0>
+batch = 1, dcp = 8
+
+>   ???
+E   assert 0 == 1792
+E    +  where 0 = len([])
+E    +    where [] = LayerMeta(bridge=<rooflang.language.kernels.identity.Spawn object at 0x7e76b72e4410>, block_in_fan=<rooflang.language.... 0x7e76a8c03b60>, kv_sink=None, conv_state_read=<rooflang.language.kernels.forward.ReadInput object at 0x7e76a8c00950>).experts
+
+/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/tests/unit_tests/programs/test_kimi_k3_hybrid.py:48: AssertionError
+_____________________ test_thirteen_layer_integration[8-1] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e76a14262d0>
+batch = 8, dcp = 1
+
+>   ???
+E   assert 0 == 1792
+E    +  where 0 = len([])
+E    +    where [] = LayerMeta(bridge=<rooflang.language.kernels.identity.Spawn object at 0x7e76b365c230>, block_in_fan=<rooflang.language.... 0x7e76a5c28530>, kv_sink=None, conv_state_read=<rooflang.language.kernels.forward.ReadInput object at 0x7e76a5b752e0>).experts
+
+/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/tests/unit_tests/programs/test_kimi_k3_hybrid.py:48: AssertionError
+_____________________ test_thirteen_layer_integration[8-8] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e76a5b74170>
+batch = 8, dcp = 8
+
+>   ???
+E   assert 0 == 1792
+E    +  where 0 = len([])
+E    +    where [] = LayerMeta(bridge=<rooflang.language.kernels.identity.Spawn object at 0x7e769c2af950>, block_in_fan=<rooflang.language.... 0x7e769cb5c260>, kv_sink=None, conv_state_read=<rooflang.language.kernels.forward.ReadInput object at 0x7e769cc06c90>).experts
+
+/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/tests/unit_tests/programs/test_kimi_k3_hybrid.py:48: AssertionError
+_________________ test_pp_projection_does_not_span_whole_model _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e769d22ecf0>
+
+>   ???
+E   assert (7.6251576025671675 / 8) < (1.0309624302097873 * 0.9)
+
+/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/tests/unit_tests/programs/test_kimi_k3_hybrid_contract.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit_tests/programs/test_kimi_k3_hybrid.py::test_thirteen_layer_integration[1-1]
+FAILED tests/unit_tests/programs/test_kimi_k3_hybrid.py::test_thirteen_layer_integration[1-8]
+FAILED tests/unit_tests/programs/test_kimi_k3_hybrid.py::test_thirteen_layer_integration[8-1]
+FAILED tests/unit_tests/programs/test_kimi_k3_hybrid.py::test_thirteen_layer_integration[8-8]
+FAILED tests/unit_tests/programs/test_kimi_k3_hybrid_contract.py::test_pp_projection_does_not_span_whole_model
+5 failed, 107 passed in 185.51s (0:03:05)

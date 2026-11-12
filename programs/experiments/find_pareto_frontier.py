@@ -46,6 +46,7 @@ finds one frontier over the combined candidates.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import csv
 import json
 import math
@@ -71,6 +72,44 @@ from rooflang.runtime.simulator import OOMError, Simulator
 
 
 _MODEL_NAME = None
+EVALUATION_VERSION = 'hybrid-audit-v1'
+
+
+def evaluation_manifest():
+    root = Path(__file__).resolve().parents[2]
+    paths = []
+    for directory in ('language', 'runtime', 'programs/presets',
+                      f'programs/models/{_MODEL_NAME}', 'programs/experiments'):
+        paths.extend((root / directory).rglob('*.py'))
+    hashes = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in sorted(paths)}
+    digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+    return {'evaluation_version': EVALUATION_VERSION, 'source_fingerprint': digest,
+            'source_hashes': hashes, 'model': _MODEL_NAME}
+
+
+def _check_run_manifest(output_dir, existing):
+    path = output_dir / 'evaluation_manifest.json'
+    expected = evaluation_manifest()
+    if existing:
+        if not path.exists() or json.loads(path.read_text()) != expected:
+            raise ValueError('Evaluation/source changed or unversioned results; use a fresh --output-dir')
+        if any(r.get('source_fingerprint') != expected['source_fingerprint'] for r in existing):
+            raise ValueError('Mixed source fingerprints; use a fresh --output-dir')
+    path.write_text(json.dumps(expected, indent=2, sort_keys=True) + '\n')
+
+
+def _hybrid_stage_work(graph, meta):
+    """Useful stage work only; persistence waits are not stage service work.
+
+Include state writes and current-KV generation, exclude preloads and pure
+completion/retention nodes. Actual scheduling and original latency unchanged.
+"""
+    from rooflang.programs.models.kimi_k3.dcp import KeepAlive
+    preloads = set(meta['preloads'])
+    return {k for k in graph.kernels if k not in preloads
+            and not isinstance(k, KeepAlive)
+            and not (isinstance(k, Nop) and not k.outputs)}
 
 
 def _select_model(name):
@@ -103,6 +142,8 @@ WORKLOADS = {
     "decode-128k": ("decode", 131072),
     "prefill-256k": ("prefill", 262144),
     "decode-256k": ("decode", 262144),
+    "prefill-512k": ("prefill", 524288),
+    "decode-512k": ("decode", 524288),
     "prefill-1m": ("prefill", 1048576),
     "decode-1m": ("decode", 1048576),
 }
@@ -148,14 +189,32 @@ class Case:
     dp: int
     ep: int
     pp_partition: tuple[int, ...]
+    parallel_family: str = "legacy"
+    attn_tp: int = 1
+    dcp: int = 1
 
     @property
     def case_id(self) -> str:
         partition = "-".join(map(str, self.pp_partition))
-        return (
+        legacy_id = (
             f"{self.workload}:{self.hardware}:g{self.n_gpus}:"
             f"b{self.batch_size}:cp{self.cp}:dp{self.dp}:ep{self.ep}:"
             f"pp{partition}"
+        )
+        if self.parallel_family == "hybrid":
+            return f"{legacy_id}:hybrid-v3:tp{self.attn_tp}:dcp{self.dcp}"
+        return legacy_id
+
+    @property
+    def display_id(self) -> str:
+        """Readable strategy label; keep case_id stable for existing resumes."""
+        if self.parallel_family != "hybrid":
+            return self.case_id
+        prefix = self.case_id.split(":hybrid-v3:", 1)[0]
+        partition = "-".join(map(str, self.pp_partition))
+        return (
+            f"{prefix}:hybrid-v3:adp{self.dp}:atp{self.attn_tp}:"
+            f"dcp{self.dcp}:ep{self.ep}:pp{partition}"
         )
 
 
@@ -163,7 +222,7 @@ SweepKey = tuple[str, str, int, int, int, int, tuple[int, ...]]
 
 
 def _sweep_key(case: Case) -> SweepKey:
-    return (
+    key = (
         case.workload,
         case.hardware,
         case.n_gpus,
@@ -172,10 +231,11 @@ def _sweep_key(case: Case) -> SweepKey:
         case.ep,
         case.pp_partition,
     )
+    return key if case.parallel_family == "legacy" else (*key, "hybrid-v3", case.attn_tp, case.dcp)
 
 
 def _record_sweep_key(record: dict) -> SweepKey:
-    return (
+    key = (
         record["workload"],
         record["hardware"],
         record["n_gpus"],
@@ -184,6 +244,10 @@ def _record_sweep_key(record: dict) -> SweepKey:
         record["ep"],
         tuple(record["pp_partition"]),
     )
+    return key if record.get("parallel_family", "legacy") == "legacy" else (
+        *key, ("hybrid-v3" if ':hybrid-v3:' in record.get('case_id','') else
+               "hybrid-v2" if ':hybrid-v2:' in record.get('case_id','') else "hybrid-v1"),
+        record["attn_tp"], record["dcp"])
 
 
 def _next_pending_batch(
@@ -274,7 +338,47 @@ def enumerate_cases(
     batch_multipliers: Sequence[int] | None,
     pp_degrees: Sequence[int] | None = None,
     max_batch_size: int | None = None,
+    parallel_families: Sequence[str] = ("legacy",),
+    hybrid_batch_sizes: Sequence[int] | None = None,
+    dcp_degrees: Sequence[int] | None = None,
+    attn_tp_degrees: Sequence[int] | None = None,
 ) -> Iterator[Case]:
+    if "hybrid" in parallel_families:
+        if (_MODEL_NAME != "kimi_k3" or set(hardware_names) != {"gb300"}
+                or set(gpu_counts) != {8}
+                or any(WORKLOADS[w][0] != "decode" for w in workloads)):
+            raise ValueError("hybrid requires kimi_k3, GB300, 8 GPUs and decode")
+        pps=_divisors(8) if pp_degrees is None else sorted(set(pp_degrees))
+        if any(pp not in _divisors(8) for pp in pps):
+            raise ValueError("hybrid PP must divide eight")
+        tps=_divisors(8) if attn_tp_degrees is None else sorted(set(attn_tp_degrees))
+        if (hybrid_batch_sizes is not None and any(type(b) is not int or b<1 for b in hybrid_batch_sizes)
+                or any(t not in _divisors(8) for t in tps)
+                or dcp_degrees is not None and any(c not in _divisors(8) for c in dcp_degrees)):
+            raise ValueError("hybrid requires positive batches and TP/DCP divisors of eight")
+        for workload in workloads:
+            for pp in pps:
+                if pp>N_LAYERS:continue
+                ep=8//pp
+                for tp in tps:
+                    if ep%tp:continue
+                    dpa=ep//tp
+                    if hybrid_batch_sizes is not None:
+                        batches=sorted(set(hybrid_batch_sizes))
+                    elif batch_multipliers is not None:
+                        batches=sorted({dpa*m for m in batch_multipliers})
+                    elif max_batch_size is not None:
+                        batches=[dpa*m for m in _default_batch_multipliers(max_batch_size//dpa)]
+                    else:
+                        batches=[dpa]
+                    dcps=[1] if dcp_degrees is None else sorted(set(dcp_degrees)&set(_divisors(tp)))
+                    for dcp in dcps:
+                        for batch in batches:
+                            if batch%dpa==0 and (max_batch_size is None or batch <= max_batch_size):
+                                yield Case(workload, "gb300", 8, batch, 1, dpa, ep,
+                                           _balanced_partition(N_LAYERS,pp), "hybrid", tp, dcp)
+    if "legacy" not in parallel_families:
+        return
     for workload in workloads:
         stage, seq_prefill = WORKLOADS[workload]
         for n_gpus in gpu_counts:
@@ -376,7 +480,7 @@ def _peak_memory_gb(result, kind: str) -> float:
 def _kv_cache_memory(result) -> dict[Memory, float]:
     usage = {}
     for footprint in result.memory_footprints:
-        if footprint.role != "kv_cache":
+        if footprint.role not in ("kv_cache", "attention_state"):
             continue
         usage[footprint.memory] = \
             usage.get(footprint.memory, 0.0) + footprint.size_bytes
@@ -569,13 +673,31 @@ def run_case(case: Case) -> dict:
     stage, seq_prefill = WORKLOADS[case.workload]
     record = {
         "case_id": case.case_id,
+        "display_id": case.display_id,
         **asdict(case),
         "pp": len(case.pp_partition),
         "stage": stage,
         "seq_prefill": seq_prefill,
         "pid": os.getpid(),
     }
+    provenance = evaluation_manifest()
+    record.update(evaluation_version=EVALUATION_VERSION,
+                  source_fingerprint=provenance['source_fingerprint'])
+    result = None
     try:
+        hybrid_meta = None
+        if case.parallel_family not in ("legacy", "hybrid"):
+            raise ValueError("unknown parallel family")
+        if case.parallel_family == "hybrid":
+            if (_MODEL_NAME != "kimi_k3" or stage != "decode" or case.hardware != "gb300"
+                    or case.n_gpus != 8 or case.cp != 1
+                    or sum(case.pp_partition)!=N_LAYERS):
+                raise ValueError("invalid Kimi hybrid case")
+            from rooflang.programs.models.kimi_k3.hybrid import HybridConfig, optimize_model_hybrid_decode
+            hybrid_config = HybridConfig(batch=case.batch_size, context=seq_prefill, dcp=case.dcp,
+                                         tp=case.attn_tp,dpa=case.dp,ep=case.ep,
+                                         pp=len(case.pp_partition),pp_partition=case.pp_partition)
+            hybrid_config.validate()
         hardware = build_hardware(case.hardware, case.n_gpus)
         graph, layers, emb, read_input, kv_reads, output_head = declare_model(
             batch_size=case.batch_size,
@@ -589,7 +711,17 @@ def run_case(case: Case) -> dict:
             pp_partition=list(case.pp_partition),
             n_gpus=case.n_gpus,
         )
-        if stage == "prefill":
+        if case.parallel_family == "hybrid":
+            graph, placement, hybrid_meta = optimize_model_hybrid_decode(
+                graph, layers, hardware, emb, read_input, kv_reads, output_head,
+                config=hybrid_config)
+            record.update(routing="approximate_balanced_routing", cache_scope="snapshot_no_append",
+                          attn_dp=case.dp, layout_version="hybrid-v3",
+                          pipeline_scope="single_wave; stage throughput/overlap are analytic projections",
+                          pp_send_count=len(hybrid_meta['pp_sends']),
+                          attention_state_bytes=sum(t.size_bytes for k in hybrid_meta['preloads']
+                                                    for t in k.outputs.values()))
+        elif stage == "prefill":
             graph, placement = optimize_model_cluster_prefill(
                 graph, layers, hardware, emb, read_input, output_head,
                 **kwargs,
@@ -610,11 +742,16 @@ def run_case(case: Case) -> dict:
         )
         duration_us = output_end_us - result.measurement_start_us
         duration_s = duration_us / 1e6
+        token_end_us = max(e.end_us for e in result.trace if isinstance(e.kernel, Sampling))
+        state_end_us = (max(e.end_us for e in result.trace if e.kernel is hybrid_meta['state_ready'])
+                        if hybrid_meta is not None else result.total_time_us)
         tokens_per_user = seq_prefill if stage == "prefill" else 1
         total_tokens = case.batch_size * tokens_per_user
         record.update({
             "status": "ok",
             "latency_ms": duration_us / 1000,
+            "token_ready_ms": (token_end_us - result.measurement_start_us) / 1000,
+            "state_ready_ms": (state_end_us - result.measurement_start_us) / 1000,
             "preload_ms": result.measurement_start_us / 1000,
             "post_output_ms": (result.total_time_us - output_end_us) / 1000,
             "tokens_per_s_user": tokens_per_user / duration_s,
@@ -626,6 +763,13 @@ def run_case(case: Case) -> dict:
             "peak_ssd_gb": _peak_memory_gb(result, "ssd"),
             "kernel_count": len(graph.kernels),
         })
+        state_duration_s = (state_end_us - result.measurement_start_us) / 1e6
+        record.update(tokens_per_s_user_state_ready=tokens_per_user / state_duration_s,
+                      tokens_per_s_gpu_state_ready=total_tokens / state_duration_s / case.n_gpus,
+                      pipeline_projection='analytic_only; not executed multi-batch scheduling')
+        if hybrid_meta is not None:
+            record['contract'] = hybrid_meta['contract']
+            output_path = _hybrid_stage_work(graph, hybrid_meta)
         kv_cache_memory = _kv_cache_memory(result)
         pp_degree = len(case.pp_partition)
         concurrent_batches = _concurrent_kv_batches(
@@ -675,6 +819,34 @@ def run_case(case: Case) -> dict:
             "error": f"{type(error).__name__}: {error}",
         })
     record["wall_time_s"] = time.perf_counter() - started
+    # Optional observer runs after all original metrics have been finalized.
+    # Reporting failure must never turn a successful simulation into an error.
+    feedback_root = os.environ.get("ROOFLANG_DENSE_FEEDBACK_DIR")
+    if feedback_root:
+        try:
+            from rooflang.analysis.dense_feedback import (
+                load_input, profile_simulation, write_report,
+            )
+            profile = profile_simulation(
+                {**record, "model": _MODEL_NAME, "precision": "model_defined"},
+                result, locals().get("graph"), locals().get("placement"),
+                locals().get("hardware"), locals().get("layers", ()))
+            baseline = None
+            baseline_root = os.environ.get("ROOFLANG_DENSE_FEEDBACK_BASELINE")
+            if baseline_root:
+                baseline_path = Path(baseline_root)
+                if baseline_path.is_dir():
+                    baseline_path = baseline_path / case.case_id / "profile.json"
+                if baseline_path.is_file():
+                    baseline = load_input(baseline_path, case.case_id)
+                else:
+                    profile["limitations"].append(
+                        f"Baseline profile unavailable: {baseline_path}")
+            write_report(profile, Path(feedback_root) / case.case_id, baseline)
+        except Exception as error:
+            import sys
+            print(f"[dense-feedback] {case.case_id}: {type(error).__name__}: {error}",
+                  file=sys.stderr, flush=True)
     return record
 
 
@@ -760,9 +932,40 @@ def _cp_plot_frontiers(
     """Compute a separate multi-batch frontier for each CP degree."""
     frontiers = {}
     for cp in cp_degrees:
-        cp_records = [record for record in records if record.get("cp") == cp]
+        cp_records = [record for record in records if record.get("cp") == cp
+                      and record.get("parallel_family", "legacy") == "legacy"]
         for key, points in _combined_plot_frontiers(cp_records).items():
             frontiers[(*key, cp)] = points
+    return frontiers
+
+
+def _dcp_plot_frontiers(
+    records: Sequence[dict], dcp_degrees: Sequence[int],
+    timings: Sequence[str],
+) -> dict[tuple, list[dict]]:
+    """Compute a hybrid frontier per DCP degree and timing projection."""
+    frontiers = {}
+    for timing in timings:
+        user_metric, gpu_metric = THROUGHPUT_METRICS[timing]
+        memory_feasible_field = MEMORY_FEASIBILITY_FIELDS[timing]
+        for dcp in dcp_degrees:
+            dcp_records = [
+                record for record in records
+                if record.get("parallel_family") == "hybrid"
+                and record.get("dcp") == dcp
+            ]
+            for key, points in grouped_frontiers(
+                    dcp_records, user_metric, gpu_metric,
+                    memory_feasible_field).items():
+                frontiers[(*key, dcp, timing)] = [
+                    {
+                        **point,
+                        _PLOT_USER_METRIC: point[user_metric],
+                        _PLOT_GPU_METRIC: point[gpu_metric],
+                        "_plot_timing": timing,
+                    }
+                    for point in points
+                ]
     return frontiers
 
 
@@ -800,6 +1003,9 @@ def _point_label(point: dict) -> str:
     """Return the batch size and parallelism settings for a frontier point."""
     timing = point.get("_plot_timing", "")
     timing_label = f"{timing} " if timing else ""
+    if point.get("parallel_family") == "hybrid":
+        return (f"{timing_label}B{point['batch_size']} "
+                f"ADP{point['dp']}/ATP{point['attn_tp']}/DCP{point['dcp']}/EP{point['ep']}/PP{point['pp']}")
     return (
         f"{timing_label}B{point['batch_size']} "
         f"CP{point['cp']}/DP{point['dp']}/EP{point['ep']}/PP{point['pp']}"
@@ -1051,6 +1257,46 @@ def write_outputs(
         plt.close(figure)
 
 
+def write_strategy_outputs(output_dir, records, model, point_labels=False, axis_scale="linear"):
+    """Compare strategy families using original timings only, never ideal overlap."""
+    groups = {}
+    for r in records:
+        if r.get("status") != "ok":
+            continue
+        key = (r["workload"], r["hardware"], r["n_gpus"])
+        groups.setdefault(key, []).append(r)
+    overall = [p for rs in groups.values() for p in pareto_frontier(rs)]
+    _write_csv(output_dir / "pareto_frontier_original.csv", overall)
+    curves = []
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    for (workload, hardware, n_gpus), rs in groups.items():
+        families = {}
+        for r in rs:
+            label = (f"PP{r['pp']}/EP{r['ep']}/ADP{r['dp']}/ATP{r['attn_tp']}/DCP{r['dcp']}" if r.get("parallel_family") == "hybrid"
+                     else "Legacy CP/DP/EP/PP")
+            families.setdefault(label, []).append(r)
+        fig, axis = plt.subplots(figsize=(9, 6))
+        for label, points in sorted(families.items()):
+            frontier = pareto_frontier(points)
+            curves.extend(dict(p, strategy_label=label, timing="original") for p in frontier)
+            axis.plot([p['tokens_per_s_user'] for p in frontier],
+                      [p['tokens_per_s_gpu'] for p in frontier], marker='o', label=label)
+            if point_labels:
+                for p in frontier:
+                    axis.annotate(f"B{p['batch_size']}", (p['tokens_per_s_user'],p['tokens_per_s_gpu']),
+                                  xytext=(3, 3), textcoords='offset points', fontsize=7)
+        if axis_scale == 'log':
+            axis.set_xscale('log', base=2); axis.set_yscale('log', base=2)
+        axis.set_xlabel('tokens/s/user'); axis.set_ylabel('tokens/s/GPU')
+        axis.set_title(f'{model}: original timing, {workload}, {hardware}, {n_gpus} GPUs')
+        axis.legend(); axis.grid(True, alpha=.25); fig.tight_layout()
+        fig.savefig(output_dir / f'pareto_strategies_original_{workload}_{hardware}_{n_gpus}gpu.png', dpi=160)
+        plt.close(fig)
+    _write_csv(output_dir / 'pareto_strategies_original.csv', curves)
+
+
 def write_cp_comparison_outputs(
     output_dir: Path,
     records: Sequence[dict],
@@ -1139,11 +1385,109 @@ def write_cp_comparison_outputs(
         plt.close(figure)
 
 
+def write_dcp_comparison_outputs(
+    output_dir: Path,
+    records: Sequence[dict],
+    model: str,
+    dcp_degrees: Sequence[int],
+    axis_scale: str = "linear",
+    point_labels: bool = False,
+    timings: Sequence[str] = tuple(THROUGHPUT_METRICS),
+) -> None:
+    """Plot timing projections for each multi-batch hybrid DCP frontier."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    dcp_degrees = tuple(sorted(set(dcp_degrees)))
+    timings = tuple(dict.fromkeys(timings))
+    frontiers = _dcp_plot_frontiers(records, dcp_degrees, timings)
+    for timing in timings:
+        _write_csv(
+            output_dir / f"pareto_by_dcp_{timing}_frontier.csv",
+            [point for key, points in frontiers.items()
+             if key[-1] == timing for point in points],
+        )
+    if not frontiers:
+        return
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import FuncFormatter
+
+    groups = sorted({key[:3] for key in frontiers})
+    for workload, hardware, n_gpus in groups:
+        key = (workload, hardware, n_gpus)
+        all_points = [point for fkey, points in frontiers.items()
+                      if fkey[:3] == key for point in points]
+        x_limits, y_limits = _shared_axis_limits(
+            {key: all_points}, workload, [n_gpus], [hardware],
+            _PLOT_USER_METRIC, _PLOT_GPU_METRIC, axis_scale)
+        figure, axes = plt.subplots(
+            1, len(timings), figsize=(7 * len(timings), 5.5), squeeze=False)
+        axes = axes[0]
+        dcp_colors = {1: "C0", 2: "C1", 4: "C2", 8: "C3"}
+        dcp_markers = {1: "o", 2: "s", 4: "^", 8: "D"}
+        timing_styles = {"original": "-", "elapsed": "--", "overlapped": ":"}
+        for axis, timing in zip(axes, timings):
+            for dcp in dcp_degrees:
+                points = frontiers.get((*key, dcp, timing), [])
+                if not points:
+                    continue
+                color = dcp_colors[dcp]
+                axis.plot(
+                    [point[_PLOT_USER_METRIC] for point in points],
+                    [point[_PLOT_GPU_METRIC] for point in points],
+                    color=color, marker=dcp_markers[dcp], markersize=6,
+                    linestyle=timing_styles[timing], linewidth=1.5, alpha=0.85,
+                    label=f"DCP{dcp}",
+                )
+                if point_labels:
+                    for point in points:
+                        axis.annotate(
+                            f"B{point['batch_size']}",
+                            (point[_PLOT_USER_METRIC], point[_PLOT_GPU_METRIC]),
+                            xytext=(4, 4), textcoords="offset points",
+                            fontsize=7, color=color,
+                        )
+        unit_base = 1024 if axis_scale == "log" else 1000
+        formatter = FuncFormatter(
+            lambda value, position: _plain_tick_label(
+                value, position, unit_base))
+        for axis, timing in zip(axes, timings):
+            if axis_scale == "log":
+                axis.set_xscale("log", base=2)
+                axis.set_yscale("log", base=2)
+            axis.xaxis.set_major_formatter(formatter)
+            axis.yaxis.set_major_formatter(formatter)
+            axis.set_xlim(x_limits)
+            axis.set_ylim(y_limits)
+            axis.set_xlabel("tokens/s/user")
+            axis.set_title(timing.capitalize())
+            axis.grid(True, which="major", alpha=0.25)
+            axis.legend(title="Decode CP", fontsize=8)
+        axes[0].set_ylabel("tokens/s/GPU")
+        figure.suptitle(
+            f"{model} Hybrid Pareto by DCP: {workload}, "
+            f"{hardware}, {n_gpus} GPUs")
+        figure.tight_layout()
+        figure.savefig(
+            output_dir / (
+                f"pareto_by_dcp_{workload}_{hardware}_{n_gpus}gpu_"
+                f"{'_'.join(timings)}.png"),
+            dpi=160,
+        )
+        plt.close(figure)
+
+
+def _grows(case: Case, grow_batches: bool | set[str]) -> bool:
+    """Boolean API grows all families; a family set supports mixed finite/growing runs."""
+    return grow_batches if isinstance(grow_batches, bool) else case.parallel_family in grow_batches
+
+
 def _pending_sweeps(
     cases: Iterable[Case],
     completed_ids: set[str],
     baseline_oom_cutoffs: dict[SweepKey, int] | None = None,
-    grow_batches: bool = False,
+    grow_batches: bool | set[str] = False,
 ) -> deque[deque[Case]]:
     """Group pending cases into batch-ordered, baseline-OOM-capped sweeps."""
     baseline_oom_cutoffs = baseline_oom_cutoffs or {}
@@ -1155,7 +1499,7 @@ def _pending_sweeps(
     for key, sweep_cases in grouped_cases.items():
         sweep_cases.sort(key=lambda case: case.batch_size)
         oom_cutoff = baseline_oom_cutoffs.get(key)
-        if grow_batches:
+        if _grows(sweep_cases[0],grow_batches):
             candidate = _next_pending_batch(
                 sweep_cases[0], completed_ids, oom_cutoff)
             pending = deque([candidate] if candidate is not None else [])
@@ -1176,7 +1520,7 @@ def _run_parallel(
     raw_path: Path,
     completed_ids: set[str],
     baseline_oom_cutoffs: dict[SweepKey, int] | None = None,
-    grow_batches: bool = False,
+    grow_batches: bool | set[str] = False,
 ) -> list[dict]:
     baseline_oom_cutoffs = baseline_oom_cutoffs or {}
     sweeps = _pending_sweeps(
@@ -1208,6 +1552,7 @@ def _run_parallel(
                 except BaseException as error:
                     record = {
                         "case_id": case.case_id,
+                        "display_id": case.display_id,
                         **asdict(case),
                         "status": "worker_error",
                         "error": f"{type(error).__name__}: {error}",
@@ -1218,13 +1563,13 @@ def _run_parallel(
                 completed += 1
                 print(
                     f"[{completed}/{submitted}] {record['status']:>12} "
-                    f"{case.case_id} ({record.get('wall_time_s', 0):.1f}s)",
+                    f"{case.display_id} ({record.get('wall_time_s', 0):.1f}s)",
                     flush=True,
                 )
                 status = record.get("status")
-                if status == "oom" or (grow_batches and status != "ok"):
+                if status == "oom" or (_grows(case,grow_batches) and status != "ok"):
                     sweep.clear()
-                elif grow_batches and not sweep:
+                elif _grows(case,grow_batches) and not sweep:
                     oom_cutoff = baseline_oom_cutoffs.get(_sweep_key(case))
                     candidate = _next_pending_batch(
                         replace(case, batch_size=case.batch_size * 2),
@@ -1246,10 +1591,22 @@ def _parser() -> argparse.ArgumentParser:
         "--model", choices=MODEL_NAMES, default="dsv4_pro",
         help="Model implementation (default: dsv4_pro)",
     )
+    parser.add_argument("--parallel-families", nargs="+", choices=("legacy", "hybrid"),
+                        default=["legacy"], help="legacy CP/DP/EP/PP and/or validated Kimi TP/DCP")
+    parser.add_argument("--hybrid-batch-sizes", nargs="+", type=int,
+                        help="Optional finite hybrid batch list; default doubles from Attention DP until OOM")
+    parser.add_argument("--attn-tp-degrees", nargs="+", type=int, choices=(1,2,4,8),
+                        help="Hybrid TP filter; default enumerates divisors of eight")
+    parser.add_argument("--dcp-degrees", nargs="+", type=int, choices=(1,2,4,8),
+                        help="Hybrid DCP filter; default is 1 (disabled); pass 1 2 4 8 to enumerate legal divisors of TP")
     parser.add_argument(
         "--output-dir", type=Path, default=Path("dsv4_pro_pareto"),
         help="Result directory (default: dsv4_pro_pareto)",
     )
+    parser.add_argument("--dense-feedback-dir", type=Path,
+                        help="Optionally write profile.json and dense_feedback.md per completed case")
+    parser.add_argument("--dense-feedback-baseline", type=Path,
+                        help="Read-only baseline profile root (same case_id) or single profile file")
     parser.add_argument(
         "--workers", type=int, default=8,
         help="Parallel simulation processes (default: 8)",
@@ -1299,6 +1656,16 @@ def _parser() -> argparse.ArgumentParser:
         help="Also plot separate multi-batch Pareto curves by CP degree",
     )
     parser.add_argument(
+        "--plot-dcp-degrees", nargs="+", type=int, choices=(1, 2, 4, 8),
+        help="Also plot separate multi-batch hybrid Pareto curves by DCP degree",
+    )
+    parser.add_argument(
+        "--plot-dcp-timings", "--plot-dcp-timing", dest="plot_dcp_timings",
+        nargs="+", choices=tuple(THROUGHPUT_METRICS),
+        default=tuple(THROUGHPUT_METRICS),
+        help="Timing projections to draw together for each DCP degree",
+    )
+    parser.add_argument(
         "--dry-run", action="store_true",
         help="Print the generated case count without running simulations",
     )
@@ -1320,7 +1687,17 @@ def _parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.dense_feedback_baseline and not args.dense_feedback_dir:
+        raise ValueError("--dense-feedback-baseline requires --dense-feedback-dir")
+    if args.dense_feedback_dir:
+        os.environ["ROOFLANG_DENSE_FEEDBACK_DIR"] = str(args.dense_feedback_dir.resolve())
+    if args.dense_feedback_baseline:
+        os.environ["ROOFLANG_DENSE_FEEDBACK_BASELINE"] = str(args.dense_feedback_baseline.resolve())
     _select_model(args.model)
+    if args.hybrid_batch_sizes is not None and any(b<1 for b in args.hybrid_batch_sizes):
+        raise ValueError("--hybrid-batch-sizes must be positive")
+    if args.max_batch_size is not None and args.max_batch_size<1:
+        raise ValueError("--max-batch-size must be positive")
     if args.workers <= 0:
         raise ValueError("--workers must be positive")
     if args.batch_multipliers is not None and any(
@@ -1332,17 +1709,34 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.plot_cp_degrees is not None and any(
             cp <= 0 for cp in args.plot_cp_degrees):
         raise ValueError("--plot-cp-degrees must be positive")
+    if args.plot_dcp_degrees is not None and any(
+            dcp <= 0 for dcp in args.plot_dcp_degrees):
+        raise ValueError("--plot-dcp-degrees must be positive")
 
     def write_requested_outputs(records: Sequence[dict]) -> None:
         write_outputs(
             args.output_dir, records, args.model,
             point_labels=args.point_labels,
             axis_scale=args.axis_scale)
+        if (any(r.get("parallel_family") == "hybrid" for r in records)
+                and not args.plot_dcp_degrees):
+            write_strategy_outputs(args.output_dir, records, args.model,
+                                   args.point_labels, args.axis_scale)
         if args.plot_cp_degrees:
             write_cp_comparison_outputs(
                 args.output_dir, records, args.model,
                 args.plot_cp_degrees, axis_scale=args.axis_scale,
                 point_labels=args.point_labels)
+        if args.plot_dcp_degrees:
+            dcp_records = [
+                record for record in records
+                if record.get("workload") in args.workloads
+            ]
+            write_dcp_comparison_outputs(
+                args.output_dir, dcp_records, args.model,
+                args.plot_dcp_degrees, axis_scale=args.axis_scale,
+                point_labels=args.point_labels,
+                timings=args.plot_dcp_timings)
         for batch_size in sorted(set(args.plot_batch_sizes or [])):
             batch_records = [
                 record for record in records
@@ -1358,6 +1752,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 point_labels=args.point_labels,
                 axis_scale=args.axis_scale,
                 fixed_batch_size=batch_size)
+            if any(r.get("parallel_family") == "hybrid" for r in batch_records):
+                write_strategy_outputs(args.output_dir / f"batch_{batch_size}", batch_records,
+                                       args.model, args.point_labels, args.axis_scale)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     raw_path = args.output_dir / "raw_results.jsonl"
@@ -1378,19 +1775,37 @@ def main(argv: Sequence[str] | None = None) -> int:
         batch_multipliers=args.batch_multipliers,
         pp_degrees=args.pp_degrees,
         max_batch_size=args.max_batch_size,
+        parallel_families=args.parallel_families,
+        hybrid_batch_sizes=args.hybrid_batch_sizes,
+        dcp_degrees=args.dcp_degrees,
+        attn_tp_degrees=args.attn_tp_degrees,
     ))
-    grow_batches = (
-        args.batch_multipliers is None and args.max_batch_size is None)
+    grow_batches = set()
+    if args.batch_multipliers is None and args.max_batch_size is None:
+        grow_batches=set(args.parallel_families)
+        if args.hybrid_batch_sizes is not None:grow_batches.discard('hybrid')
     if args.dry_run:
-        if grow_batches:
+        if "hybrid" in args.parallel_families:
+            print(f"Hybrid: {sum(c.parallel_family == 'hybrid' for c in cases)} "
+                  f"{'batch sweeps (double until OOM)' if 'hybrid' in grow_batches else 'explicit cases'}; "
+                  f"batches={args.hybrid_batch_sizes or 'legal quantum x multipliers'}, "
+                  f"ATP={args.attn_tp_degrees or 'stage divisors'}, DCP={args.dcp_degrees or [1]}")
+            for c in cases:
+                if c.parallel_family=='hybrid':
+                    print(f"  {c.display_id} (PP={len(c.pp_partition)}, layers={c.pp_partition})")
+        if grow_batches and "hybrid" not in args.parallel_families:
             print(
                 f"Generated {len(cases)} batch sweeps; "
                 "each doubles until baseline OOM"
             )
         else:
             print(f"Generated {len(cases)} cases")
+            if grow_batches:
+                print(f"Auto-growing families: {', '.join(sorted(grow_batches))}; listed batches are sweep seeds.")
         return 0
 
+    if 'hybrid' in args.parallel_families:
+        _check_run_manifest(args.output_dir, existing)
     latest_records = {record["case_id"]: record for record in existing}
     completed_ids = {
         case_id for case_id, record in latest_records.items()

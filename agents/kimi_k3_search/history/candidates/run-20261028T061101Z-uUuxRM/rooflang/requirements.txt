@@ -1,0 +1,7 @@
+# Copyright (c) 2026 Ziyue Yang
+# Licensed under the MIT License.
+
+networkx>=3.0
+matplotlib>=3.7
+pytest>=7.0
+pytest-cov>=7.1

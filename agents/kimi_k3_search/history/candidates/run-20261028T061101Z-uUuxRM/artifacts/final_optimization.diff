@@ -1,0 +1,475 @@
+--- /workspace/artifacts/baseline/optimization.py	2026-10-27 09:02:14.234549881 +0000
++++ /workspace/rooflang/programs/models/kimi_k3/optimization.py	2026-10-28 08:49:55.645225858 +0000
+@@ -11,11 +11,16 @@
+     AllGather, Broadcast, CommKernel, Gather, Reduce, Scatter, Send,
+ )
+ from rooflang.language.kernels.forward import (
+-    KimiK3DeltaAttnCpMerge, KimiK3DeltaAttnCpSummary, Nop,
++    Embedding, Gemm, KimiK3DeltaAttnCpMerge, KimiK3DeltaAttnCpSummary,
++    Nop, StridedGemm, KimiK3DeltaAttn, KimiK3DeltaAttnStateStore, ReadInput,
+ )
++from rooflang.language.kernels.identity import Spawn
++from rooflang.language.kernels.kernel import Kernel
++from rooflang.runtime.simulator import Simulator
+ from rooflang.language.optimization.comm import optimize_comms
+ from rooflang.language.optimization.split import (
+-    batch_split, context_split_decode, context_split_prefill, general_dup,
++    batch_split, row_split, column_split, context_split_decode, context_split_prefill,
++    general_dup,
+ )
+ from rooflang.language.placement import Placement
+ from rooflang.language.tensor import Tensor
+@@ -738,6 +743,367 @@
+     return g, placement
+ 
+ 
++def _deduplicate_alias_allgathers(g):
++    """Reuse gathers of identical Spawn aliases with explicit output fan-out."""
++    groups = defaultdict(list)
++    for kernel in g.topological_sort():
++        if not isinstance(kernel, AllGather) or any(
++                not edge.dst._requires_placement for edge in g._out_edges(kernel)):
++            continue
++        sources = {}
++        for edge in g._in_edges(kernel):
++            for output_name, input_name in edge.mapping.items():
++                source = edge.src
++                alias = isinstance(source, Spawn) and len(source.inputs) == 1 \
++                    and source.outputs[output_name].shape == next(
++                        iter(source.inputs.values())).shape
++                sources[input_name] = (source, None if alias else output_name)
++        if set(sources) != set(kernel.inputs):
++            continue
++        key = (
++            kernel.world, kernel.total_bytes,
++            tuple((name, tensor.dtype, tensor.shape, sources[name])
++                  for name, tensor in kernel.inputs.items()),
++            tuple((name, tensor.dtype, tensor.shape)
++                  for name, tensor in kernel.outputs.items()),
++            frozenset(g._dag.predecessors(kernel)),
++        )
++        groups[key].append(kernel)
++
++    fans = []
++    source_fans = set()
++    for group in groups.values():
++        if len(group) < 2:
++            continue
++        previous = group[0]
++        edges = {kernel: list(g._out_edges(kernel)) for kernel in group}
++        for kernel in group:
++            source_fans.update(edge.src for edge in g._in_edges(kernel)
++                               if isinstance(edge.src, Spawn))
++        for output_name, tensor in previous.outputs.items():
++            fan = Spawn(len(group))
++            fan.inputs = {"x": Tensor(tensor.dtype, tensor.shape)}
++            fan.outputs = {
++                f"o{index}": Tensor(tensor.dtype, tensor.shape)
++                for index in range(len(group))
++            }
++            g.add_kernel(fan)
++            for index, kernel in enumerate(group):
++                for edge in edges[kernel]:
++                    if output_name not in edge.mapping:
++                        continue
++                    input_name = edge.mapping[output_name]
++                    g._remove_data_mapping(kernel, edge.dst, output_name)
++                    g.add_data_edge(fan, edge.dst, {f"o{index}": input_name})
++            g.add_data_edge(previous, fan, {output_name: "x"})
++            fans.append(fan)
++        for kernel in group[1:]:
++            for successor in list(g._dag.successors(kernel)):
++                g.add_control_edge(previous, successor)
++            g.remove_kernel(kernel)
++    for fan in source_fans:
++        used = {name for edge in g._out_edges(fan) for name in edge.mapping}
++        fan.outputs = {name: tensor for name, tensor in fan.outputs.items()
++                       if name in used}
++        fan.world = len(fan.outputs)
++    return fans
++
++
++def _decode_projection_split(kernel, cp, dp):
++    """Shard projection weights across DP ranks when CP is absent.
++
++    Gather/Scatter fusion converts column-sharded results back to the batch
++    layout used by attention, residuals, routing, and sampling. Keep the
++    ordinary batch split for dimensions that cannot be sharded exactly.
++    """
++    if cp == 1 and dp > 1 and isinstance(kernel, (Gemm, StridedGemm)) \
++            and kernel.N % dp == 0:
++        return column_split
++    return batch_split
++
++
++def _embedding_column_split(kernel, n):
++    """Partition embedding feature columns, preserving the full vocabulary."""
++    source = kernel.inputs["idx"]
++    output = kernel.outputs["y"]
++    shard_shape = (*output.shape[:-1], output.shape[-1] // n)
++    broadcast = Broadcast(source.size_bytes, n)
++    broadcast.inputs = {"x": Tensor(source.dtype, source.shape)}
++    broadcast.outputs = {
++        f"o{rank}": Tensor(source.dtype, source.shape) for rank in range(n)
++    }
++    gather = Gather(output.size_bytes, n, dim=len(output.shape) - 1)
++    gather.inputs = {
++        f"i{rank}": Tensor(output.dtype, shard_shape) for rank in range(n)
++    }
++    gather.outputs = {"y": Tensor(output.dtype, output.shape)}
++    copies = []
++    for rank in range(n):
++        copy = Embedding(kernel.M, kernel.V, kernel.D // n,
++                         kernel.w_dtype, kernel.idx_dtype, kernel.out_dtype)
++        copy.inputs = {"idx": Tensor(source.dtype, source.shape)}
++        copy.outputs = {"y": Tensor(output.dtype, shard_shape)}
++        weight = kernel.weights["emb"]
++        copy.weights = {"emb": Tensor(
++            weight.dtype, (kernel.V, kernel.D // n),
++            weight_id=(weight.weight_id, "column", rank))}
++        copies.append(copy)
++    return {"idx": broadcast}, copies, {"y": gather}
++
++
++def _decode_head_split(kernel, n):
++    """Shard independent KDA heads, including persistent recurrent state."""
++    def shape(tensor):
++        result = list(tensor.shape)
++        result[1 if len(result) >= 4 else -1] //= n
++        return tuple(result)
++
++    previous = {}
++    for port, tensor in kernel.inputs.items():
++        dim = 1 if len(tensor.shape) >= 4 else len(tensor.shape) - 1
++        comm = Scatter(tensor.size_bytes, n, dim=dim)
++        comm.inputs = {"x": Tensor(tensor.dtype, tensor.shape)}
++        comm.outputs = {
++            f"o{rank}": Tensor(tensor.dtype, shape(tensor))
++            for rank in range(n)
++        }
++        previous[port] = comm
++    following = {}
++    for port, tensor in kernel.outputs.items():
++        dim = 1 if len(tensor.shape) >= 4 else len(tensor.shape) - 1
++        comm = Gather(tensor.size_bytes, n, dim=dim)
++        comm.inputs = {
++            f"i{rank}": Tensor(tensor.dtype, shape(tensor))
++            for rank in range(n)
++        }
++        comm.outputs = {"y": Tensor(tensor.dtype, tensor.shape)}
++        following[port] = comm
++    copies = []
++    for rank in range(n):
++        if isinstance(kernel, KimiK3DeltaAttn):
++            copy = KimiK3DeltaAttn(
++                kernel.B, kernel.H // n, kernel.S, kernel.K, kernel.V,
++                kernel.mode, kernel.chunk_size, kernel.conv_size,
++                kernel.dtype_, kernel.state_dtype)
++        elif isinstance(kernel, KimiK3DeltaAttnStateStore):
++            copy = KimiK3DeltaAttnStateStore(
++                kernel.B, kernel.H // n, kernel.S, kernel.K, kernel.V,
++                kernel.conv_size, kernel.state_dtype)
++        elif isinstance(kernel, ReadInput):
++            copy = ReadInput(kernel.n_elements // n, kernel.dtype_)
++        elif isinstance(kernel, Spawn):
++            copy = Spawn(kernel.world)
++        else:
++            raise TypeError(f"Unsupported KDA head split: {type(kernel).__name__}")
++        copy.inputs = {port: Tensor(tensor.dtype, shape(tensor))
++                       for port, tensor in kernel.inputs.items()}
++        copy.outputs = {port: Tensor(tensor.dtype, shape(tensor))
++                        for port, tensor in kernel.outputs.items()}
++        for port, tensor in kernel.weights.items():
++            dims = list(tensor.shape)
++            dims[1 if port.startswith("conv_") else 0] //= n
++            copy.weights[port] = Tensor(
++                tensor.dtype, tuple(dims),
++                weight_id=(tensor.weight_id, "head", rank))
++        copies.append(copy)
++    return previous, copies, following
++
++
++def _decode_head_persistence_split(kernel, n):
++    """Match KDA head shards and MLA batch shards at the persistence sink."""
++    previous = {}
++    for port, tensor in kernel.inputs.items():
++        dim = 1 if len(tensor.shape) >= 4 else 0
++        dims = list(tensor.shape)
++        dims[dim] //= n
++        comm = Scatter(tensor.size_bytes, n, dim=dim)
++        comm.inputs = {"x": Tensor(tensor.dtype, tensor.shape)}
++        comm.outputs = {
++            f"o{rank}": Tensor(tensor.dtype, tuple(dims))
++            for rank in range(n)
++        }
++        previous[port] = comm
++    copies = []
++    for _ in range(n):
++        copy = Nop()
++        for port, tensor in kernel.inputs.items():
++            dims = list(tensor.shape)
++            dims[1 if len(dims) >= 4 else 0] //= n
++            copy.inputs[port] = Tensor(tensor.dtype, tuple(dims))
++        copy.outputs = {port: Tensor(tensor.dtype, tensor.shape)
++                        for port, tensor in kernel.outputs.items()}
++        copies.append(copy)
++    following = {}
++    for port, tensor in kernel.outputs.items():
++        comm = Gather(tensor.size_bytes, n, dim=0)
++        comm.inputs = {f"i{rank}": Tensor(tensor.dtype, tensor.shape)
++                       for rank in range(n)}
++        comm.outputs = {"y": Tensor(tensor.dtype, tensor.shape)}
++        following[port] = comm
++    return previous, copies, following
++
++
++class _LocalDecodeFusion(Kernel):
++    """A local tile-fused subgraph, retaining its original operations.
++
++    Only internal intermediates and repeated reads of the same alias remain
++    on chip. External tensors, weight identities, sparse read fractions and
++    mixed-precision arithmetic are inherited from the member operations.
++    """
++
++    def __init__(self, members, inputs, outputs, read_fractions):
++        super().__init__(
++            inputs=inputs, outputs=outputs,
++            has_side_effect=any(k.has_side_effect for k in members))
++        self.members = tuple(members)
++        self._read_fractions = read_fractions
++        self._flops = defaultdict(float)
++        fractions = set()
++        for index, member in enumerate(members):
++            arithmetic = member.flops_by_dtype
++            if arithmetic is None:
++                arithmetic = {Simulator._infer_dtype(member): member.flops}
++            for dtype, count in arithmetic.items():
++                self._flops[dtype] += count
++            for name, tensor in member.weights.items():
++                self.weights[f"k{index}_{name}"] = tensor
++            if member.weights:
++                fractions.add(member.weight_read_fraction)
++        if len(fractions) > 1:
++            raise ValueError("Cannot combine different weight read fractions")
++        if fractions:
++            self.weight_read_fraction = fractions.pop()
++
++    @property
++    def flops_by_dtype(self):
++        return dict(self._flops)
++
++    @property
++    def flops(self):
++        return sum(self._flops.values())
++
++    def input_read_fraction(self, port):
++        return self._read_fractions[port]
++
++
++def _fuse_local_decode_group(g, placement, members):
++    """Contract a local acyclic group, preserving its complete boundary."""
++    chosen = set(members)
++    device = placement.get_kernel_device(next(
++        k for k in members if not isinstance(k, CommKernel))).device
++    if not all((placement.infer_comm_devices(k) == [device]
++                if isinstance(k, CommKernel) else
++                placement.get_kernel_device(k).device is device) for k in members):
++        raise ValueError("Fusion requires one device")
++    incoming, inputs, outputs, fractions = {}, {}, {}, {}
++    outgoing, controls_in, controls_out, source_fans = [], set(), set(), set()
++    for index, kernel in enumerate(members):
++        for edge in g._in_edges(kernel):
++            if edge.src in chosen:
++                continue
++            for source_port, port in edge.mapping.items():
++                source, tensor = edge.src, kernel.inputs[port]
++                alias = (isinstance(source, Spawn) and len(source.inputs) == 1
++                         and tensor.shape == next(iter(source.inputs.values())).shape)
++                identity = (source, None if alias else source_port,
++                            tensor.dtype, tensor.shape,
++                            kernel.input_read_fraction(port))
++                if identity not in incoming:
++                    name = f"i{len(incoming)}"
++                    incoming[identity] = source, source_port, name
++                    inputs[name] = tensor
++                    fractions[name] = kernel.input_read_fraction(port)
++                if isinstance(source, Spawn):
++                    source_fans.add(source)
++        for edge in g._out_edges(kernel):
++            if edge.dst in chosen:
++                continue
++            for source_port, port in edge.mapping.items():
++                name = f"k{index}_{source_port}"
++                outputs[name] = kernel.outputs[source_port]
++                outgoing.append((name, edge.dst, port))
++        for pred in g._dag.predecessors(kernel):
++            if pred not in chosen and not g._dag.edges[pred, kernel]["mapping"]:
++                controls_in.add(pred)
++        for succ in g._dag.successors(kernel):
++            if succ not in chosen and not g._dag.edges[kernel, succ]["mapping"]:
++                controls_out.add(succ)
++    fused = _LocalDecodeFusion(members, inputs, outputs, fractions)
++    g.add_kernel(fused)
++    for source, port, name in incoming.values():
++        g.add_data_edge(source, fused, {port: name})
++    for name, target, port in outgoing:
++        g.add_data_edge(fused, target, {name: port})
++    for pred in controls_in:
++        g.add_control_edge(pred, fused)
++    for succ in controls_out:
++        g.add_control_edge(fused, succ)
++    for kernel in members:
++        g.remove_kernel(kernel)
++        placement._mapping.pop(kernel, None)
++    for fan in source_fans:
++        used = {port for edge in g._out_edges(fan) for port in edge.mapping}
++        fan.outputs = {name: tensor for name, tensor in fan.outputs.items()
++                       if name in used}
++        fan.world = len(fan.outputs)
++    placement.set_kernel_device(fused, device)
++    return fused
++
++
++def _fuse_local_decode(g, placement, layers):
++    """Fuse independent experts, head-local KDA and short local chains."""
++    experts_by_layer_device = defaultdict(list)
++    for layer in layers:
++        for up, down in zip(layer.experts[::2], layer.experts[1::2]):
++            device = placement.get_kernel_device(up).device
++            members = [up, down]
++            incoming, outgoing = g._in_edges(up), g._out_edges(down)
++            if len(incoming) == 1 and isinstance(incoming[0].src, Gather):
++                gather = incoming[0].src
++                if (len(g._out_edges(gather)) == 1
++                        and placement.infer_comm_devices(gather) == [device]):
++                    members.insert(0, gather)
++            if len(outgoing) == 1 and isinstance(outgoing[0].dst, Scatter):
++                scatter = outgoing[0].dst
++                if (len(g._in_edges(scatter)) == 1
++                        and placement.infer_comm_devices(scatter) == [device]):
++                    members.append(scatter)
++            fused = _fuse_local_decode_group(g, placement, members)
++            if fused.weight_read_fraction == 1:
++                experts_by_layer_device[id(layer), device].append(fused)
++    for layer in layers:
++        fields = layer._decode_copies["cp_dp"]
++        dp_fields = layer._decode_copies["dp"]
++        if layer.is_kda:
++            for rank in range(len(fields["sa"])):
++                _fuse_local_decode_group(g, placement, [fields[name][rank] for name in (
++                    "kda_wq", "kda_wk", "kda_wv", "kda_f_b", "kda_beta",
++                    "output_gate", "sa", "sa_fan", "state_store")])
++        else:
++            for rank in range(len(dp_fields["wq_a"])):
++                _fuse_local_decode_group(g, placement, [dp_fields[name][rank]
++                    for name in ("wq_a", "wkv", "output_gate")])
++        if layer.experts:
++            for up, down in zip(fields["sw_up"], fields["sw_down"]):
++                device = placement.get_kernel_device(up).device
++                experts = experts_by_layer_device.get((id(layer), device), [])
++                if experts:
++                    assert g._in_edges(down)[0].src is up
++                    _fuse_local_decode_group(g, placement, [up, down, *experts])
++            for rank in range(len(fields["gate"])):
++                _fuse_local_decode_group(g, placement, [fields[name][rank]
++                    for name in ("gate", "routed_down")])
++        for group in (dp_fields, fields):
++            for left, right in (("pre_attn_res", "attn_norm"),
++                                ("mlp_res", "ffn_norm"),
++                                ("attn_out_norm", "attn_gate")):
++                if left in group and right in group:
++                    for first, second in zip(group[left], group[right]):
++                        _fuse_local_decode_group(g, placement, [first, second])
++    g.validate()
++    placement.validate(g)
++
++
+ def optimize_model_cluster_decode(
+     g, layers, hw, emb=None, read_input=None, kv_cache_reads=None,
+     output_head=None, *, seq_prefill, cp, dp, ep, pp_partition, n_gpus,
+@@ -753,6 +1119,7 @@
+         layers, batch_size, seq_prefill, False,
+         cp, dp, ep, pp_partition, n_gpus)
+     _set_expert_weight_read_fraction(layers, batch_size, 1, ep)
++    use_heads = cp == 1 and dp > 1 and H % dp == 0
+     pp_degree = len(pp_partition)
+ 
+     layer_stages = [
+@@ -772,12 +1139,14 @@
+     # DP comes first so every later CP split operates within one independent
+     # batch shard. Communication kernels are created only as boundaries of
+     # compute splits; existing communication kernels are never split directly.
+-    _, emb_dp_copies, _ = g.split_kernel(batch_split, emb, dp)
++    emb_split = _embedding_column_split if cp == 1 and emb.D % dp == 0 else batch_split
++    _, emb_dp_copies, _ = g.split_kernel(emb_split, emb, dp)
+     _, output_attn_res_dp_copies, _ = g.split_kernel(
+         batch_split, output_attn_res, dp)
+     _, final_norm_dp_copies, _ = g.split_kernel(
+         batch_split, final_norm, dp)
+-    _, logits_dp_copies, _ = g.split_kernel(batch_split, logits, dp)
++    _, logits_dp_copies, _ = g.split_kernel(
++        _decode_projection_split(logits, cp, dp), logits, dp)
+     _, sampling_dp_copies, _ = g.split_kernel(batch_split, sampling, dp)
+ 
+     dp_fields_by_layer = []
+@@ -799,8 +1168,13 @@
+             kernel = getattr(layer, name)
+             if kernel is None or name in dp_fields:
+                 continue
+-            _, copies, _ = g.split_kernel(
+-                batch_split, kernel, dp)
++            split = _decode_projection_split(kernel, cp, dp)
++            if cp == 1 and batch_size * TOPK >= N_EXPERTS and name == "sw_down":
++                split = row_split
++            if use_heads and layer.is_kda and name in (
++                    "sa", "sa_fan", "state_store", "kv_cache_fan", "conv_state_fan"):
++                split = _decode_head_split
++            _, copies, _ = g.split_kernel(split, kernel, dp)
+             dp_fields[name] = copies
+         layer_copies = {
+             "dp": {
+@@ -820,11 +1194,14 @@
+         if layer.conv_state_read is not None:
+             reads.append(layer.conv_state_read)
+         for cache_read in reads:
+-            _, copies, _ = g.split_kernel(batch_split, cache_read, dp)
++            _, copies, _ = g.split_kernel(
++                _decode_head_split if use_heads and layer.is_kda else batch_split,
++                cache_read, dp)
+             kv_read_dp_groups.append((layer_id, layer.is_kda, copies))
+ 
+     barrier = layers[0].kv_persist_barrier
+-    _, barrier_dp_copies, _ = g.split_kernel(batch_split, barrier, dp)
++    _, barrier_dp_copies, _ = g.split_kernel(
++        _decode_head_persistence_split if use_heads else batch_split, barrier, dp)
+ 
+     # Restore each independent DP subgraph before CP is introduced.
+     optimize_comms(g)
+@@ -894,6 +1271,8 @@
+ 
+     optimize_comms(g)
+ 
++    alias_allgather_fans = _deduplicate_alias_allgathers(g) if cp == 1 else []
++
+     # Decode carries the AttnRes block state outside the ordinary hidden-state
+     # bridge just like prefill. MLA keeps this fan-out DP-only while KDA splits
+     # it across CP x DP, so collect both layouts before inserting PP sends.
+@@ -1008,12 +1387,18 @@
+         for tensor in barrier_copy.outputs.values():
+             placement.set_tensor_memory(tensor, output_memory)
+ 
++    for fan in alias_allgather_fans:
++        consumer = g._out_edges(fan)[0].dst
++        placement.set_kernel_device(
++            fan, placement.get_kernel_device(consumer).device)
+     _place_comm_tensor_memories(g, placement)
+     g.validate()
+     placement.validate(g)
+     _record_kv_cache_footprints(
+         g, placement, barrier_copies,
+         [copies for _, copies in kv_read_cp_dp_groups])
++    if cp == 1:
++        _fuse_local_decode(g, placement, layers)
+     return g, placement
+ 
+ 

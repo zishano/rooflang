@@ -1,0 +1,41 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+......F...F............................................................. [ 24%]
+........................................................................ [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 56%]
+........................................................................ [ 65%]
+........................................................................ [ 73%]
+........................................................................ [ 81%]
+........................................................................ [ 89%]
+........................................................................ [ 97%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+_____________ test_workloads_include_intermediate_context_lengths ______________
+
+>   ???
+E   AssertionError: assert {'prefill-8k'..., 16384), ...} == {'prefill-8k'..., 16384), ...}
+E     
+E     Omitting 10 identical items, use -vv to show
+E     Left contains 4 more items:
+E     {'decode-128k': ('decode', 131072),
+E      'decode-32k': ('decode', 32768),
+E      'prefill-128k': ('prefill', 131072),
+E      'prefill-32k': ('prefill', 32768)}
+E     Use -v to get more diff
+
+/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/tests/unit_tests/programs/test_dsv4_pro_find_pareto_frontier.py:59: AssertionError
+___________________ test_point_label_contains_only_ep_degree ___________________
+
+>   ???
+E   AssertionError: assert 'B16 CP4/DP2/EP8/PP2' == 'EP=8'
+E     
+E     - EP=8
+E     + B16 CP4/DP2/EP8/PP2
+
+/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/tests/unit_tests/programs/test_dsv4_pro_find_pareto_frontier.py:110: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit_tests/programs/test_dsv4_pro_find_pareto_frontier.py::test_workloads_include_intermediate_context_lengths
+FAILED tests/unit_tests/programs/test_dsv4_pro_find_pareto_frontier.py::test_point_label_contains_only_ep_degree
+2 failed, 884 passed in 73.27s (0:01:13)

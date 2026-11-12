@@ -1,0 +1,9 @@
+"""Two separate batch calls guarantee candidate actual tests after any earlier OOM."""
+import pathlib,json,hashlib,subprocess,sys,os,datetime
+from rooflang.programs.experiments import find_pareto_frontier as f
+A=pathlib.Path('/workspace/artifacts');mode=sys.argv[1];assert mode in ('candidate','parent');name='P32b' if mode=='candidate' else 'P31';f._select_model('kimi_k3');m=f.evaluation_manifest();assert m==json.load(open(A/'candidates'/name/'evaluation_manifest.json'));root=A/'evaluations'/('P32b-0a334193-boundary' if mode=='candidate' else 'P31-P32b-boundary-controls');root.mkdir(exist_ok=True);identity=dict(source=m,mode=mode,driver_sha256=hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),workers=8,seeding=False,batches=[896,1024]);freeze=root/'boundary_freeze.json'
+if freeze.exists():assert json.load(freeze.open())==identity
+else:freeze.write_text(json.dumps(identity,indent=2))
+for B,cf in [(896,A/'P32b-mid-boundary-cases.json'),(1024,A/'P32b-high-boundary-cases.json')]:
+ assert f.evaluation_manifest()==m;out=root/('batch-'+str(B));cmd=[sys.executable,str(A/'analysis_tools/run_exact_cases.py'),'--cases',str(cf),'--output-dir',str(out),'--workers','8'];print('ACTUAL_BOUNDARY',mode,B,flush=True);subprocess.run(cmd,cwd='/workspace/rooflang',env={**os.environ,'PYTHONPATH':'/workspace','WORKERS':'8'},check=True);rs=[json.loads(l) for l in (out/'raw_results.jsonl').open()];assert len(rs)==len(json.load(cf.open())) and all(r['source_fingerprint']==m['source_fingerprint'] and r['status'] in ('ok','oom') for r in rs)
+assert f.evaluation_manifest()==m;(root/'completed.json').write_text(json.dumps(dict(complete=True,mode=mode,actual_cases=3,source_fingerprint=m['source_fingerprint'],time=datetime.datetime.now(datetime.timezone.utc).isoformat())));print('BOUNDARY_COMPLETE',mode,flush=True)

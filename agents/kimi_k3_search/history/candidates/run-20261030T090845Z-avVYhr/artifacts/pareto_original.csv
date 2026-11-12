@@ -1,0 +1,3 @@
+source,workload,context,batch_size,pp,pp_partition,ep,attn_tp,attn_dp,dcp,latency_ms,tokens_per_s_user,tokens_per_s_gpu,source_fingerprint
+final,decode-8k,8192,8,1,93,8,1,8,1,11.817555862933572,84.61986654419432,84.61986654419432,eea88efb613806fad57e4156cc74622011c47c6525b11e535cf7c4f77a40a5c0
+final,decode-8k,8192,128,1,93,8,4,2,1,34.010695800729096,29.402515192840095,470.4402430854415,eea88efb613806fad57e4156cc74622011c47c6525b11e535cf7c4f77a40a5c0

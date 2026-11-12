@@ -1,0 +1,3 @@
+workload,batch_size,pp,ep,attn_tp,attn_dp,dcp,pp_partition,latency_ms,state_ready_ms,tokens_per_s_user,tokens_per_s_gpu,tokens_per_s_user_state_ready,tokens_per_s_gpu_state_ready,peak_hbm_gb,source_fingerprint,case_id
+decode-16k,128,1,8,8,1,4,93,34.25579942584969,34.25579942584969,29.192137295309834,467.07419672495735,29.192137295309834,467.07419672495735,228.830965924,8479a5bee9ab5b68e4d244d37a19fada75072c12446c79c8932eeecc395eee3f,decode-16k:gb300:g8:b128:cp1:dp1:ep8:pp93:hybrid-v3:tp8:dcp4
+decode-8k,128,1,8,8,1,4,93,33.80281459385343,33.80281459385343,29.58333535284473,473.3333656455157,29.58333535284473,473.3333656455157,225.207087268,8479a5bee9ab5b68e4d244d37a19fada75072c12446c79c8932eeecc395eee3f,decode-8k:gb300:g8:b128:cp1:dp1:ep8:pp93:hybrid-v3:tp8:dcp4

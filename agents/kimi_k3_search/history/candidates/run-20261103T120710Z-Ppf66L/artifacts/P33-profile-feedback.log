@@ -1,0 +1,6 @@
+profiles 4
+Traceback (most recent call last):
+  File "/workspace/artifacts/analysis_tools/P33_profile_feedback.py", line 23, in <module>
+    idx=json.load(open(A/'analysis_index.json'));existing={r['profile'] for r in idx}
+                                                           ~^^^^^^^^^^^
+KeyError: 'profile'

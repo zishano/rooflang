@@ -1,0 +1,9 @@
+8 col_to_min_rowcol_us 4.693136 extra_hybrid_tp_upper_saving_us 0.0 same_input_fusion_upper_saving_us 4.644864
+16 col_to_min_rowcol_us 9.386272 extra_hybrid_tp_upper_saving_us 0.0 same_input_fusion_upper_saving_us 9.289728
+32 col_to_min_rowcol_us 18.772544 extra_hybrid_tp_upper_saving_us 0.0 same_input_fusion_upper_saving_us 18.579456
+64 col_to_min_rowcol_us 37.545088 extra_hybrid_tp_upper_saving_us 0.0 same_input_fusion_upper_saving_us 37.158912
+128 col_to_min_rowcol_us 75.090176 extra_hybrid_tp_upper_saving_us 0.0 same_input_fusion_upper_saving_us 74.317824
+256 col_to_min_rowcol_us 150.180352 extra_hybrid_tp_upper_saving_us 0.0 same_input_fusion_upper_saving_us 148.635648
+512 col_to_min_rowcol_us 300.360704 extra_hybrid_tp_upper_saving_us 0.0 same_input_fusion_upper_saving_us 297.271296
+1024 col_to_min_rowcol_us 600.721408 extra_hybrid_tp_upper_saving_us 12.841798625 same_input_fusion_upper_saving_us 594.542592
+2048 col_to_min_rowcol_us 1201.442816 extra_hybrid_tp_upper_saving_us 335.614907125 same_input_fusion_upper_saving_us 1189.085184

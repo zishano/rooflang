@@ -439,6 +439,15 @@ class ComputeGraph:
         if not nx.is_directed_acyclic_graph(self._dag):
             raise ValueError("Graph contains a cycle")
 
+        # Transforms may mutate tensors after add_data_edge checked them.
+        for src, dst, data in self._dag.edges(data=True):
+            for out_name, in_name in data['mapping'].items():
+                if out_name not in src.outputs or in_name not in dst.inputs:
+                    raise ValueError('Data edge references a missing port')
+                left, right = src.outputs[out_name], dst.inputs[in_name]
+                if left.shape != right.shape or left.dtype != right.dtype:
+                    raise ValueError('Data edge shape/dtype mismatch after graph transform')
+
         for kernel in self._dag.nodes:
             out_data = self._out_edges(kernel)
             if kernel.outputs and out_data:

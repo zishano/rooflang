@@ -1,0 +1,136 @@
+{
+  "status": "PASS_WITH_MODEL_LIMITS",
+  "scope": "performance-only structural/cost checks",
+  "stage02_hash_mismatches": {},
+  "tests": {
+    "new_stage03": 21,
+    "stage02_regression": 13,
+    "existing_model_regression": 3,
+    "total_passed": 37,
+    "failed": 0
+  },
+  "trace_checks": [
+    {
+      "tp": 1,
+      "state_writes_per_step": [
+        1,
+        1
+      ],
+      "all_writes_before_ready": true,
+      "second_step_waits": true,
+      "projection_after_start": true,
+      "global_norm_per_step": [
+        1,
+        1
+      ]
+    },
+    {
+      "tp": 8,
+      "state_writes_per_step": [
+        8,
+        8
+      ],
+      "all_writes_before_ready": true,
+      "second_step_waits": true,
+      "projection_after_start": true,
+      "global_norm_per_step": [
+        1,
+        1
+      ]
+    }
+  ],
+  "oracle": {
+    "dimensions": {
+      "B": 1,
+      "H": 96,
+      "K": 128,
+      "V": 128,
+      "D": 7168,
+      "conv_size": 4,
+      "tp": 8
+    },
+    "state_bytes_per_rank": 393216,
+    "conv_bytes_per_rank": 36864,
+    "state_group_bytes": 3145728,
+    "conv_group_bytes": 294912,
+    "state_read_bytes_per_step_group": 3440640,
+    "state_write_bytes_per_step_group": 3440640,
+    "old_new_state_bytes_per_rank": 860160,
+    "projection_flops": {
+      "q": 176160768,
+      "k": 176160768,
+      "v": 176160768,
+      "gate": 176160768,
+      "wo": 176160768,
+      "f_a": 1835008,
+      "f_b": 3145728,
+      "beta": 1376256
+    },
+    "recurrent_flops": "96*(7*128*128+2*128)",
+    "preprocessing_flops": "96*(3*128*(2*4+4)+2*(3*128+1)+5*128+3)",
+    "recurrent_plus_preprocessing": 11612640,
+    "global_norm_flops": 49152,
+    "sigmoid_mul_flops": 61440,
+    "wo_reduce_additions": 50176,
+    "weight_resident_bytes_group": 444738328,
+    "fp8_scale_bytes_group": 27032,
+    "communication_per_token": {
+      "hidden_broadcast": {
+        "input": 14336,
+        "output_each": 14336,
+        "logical_remote_group_send": 100352,
+        "network_model_transferred_bytes": 14336
+      },
+      "fa_broadcast": {
+        "input": 256,
+        "output_each": 256,
+        "logical_remote_group_send": 1792,
+        "network_model_transferred_bytes": 256
+      },
+      "norm_gather": {
+        "input_each": 3072,
+        "output": 24576,
+        "logical_remote_group_send": 21504,
+        "network_model_transferred_bytes": 21504
+      },
+      "norm_scatter": {
+        "input": 24576,
+        "output_each": 3072,
+        "logical_remote_group_send": 21504,
+        "network_model_transferred_bytes": 21504
+      },
+      "wo_reduce": {
+        "input_each": 14336,
+        "output": 14336,
+        "logical_remote_group_send": 100352,
+        "network_model_transferred_bytes": 14336
+      }
+    },
+    "dma_endpoint_hbm_separately_timed": false,
+    "communication_note": "logical sends are group-wide data accounting, network transferred_bytes is existing bottleneck approximation; receives equal sends, do not double network latency",
+    "dtype": {
+      "projections": "FP8 except beta BF16",
+      "beta_output": "FP32",
+      "state_and_conv": "BF16",
+      "A_log_dt_bias": "FP32",
+      "norm_gate_output": "BF16"
+    }
+  },
+  "numerical_reference": "not performed per user; only illustrative RMSNorm algebra fixture",
+  "commands": [
+    "env PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3_kda_tp.py tests/unit_tests/programs/test_kimi_k3_dcp.py -q -p no:cacheprovider",
+    "env PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3.py -k 'config_matches or text_graph_layer_types' -q -p no:cacheprovider",
+    "env PYTHONPATH=.. timeout 120 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_kda_tp --tp 1 --steps 2",
+    "env PYTHONPATH=.. timeout 120 /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.kimi_k3_kda_tp --tp 8 --steps 2"
+  ],
+  "known_limits": [
+    "仅B1、TP1/8、1或2个token的KDA单元；normalized hidden到wo输出，不含输入norm、AttnRes、残差、MLA、MoE、输出头。",
+    "连续token使用独立外部hidden输入；只验证状态跨步依赖，不是整模型自回归生成。",
+    "无数值KDA引擎；state_store继承仓库融合成本约定，未验证真实递推、卷积槽位数值轮转或checkpoint精度。",
+    "HBM峰值含preload物化与显式旧/新状态双缓冲；无跨步权重重复驻留。",
+    "runtime现有多卡CommKernel按网络流量计费，不单独计DMA端点HBM读写；逻辑端点字节另列账本。网络数值为既有模型预测，不是NCCL实测。",
+    "Reduce采用专用子类计完整50176次加法，但时间仍沿用collective瓶颈近似；trace会在8个参与设备重复展示同一collective，不能将它们相加作全局FLOPs。",
+    "无真实kernel launch/占用率、FP8缩放计算额外校准；沿用forward.py的融合KDA与激活FLOPs。",
+    "仅KDA单元相对TP1对照；没有完整模型TP8或最佳DPA的端到端比较，不能宣称方案A性能目标达成。"
+  ]
+}

@@ -1,0 +1,15 @@
+--- P17/programs/models/kimi_k3/hybrid.py
++++ P22/programs/models/kimi_k3/hybrid.py
+@@ -113,9 +113,9 @@
+         raise ValueError("hybrid requires one sharded-capable logits producer")
+     logits = logits_sources[0]
+     logits_copies = [logits]
+-    # Edge column distribution is enabled for the single-stage layout.
+-    # PP boundaries retain the original full edge operators and placement.
+-    if T > 1 and config.pp == 1:
++    # Edge TP uses explicit first/last-stage rank groups for all PP degrees.
++    # Complete hidden/logit Gather and original global indices are preserved.
++    if T > 1:
+         emb_prev, embedding_copies, emb_next = g.split_kernel(embedding_column_split, emb, T)
+         for comm in (*emb_prev.values(), *emb_next.values()):
+             comm.layer_id = 0

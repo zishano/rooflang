@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "Frozen hybrid configuration search admission; structural/cost validation and analytic stage-timing correction. Not arbitrary graph-rewrite or numerical equivalence certification.",
+  "evaluation_version": "hybrid-audit-v1",
+  "source_fingerprint": "91c0a8eed7205a704ec2936ba5a1cb3efac91b893c8d5d6c886cec6a8373a39d",
+  "source_hashes_file": "results/kimi_k3_hybrid_audit_v1_smoke/evaluation_manifest.json",
+  "raw_results": "results/kimi_k3_hybrid_audit_v1_smoke/raw_results.jsonl",
+  "modified_functional_files": ["language/graph.py", "programs/models/kimi_k3/hybrid.py", "programs/models/kimi_k3/hybrid_contract.py", "programs/experiments/find_pareto_frontier.py"],
+  "tests": {"hybrid_graph_regression_passed": 49, "graph_placement_search_and_fault_injection_passed": 196, "total_final_regression_passed": 245},
+  "checks": {"context_mismatch_rejected": true, "mutated_edge_shape_rejected": true, "zero_collective_payload_rejected": true, "unapproved_root_rejected": true, "missing_state_dependency_rejected": true, "missing_weight_identity_rejected": true, "old_or_mixed_source_resume_rejected": true, "same_version_resume_remaining": 0, "full_model_original_latency_unchanged": true, "full_model_state_ready_unchanged": true, "full_model_peak_hbm_unchanged": true, "diff_check_passed": true},
+  "budget_used": {"new_full_model_cases": 2, "full_model_workers": 1, "small_fixture_simulations": "bounded regression fixtures", "optimization_agents": 0},
+  "full_model_scope": "B128, decode-8k, GB300x8, ATP4/DCP1, PP1/EP8/ADP2 and PP2/EP4/ADP1",
+  "known_limits": [
+    "No numerical semantics, checkpoint precision, real GPU calibration or continuous cache append verification.",
+    "New graph transforms, per-layer DCP and custom placement remain outside frozen search domain.",
+    "Weight bytes and identities do not prove arbitrary slice equivalence; source freeze and reviewed builders remain required.",
+    "Elapsed/overlapped are analytic projections, not executed multi-batch schedules.",
+    "No full-domain production rerun; PP4/8 covered by bounded regression fixtures.",
+    "Historic plot-only output is diagnostic, not eligible as versioned search evidence.",
+    "Unexpected worker failure records without source fingerprint require a fresh directory; not accepted as reusable evidence.",
+    "Stage05 candidate interface, launcher isolation and autonomous optimization are not implemented by this task."
+  ],
+  "next_stage_allowed": true,
+  "next_stage": "05_评价与搜索_AGENT.md, configuration-only search using 04B protocol; do not auto-start",
+  "reproduce": "PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m rooflang.programs.experiments.find_pareto_frontier --model kimi_k3 --parallel-families hybrid --hardware gb300 --gpu-counts 8 --workloads decode-8k --pp-degrees 1 2 --attn-tp-degrees 4 --dcp-degrees 1 --hybrid-batch-sizes 128 --workers 1 --no-plot --output-dir results/kimi_k3_hybrid_audit_v1_smoke"
+}

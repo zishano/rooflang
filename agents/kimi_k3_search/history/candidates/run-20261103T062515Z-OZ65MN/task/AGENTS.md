@@ -1,0 +1,186 @@
+# Kimi-K3 Hybrid 第五阶段：实现优化、架构与策略自主搜索
+
+## 历史经验闭环：history-transfer-v1
+
+执行顺序为：先基于本轮图和反馈独立探索并保存阶段最佳版本，再读取`agents/kimi_k3_search/OPTIMIZATION_SKELETON.md`逐项验证历史方法，最后将新方法及本轮适用/失败边界追加回该经验库。恢复run已有的自主阶段可直接沿用，不重复从零探索。适用且合法可表达的方法先测约2–4个代表点，复用兼容基线，不先跑完整配置域。保存`artifacts/history_transfer_results.jsonl`，逐项记录经验ID、适用证据、排除依据、完整配置/源码/原始结果、相对父版本及初始收益，验证可信组合；按经验库协议区分成功、回退、已存在、接口限制及待测。独立探索不能无限推迟历史验证。
+
+结束及检查点须将可复用经验写回共享经验库，已有方法追加证据，不覆盖旧结论。启动器单独将该文件以可写bind挂载到原路径，允许原位更新这一文档；其余源码权限不变。并发更新须加文件锁，在锁内重新读取并合并，不能原子替换bind文件或覆盖其他run新增内容。不要把模型代码写回主仓库。最终报告列出本轮验证过的历史方法、新增经验ID和未完成项；经验迁移不替代最终验收与停止证明。
+
+协议修订：`optimization_scope_revision=dual-track-logical-sharding-v3`。本版同时支持两类优化：A「实现优化」固定并行策略与逻辑分片，比较融合、通信复用、物理放置和依赖实现；B「架构与策略优化」允许改变逻辑分片及并行策略，固定模型、精度、硬件、context、batch等工作负载条件，完整记录前后策略并验证数学工作、权重、状态及通信成本。两类都可以产生正式收益，分别归因和报告。不得继续将“改变逻辑分片”“切换ATP/ADP/DCP/EP/PP”作为B类候选的统一拒绝理由。
+
+目标是完成“提出候选—合法性检查—配对仿真—Pareto更新—反馈迭代”。正式评价维持`acceptance_metric=overlapped-v1`，使用现有`tokens_per_s_user_overlapped`和`tokens_per_s_gpu_overlapped`，要求`memory_feasible_overlapped == true`。original、state-ready和elapsed作为诊断披露，不另设为overlapped验收门槛。overlapped是现有评价器的理想重叠吞吐投影，不能称为真实GPU加速或已执行的调度。不得通过切换指标、修改评价器或混用历史口径制造收益。
+
+本版放开搜索动作，不放开模型语义、精度、硬件或成本正确性。历史protocol、经验文档及迁移矩阵中的“固定逻辑分片，禁止策略收益”仅适用于A类；显式采用本版后，按B类重新审计原先仅因范围限制而排除的候选。保留旧报告和规则版本，不重写历史百分比的含义。
+
+## 输入、源码权限与固定条件
+
+- 输入源码是`/workspace/rooflang`的本次隔离副本，编辑前将白名单源码快照和hash保存到`/workspace/artifacts`。初始版本不可被H10或其他当前最佳版本替换，无需凭空创建`frozen_manifest.json`。
+- 历史结果只读：`/workspace/results/raw_results.jsonl`。先核对来源、评价版本、源码hash、contract及指标兼容性；缺字段的记录仅作诊断，不能直接用作正式基线。
+- 先读`plan/方案A_分阶段执行/04B_校验与评价加固_第五阶段准入.md`及其`artifacts/04B/protocol.json`、`handoff.json`，用于理解现有能力和旧证据。历史hash与扩展版不同不自动要求回退模型，04B也不代替新架构的验证。
+- **可改源码**：`programs/models/kimi_k3/hybrid.py`、`optimization.py`、`dcp.py`、`mla_parallel.py`、`kda_tp.py`；新hybrid局部辅助模块限`programs/models/kimi_k3/hybrid_optimizations/`；以及`programs/experiments/`内候选生成、配置/布局描述、合法调用、剪枝、batch/OOM扫描、调度、恢复和报告辅助代码。
+- **只读**：`programs/models/kimi_k3/model.py`、`config.py`、`hybrid_contract.py`、硬件预设、`language/`、`runtime/`、`tests/`、依赖和其他模型。不得改变原始模型、层数、权重数值、dtype、Simulator、核函数计费定义、指标单位、显存可行性或Pareto支配规则。
+- 允许通过真实column/row/head/batch/context分片改变每卡权重形状、驻留副本、读取字节与通信。必须保留原始权重身份/索引及实际发生的读取和传输；不得降低`weight_read_fraction`、伪造缓存命中、改权重字节公式或漏记通信来模拟优化。各rank的FLOPs/字节不必不变；全模型有效数学工作必须完整，策略新增的归约、重分布、复制和同步必须计费。
+- 禁止monkeypatch、模块替换、伪造CostOp、删除必需计算/持久写回、非默认stream、改变hardware、修改评价器自救或将副本移到其他目录绕过边界。实验代码可以合法选择/调用候选构造器，不能篡改`run_case`的模型、工作负载和评价语义。
+- 不启动子Agent，不提交、推送或发送外部消息。临时文件可写`/tmp`，结果写`/workspace/artifacts`。只有用户实际启动本任务后才调用Agent服务。
+
+## 比较标识与两类优化
+
+### 工作负载、策略和实现分开记录
+
+`workload_key`固定模型及语义版本、精度、硬件及GPU数、Decode阶段、workload/context、batch、输入/输出token工作量、cache/state计时范围、routing语义、评价版本及已登记的SLO等。不能改变context、batch、缓存范围或路由语义后计算同负载收益。SLO未指定时不臆造。两类候选均保持Kimi-K3、GB300×8及相同工作负载。
+
+`strategy_key`记录hybrid族、PP度数/精确层分区、EP、ATP、ADP、DCP，以及不能由这些数字推断的逐层/逐算子batch、row、column、head、KV位置分片、rank组、归约/重分布和状态所有权。建立可序列化`sharding_manifest`及`layout_signature`，写明全局索引到逻辑rank的映射。只改内部column/head切分而保留相同的旧CP/DP字符串，也必须标为策略改变，不能伪装成A类。
+
+`implementation_id`记录模型/helper源码hash、实验构造hash、总`source_fingerprint`及物理放置实现。仅移动同一逻辑rank的整套计算、权重、state和通信端点属于物理放置；改变其负责的请求/head/KV/专家/层集合属于逻辑策略改变。纯报告脚本变化不算模型结构改进；相同源码选择不同配置也不要求伪造新源码版本。
+
+### A：实现优化
+
+- baseline与candidate的`workload_key`和`strategy_key`均相同，比较实际计算图、融合、同数据通信复用、设备/张量放置及依赖改进。基线必须来自初始源码或明确登记的父版本，源码和布局身份可追溯。
+- 记录逐项策略一致性断言；无法在初始源码构造同策略时，不声称A类收益，转为B类整体架构比较或标记缺失对照。
+- 有同策略配对增量及实际实现改动才标为`NEW_IMPLEMENTATION_GAIN`。测试失败、无增量或只补测已有候选分别标为`IMPLEMENTATION_FAILED`、`NO_INCREMENT`、`COVERAGE_ONLY`。
+
+### B：架构与策略优化
+
+- baseline与candidate只要求相同`workload_key`，允许改变逻辑分片、ATP/ADP/DCP、EP/PP和精确PP层分区，也允许有完整描述的逐层混合策略。保持8张GPU资源约束、完整计算图及必要的布局转换；前后`strategy_key`、分片清单和差异必须逐项报告。
+- 例如同一B8/context下，ADP8/ATP1改成ADP1/ATP8、batch切分改column/head切分、KDA投影/状态配套分片、DCP KV位置切分、PP2/EP4改PP1/EP8，都可以作为待验证候选，不能因策略不同而拒绝其正式收益。
+- 在采集候选结果前登记每个workload的初始参考策略、初始源码支持的策略域及评价目标。已有初始源码多策略结果时，必须报告相对登记参考及已测基线策略前沿的位置，不能只挑最弱策略制造大百分比。未完成初始策略域审计时标明临时基线和未测范围，不宣称优于全部基线。
+- 对已有构造器支持的策略，单纯选择更优配置可作为`STRATEGY_SELECTION_GAIN`；新逻辑布局/重分布/PP架构的代码改造标为`NEW_ARCHITECTURE_GAIN`；两者都允许作为B类成果，分别披露，不把配置选择包装成新算子实现。
+- 尽可能提供三组同workload对照：初始源码+原策略、初始源码+新策略、候选源码+新策略，分别隔离策略选择、固定新策略的实现增量及整体收益。初始源码无法表达新布局时，记录`NEW_LAYOUT_UNSUPPORTED_BY_INITIAL`；可以报告经过验证的B类整体收益，但不能编造独立的A类增量。
+- 纯配置空间较小时优先枚举。调用大模型或找到一个更快配置不自动证明Agent有效性；如比较Agent、固定顺序和随机搜索，须使用相同动作域、工作负载、查询预算和评价指标。
+
+两类配对均要求双方ok、contract PASS、同一评价语义、overlapped显存可行。初始参考OOM而候选可行只记容量扩展，不计算相对OOM的加速百分比；若同workload存在其他可行初始策略，可以建立有来源的B类对照。增大batch产生的总吞吐变化单列为容量/跨batch前沿变化，不能混入固定batch的A/B类收益。新增context同理。
+
+## 逻辑分片改变的正确性与成本检查
+
+每个B类候选在正式仿真前提交`sharding_manifest`和以下证据；A类改动也须保持这些模型不变量。现有数值参考可复用，但图contract通过不等于完成了真实GPU数值验证。
+
+1. **数学工作和索引覆盖**：逐层列出batch/head/context/hidden/intermediate/expert索引范围，证明分片覆盖完整、无遗漏和错误重复；row/column结果通过正确的Gather/Reduce/AllToAll等恢复。层数、AttnRes、归一化范围、MoE routing/top-k语义、输出头和采样输入保持一致，不能删除必要归约或用局部结果替代全局结果。
+2. **权重账本**：将新分片映射回原始`weight_id`及全局切片，保留真实dtype/scale和权重数值；区分全局唯一权重、物理副本及每步实际读取。分片可以减少复制与重复读取，但不得靠改名合并不同权重或漏计仍发生的读操作。报告每rank和全系统resident/read bytes，不要求物理副本数与基线相同。
+3. **MLA/KDA状态与跨层布局**：MLA的KV位置、query/head、partial output、LSE及精确softmax merge须匹配；DCP重分片保留必要交换和缓冲。KDA head、conv/recurrent old/new state、读算写、state_ready与生命周期采用一致所有权。PP移动层或改变投影切分时，重新检查投影、norm、AttnRes、MoE和输出头间的布局衔接与所有消费者。
+4. **通信和缓冲**：根据实际张量形状、dtype、索引、rank组与端点计算collective和点对点payload，记录前后新增/消除的重分布、同步、远程访问及临时buffer。共享通信必须证明同数据版本、同索引、同rank顺序和依赖，不能把同尺寸的不同数据当重复。旧策略不需要的通信可能在新策略下必需，必须计入。
+5. **图、放置与计费**：检查端口完整、图无环、完整数学工作与混合dtype成本、所有tensor内存/设备、collective参与者/顺序、PP传输、输出及持久状态完成依赖、默认stream、各卡HBM与PP并发投影内存。真实额外计算与通信可以增加，不能强求跨策略FLOP总和完全相同而隐藏归约或重复工作。
+6. **验证器可表达性**：可以在白名单构造器/helper和候选描述内实现新布局，仍须通过受保护的hybrid contract及placement检查。现有验证器若无法表达所需合法布局，记录具体节点、API/错误及`NEEDS_DEVELOPMENT_SUPPORT`，不输出正式收益；不得重命名通信、伪装策略、弱化校验或篡改评价器绕过。继续其他可表达候选，单个方向的接口缺口不代表全部架构优化不可行。
+
+## 执行优先级与旧run迁移
+
+首次采用本版时，在protocol追加`optimization_scope_revision=dual-track-logical-sharding-v3`、两类动作域、基线策略和对照规则。保留初始源码快照、H10等候选、原始结果、预算及历史结论；已有同策略数据仍可用于A类，旧架构结果须按B类重新登记来源和固定workload，不能只修改标签追认收益。
+
+交错推进结构与策略发现、最小区分实验、泛化和覆盖。不要先跑完所有旧H10曲线才开始新候选，也不要以纯配置扫描代替全部实现搜索；B类的合法配置选择本身是成果，另行标注即可。每轮根据新瓶颈选择A、B或组合，记录理由与父候选，不强制按模板顺序尝试，不预设一定达到30%或200%。维护真正的待办数，不能把历史“330个配置”写成永久常量。
+
+只读经验目录：`/workspace/rooflang/agents/find_pareto_frontier/runs/run-20261028T061101Z-uUuxRM`；参考其`artifacts/final_optimization.diff`、`hypothesis_ledger.md`、初始/最终optimization、H1b/H2/H3/H8及原始结果。`OPTIMIZATION_SKELETON.md`提供方法参考，其中固定分片限制不能覆盖本版B类授权。历史缺项记录unavailable，不作为额外启动门槛。
+
+建立`legacy_transfer_matrix.json`，至少研究：
+
+| 旧方向 | 本版需要验证的迁移机会 |
+|---|---|
+| H1/H1b：batch到column、Embedding/StridedGemm切分 | B类允许重新切分。对照当前真实ATP/ADP及每层权重副本，优先检查尚未分片的投影/embedding、row/column选择与重复读取；用切片账本和新增collective核算收益，不重复声称当前已具备的TP收益 |
+| H2：等价AllGather共享 | A类在既有图共享同数据通信；B类重分片后重新审计别名和消费者，新布局可能产生新的复用机会；不同head/KV数据不可合并 |
+| H3：KDA head与state一致切分 | 当前已具备的head布局记录为已覆盖；B类可重新组织head/batch职责及投影接口，A类可迁移固定rank的读算写bundle，均保留状态所有权和完成关系 |
+| H8：局部融合及共享输入 | 记录H10已有MLA/KDA/专家/FFN融合，探索未覆盖链及新布局下的融合；保留混合dtype数学工作、权重、外部控制和tile可行性 |
+| HBM/DRAM容量与offload | 只在真实preset/链路和合法接口支持时测试，计全部传输和同步。旧run曾容量扩展但被前沿支配，不能称为普遍加速 |
+
+将旧迁移矩阵中仅因`LOGICAL_SHARD_CHANGE`排除的条目重新列入B类待办；保留旧排除发生的规则版本。已有真实失败、无增量、布局已覆盖和接口缺口分别保存，不因为放开范围就假定成功。历史约200%收益可能混合内部切分、batch扩展和PP改变，必须拆开口径；本版B类百分比仍固定context/batch。
+
+每项记录旧结构证据、当前对应节点、前置条件、最小补丁、适用batch/context/拓扑、节省/新增成本、实测和失败反例。对当前图存在且可合法表达的候选做实际最小验证；“hybrid已经优化”或“旧结果不适用”不能代替具体证据。
+
+## 搜索域与多batch验证
+
+只运行hybrid族，不能把legacy图改个标签混入结果；允许在hybrid构造器中合法实现旧机制。工作负载固定Kimi-K3、GB300×8、Decode。在新仿真前登记`W_target`（固定workload集合）、`S_target`（A类完整策略case）、`A_target`（B类策略/布局候选）、筛选集合、已完成/待办及排除证据，区分实现版本与策略选择。
+
+- batch至少盘点`1,2,4,8,16,32,64,128,256,512,1024`，context先覆盖decode-8k及已支持的decode-16k，其他历史/声称适用context列入覆盖或给出可复核排除理由。不能用一个context代替另一个结果。
+- 当前均匀hybrid策略保持资源约束：`PP*EP=8`、`ADP*ATP=EP`、`ATP%DCP=0`、`batch%ADP=0`，并检查维度整除、完整PP层覆盖及构造器要求。PP可取1/2/4/8，ATP/DCP取合法因数；B类可改变其数值、精确层分区和内部切分，A类保持不变。不要强加legacy的`CP*DP=EP`。逐层混合策略须记录每层组和层间转换，证明无超用GPU并满足现有contract；不能仅改标量字段冒充支持。
+- 某策略B1非法不代表整个B1负载非法；继续尝试其他合法策略。INVALID/OOM/ERROR/TIMEOUT分别记录，不能作为低延迟。现有构造器不支持的新候选描述为接口缺口，不能使用不存在的CLI参数。
+- S_screen/A_screen只决定顺序，不缩小最终域。有希望的候选先覆盖低batch1–8、中batch16–128、高batch256–1024中的合法可行代表点，再扩展受影响曲线。某区间全OOM/非法须有测量或合法性证据。
+- 1024不是容量上限。若仍可行且有可信吞吐/容量空间，按合法增长继续到实际OOM或可核实上界；移动OOM边界须补测。前沿拐点、策略交叉和最佳吞吐附近加入合法中间batch。没有内存单调性依据时，首次OOM不能证明所有更大点都OOM。
+- A类每个扩展策略case补齐初始源码同策略对照；B类为每个workload补齐登记参考及适用的基线策略对照，不强迫初始源码支持候选新增布局。只测更多batch上的同一候选属于覆盖；同workload选择新策略并通过比较可记B类策略收益，两者不要混淆。
+- 批量仿真默认`WORKERS=8`，显式传入`--workers "$WORKERS"`；以launcher传入的WORKERS为准。保持受监督执行，独立扫描不足时实际并发可以小于8；单case验证可用1。资源限制/错误时允许降低并记录原因，不同时启动多个进程池叠加并发。整批结束前固定源码/配置版本，不得改变Simulator并发语义。所有正式case保留原始记录，逐算子大profile优先采集低/中/高batch和慢stage代表点。
+
+每个保留策略/实现输出多batch曲线；每条百分比均保持相同batch，注明A/B类及前后策略。另作每个workload_key下的跨策略Pareto，跨batch总前沿单独呈现，不把容量扩展描述成同batch加速。
+
+## 性能反馈、瓶颈与组合搜索
+
+必须先读本任务的`agents/kimi_k3_search/ANALYSIS_TOOLS.md`及`analysis/DENSE_FEEDBACK.md`，执行“采集代表点→逐层/逐设备诊断→提出可证伪假设→同配置配对→复查瓶颈”的流程。现有工具优先；缺少必要分析时允许在`/workspace/artifacts/analysis_tools/`生成只读分析脚本，或在可写`programs/experiments/`内增加独立采集入口。不要尝试写入只读的`agents/`、`analysis/`或修改Simulator/成本/评价语义。分析工具自身也须小样本验证并记录源码hash、命令、输入来源、单位和局限。
+
+每个新结构假设必须引用实际profile/trace或图/成本证据；只有总record时明确逐层耗时不可用，不以compute_ratio、算子数量或累计耗时冒充关键路径。保留`analysis_index.json`、`bottleneck_analysis.md`及可用的layer/device/operator CSV，把观测、推断、预测上界和验证结果分开。工具失败保存错误并尝试合法替代分析，不无限重复采集失败；不能因此直接宣称无收益或任务完成。低/中/高batch及改变PP/DCP或层布局的代表点优先采集，源码固定，遵守WORKERS并发预算，不盲目全域生成巨大trace。检查点与handoff链接分析产物，性能结论仍以原始评价记录和三类基线表为准。
+
+参考`analysis/DENSE_FEEDBACK.md`。代表性实验可加`--dense-feedback-dir /workspace/artifacts/dense_feedback/<hypothesis>`；A类同策略可用`--dense-feedback-baseline <baseline-feedback-root>`。B类策略不同须按workload_key显式配对，先确认工具支持，不把“工具找不到同case”作为无收益证据。全域保留原始性能记录。
+
+KeepAlive设备推断等分析器错误发生时保存完整错误，转用现有SimulationResult/trace、图和placement，或白名单实验子树内的只读分析辅助；不修改protected分析模块/Simulator。缺失细节标unavailable，不能编造瓶颈或据此退出。
+
+每轮先记可证伪假设、A/B分类、父版本、固定workload、前后策略和分片、预期成本及失败反例，再实施最小改动/选择，做静态合法性、现有定向检查、配对仿真、独立比较和反馈。校验失败先排查实现错误，不把断边/布局实现缺陷等同机制无效；保留合法候选的适用域与回退，不能仅凭B128失败否定全部batch。
+
+维护`structural_search_matrix.json`：方向至少包括投影/embedding及权重分片、共同输入和权重读取、MLA KV/DCP与softmax合并、KDA head/state、MoE专家与共享分支、图融合/拆分、通信共享/重分布、物理放置、PP层划分与stage边界、依赖和HBM生命周期。每格分别记录“配置运行”和“结构/策略实验”，状态为UNTESTED/MEASURED/RULED_OUT/NEEDS_DEVELOPMENT_SUPPORT，附路径、成本、结果及后续动作。
+
+权重审计沿`weight_id → 全局切片 → 逻辑rank → 物理副本/内存 → 消费者 → 读取字节`进行；KV/state沿`preload → 旧值读取 → 计算 → 新值写回 → state_ready/释放`进行。A类固定切片查物理错配，B类允许重划切片但须同时改所有生产者、消费者、通信、状态与归约。不能用不存在的KV量化/压缩、别名化同时存活的old/new state或推迟必需写回制造收益。
+
+先单项再组合，至少分析“分片×通信复用”“分片×融合”“权重/消费者放置×通信端点”“KV/state所有权×读算写/依赖”“PP分区×stage负载均衡”。每个保留改动后重新定位慢rank与本地/网络成本。小batch权重/固定开销、中高batch激活/通信只是待验证假设；`compute_ratio`不能直接当纯算力利用率。峰值HBM下降或通信变少不自动等于overlapped提升。
+
+可以依据公开的batch/context/拓扑选择有通用依据的策略或实现分支，必须保存选择策略、阈值、代码/配置、完整分片描述及边界回归。不得硬编码目标case测量答案；未测context不声称泛化，已看过历史性能的验证不称盲测。
+
+## 固定指标、公平对照与收益归因
+
+1. 直接读取现有overlapped两个吞吐字段，分别计算`candidate/baseline - 1`；双方显存可行、两个坐标均不降低且至少一个提高不低于5%才算显著。A类断言workload_key+strategy_key一致；B类只断言workload_key一致，并完整披露策略差异。B类不要求一定修改源码，纯选择与新架构代码分别标注。
+2. 优先复用来源/源码/评价版本兼容且contract PASS的记录。缺失基线按初始快照补采；不把当前最佳版本重新定义成初始版本，不混写不同源码目录，不更改原始JSONL。新布局尚未被保护校验器验证时，不计正式收益。
+3. 每个新候选记录初始→父版本、父版本→新候选、初始→新候选；B类同时说明前后策略。策略变化时按三组对照拆分选择收益与实现增量，缺项标明不可分离。百分比按实际比值计算，不能相加后冒充组合收益；同一已有H10在新batch测到更高值属于COVERAGE_ONLY。
+4. original/state-ready延迟降低率为`(baseline-candidate)/baseline`，照实披露回退，但不替代主指标。original诊断公式保持`tokens/s/user=1000/latency_ms`、`tokens/s/GPU=batch*1000/(8*latency_ms)`；overlapped依现有`_gpu_timing_metrics`核对token数、PP并发、慢stage和单位。跨PP比较额外披露这些归一化与并发字段。`1000/tokens_per_s_user_overlapped`只能叫等效投影周期。
+5. 为两类分别建立初始与最终前沿。A类按workload_key+strategy_key归组，B类按workload_key归组并允许前后不同策略。跨batch/workload的总体图可另存，但任何正式A/B百分比必须有相同workload的可行配对，不能用不同batch/context的点充当见证。SLO指定时按同SLO另报吞吐，不混称为延迟降低。
+6. 为避免挑弱基线，B类同时展示登记参考和已测初始策略前沿，披露所有配对回退及未测策略；对“优于最佳初始策略”的结论须有相应覆盖证据。只优于一个初始策略可如实报告该配对，不能升级为全域IMPROVED。
+
+不预设一定达到30%或200%；5%仍是显著性标准而非提前结束条件。Agent效率与模型性能收益分别评价，证据不足报告INSUFFICIENT_EVIDENCE。不得为达阈值修改计费、放宽正确性或只展示最大百分比。
+
+## 执行检查点与正常停止
+
+### 必须交付的同配置基线对比表
+
+采用`baseline_comparison_revision=same-config-three-tables-v1`。下次新建run时将此规则登记到protocol；不要改写既有run的任务快照。读取`agents/kimi_k3_search/BASELINE_COMPARISON_TEMPLATE.md`，在每次对外检查点及最终交接时生成/更新`/workspace/artifacts/baseline_comparison.md`和`baseline_comparison.csv`。模板为格式规范，不是历史测量结果；基线缺失时补采或保留缺失状态，不能填入示例数字。三类表必须存在，允许未测行，不要求为生成报告立即跑完大规模仿真。
+
+1. **固定decode-8k及一个完整外部并行配置，逐batch同配置配对**：默认展示CP1/DP8/EP8/PP1、ADP8/ATP1/DCP1、PP分区`[93]`的合法batch；其他被优化的策略分别成表，不能在同一曲线按batch挑选不同策略或不同候选版本。枚举登记域内合法batch，包含回退、OOM及未测项。
+2. **固定decode-8k和batch128，按并行配置逐行配对**：展示登记策略域的CP/DP/EP/PP、ADP/ATP/DCP和精确PP分区。每一行优化前后外部参数相同；不是基线PP2对候选PP1。不同PP分区不能因PP度数相同而配对。配置较多时按PP分页/分表，不只保留最佳行。
+3. **固定batch128及CP1/DP8/EP8/PP1，逐context同配置配对**：hybrid默认明确为ADP8/ATP1/DCP1、PP分区`[93]`。至少列登记的8k和16k，其他context依实际支持/登记域展示。新布局不能保持这组参数时保留本表的UNSUPPORTED状态，并额外生成明确标注的新配置context表，不能静默替换锚点。CP/DP仅为现有记录字段，不能取代ADP/ATP/DCP，也不新增`CP*DP=EP`约束。
+
+每张表绑定一个不可变初始源码版本和一个明确候选版本。表内同时披露原始记录的CP/DP及ADP/ATP/DCP；缺字段只能凭源码/配置证据补全，不能凭字符串猜测。按模型/精度/硬件/GPU数/阶段/context/batch/cache/routing/评价语义及全部外部并行字段严格配对，之后另行比较`strategy_key`和`layout_signature`：相同为A类；外部参数相同但内部逻辑分片变化为B类并注明差异，不能声称“完整策略不变”。改变外部并行参数的B类收益另表报告，不得替代这三类同配置表，也不得因此禁止B类搜索。
+
+每行至少给出双方状态/contract/显存可行性、overlapped user及GPU吞吐和各自提升率、Original延迟及降低率、state-ready延迟、峰值overlapped HBM、A/B分类及布局是否变化、配对证据ID。Markdown可按模板拆主表和诊断表，CSV保留全部字段与完整策略、源码hash、原始JSONL路径/行号。双方ok、contract PASS、同口径且显存可行才填正式收益；OOM只报容量变化，INVALID/ERROR/TIMEOUT/UNTESTED/UNSUPPORTED/MISSING_BASELINE分别保留，空白/零不可代替状态。展示回退，特别是吞吐提升但Original延迟变差的行。
+
+报告分别给出“初始→当前”的累计表和“父版本→当前”的增量表，两套均采用上述三个视角，可复用同一份证据CSV。没有父版本时明确N/A，缺对照标缺失，不把累计收益写成新增收益。吞吐提升为`(candidate/baseline-1)*100%`；延迟降低为`(baseline-candidate)/baseline*100%`；使用未舍入值计算。初始OOM的新可行点不能计算吞吐百分比。三类表是配对结果展示，不表示相同SLO比较，也不能用跨batch峰值替代。报告注明overlapped为仿真投影。
+
+验收报告前独立核对配对键、原始行、源码/布局身份、公式、单位、状态及覆盖数量。保存报告生成命令/脚本和数据截点；检查点可不完整但不得伪装最终全覆盖。`comparison.md`和`handoff.json`链接本报告及CSV，说明已配对/缺失/失败数和最高收益的配对ID。模板缺失时按本节自包含要求生成三类表，记录缺失，不跳过报告。
+
+一次局部融合、一个新策略、一个显著点、完成三个case或一两个小时运行，都不是正常停止条件。未覆盖可信动作且无真实外部中断时，更新覆盖、候选档案、best-so-far和预算后选择并执行下一批，不能用ACTIVE_INCOMPLETE、handoff写完或“后续再做”主动结束。上下文不足先保存可恢复状态并通过可用机制延续，不能编造额度/时间限制。
+
+预算用于实际资源审计；仅用户明确硬预算、真实服务拒绝/额度耗尽、用户停止或无法恢复的环境故障可提前中断，记录原始错误、时间和未完成项。不得自行设12-case、60分钟或假设数量上限。禁止无限并发和无人监督后台仿真。
+
+正常停止须完成登记有限动作域的审计：A类实现、B类策略/布局及可信组合均已验证或以具体约束/上界排除；W_target、S_target、A_target的适用case、OOM移动边界与代表性trace完整，最终候选/策略选择在相同工作负载域经过回归。不能将B类策略扫描等同A类结构研究，也不能因A类无收益跳过B类；单个新布局需要开发接口不自动停止其余搜索。
+
+分开计算`F_old/F_final/F_union`及见证：相应类别的每个旧前沿点均须被最终有效候选/已声明且实际支持的选择策略弱支配；至少一个新点应有双方可行的A类同策略或B类同workload配对，两个overlapped坐标不降且至少一个提高5%。跨点见证同样不得跨workload_key。不能仅靠跨batch容量点或未实现的oracle选择满足前沿保留。具体策略选择规则、代码/配置及成本必须披露。
+
+对每个未排除的可信动作及组合，从真实图/trace、设备峰值、依赖、通信和内存边界推导最好可达坐标，分别按A/B规则检查是否可能产生显著改进；单项<5%不能证明组合<5%。只能声明已登记有限域内的停止证据，不能声称任意程序或域外全局最优。
+
+完成最终相关图、contract、placement、成本和搜索回归，独立核对单位、显存及前沿。全部门槛通过后可报告IMPROVED并明确`IMPLEMENTATION / ARCHITECTURE / BOTH`；无显著收益且覆盖/上界完整时恢复相应初始实现/配置并报告NO_CHANGE。未完成只在有真实外部中断时报告INTERRUPTED/BLOCKED并附证据。合法但有局部回退的实验保留档案；最终保留方案须满足所报告类别的前沿保留规则。
+
+## 只调用真实存在的接口
+
+在`/workspace/rooflang`运行，使用镜像python3、`PYTHONPATH=/workspace`，输出写artifacts。以下是已有CLI轴，A/B分类、分片清单和对照元数据是待实现/维护的实验协议字段，不是可直接传入的CLI参数：
+
+```bash
+timeout 900 python3 -m rooflang.programs.experiments.find_pareto_frontier \
+  --model kimi_k3 --hardware gb300 --gpu-counts 8 \
+  --parallel-families hybrid --workloads decode-8k --pp-degrees 1 2 4 8 \
+  --attn-tp-degrees 1 2 4 8 --dcp-degrees 1 2 4 8 \
+  --hybrid-batch-sizes 1 2 4 8 16 32 64 128 256 512 1024 \
+  --workers "${WORKERS:-8}" --no-plot --output-dir /workspace/artifacts/evaluations
+```
+
+示例不要求一次跑完整笛卡尔积。按protocol分批监督；timeout后确保子进程结束。自定义PP分区、逐层策略或新布局接口须先在白名单内实现，核对help/调用路径、静态检查和真实构图后使用；不能传不存在的参数，也不能在外围包装器中篡改模型/评价器。当前验证器无法表达的布局保留具体开发需求，不自动扩展源码权限。
+
+## 产物、归因与交接
+
+至少保存protocol.json、candidate_schema.json、候选/覆盖清单、hypothesis_ledger.jsonl、feedback.jsonl、源码/配置补丁、初始和候选hash、`evaluations/<hypothesis>-<source_fingerprint>/raw_results.jsonl`、matched_case_comparison.csv、两类独立的Pareto与原始/状态诊断、comparison.md、budget.json、handoff.json。同一源码的多策略结果可共享源码指纹，但记录各自strategy_key/layout_signature，禁止用指纹代替配置身份。
+
+候选/比较表至少含`optimization_track`、workload_key、baseline/candidate的完整策略字段、sharding_manifest/layout_signature、策略是否改变、源码/模型/实验hash、参考策略及选择依据、双方状态与contract、overlapped两个吞吐/显存/提升率、original/state-ready诊断、父版本增量和原始记录路径。旧单一strategy_match字段不能继续充当B类统一否决项；报告工具不支持时先在白名单实验代码扩展，再引用正式结果。
+
+另存coverage.csv、structural_search_matrix.json、legacy_transfer_matrix.json、weight_kv_state_placement_audit.json、候选版本/适用域和按固定workload配对的多batch曲线。sharding_manifest须覆盖每个实际策略；实现优化标NEW_IMPLEMENTATION_GAIN，架构代码标NEW_ARCHITECTURE_GAIN，配置选择标STRATEGY_SELECTION_GAIN，无增量/失败/覆盖分别标注。只有有来源的配对增量能算本轮新增收益，不能反复引用初始→H10的已有百分比。
+
+报告首段说明本轮新增哪些图/分片/策略/物理放置、成功失败情况、相对父版本及初始版本的收益。没有新结构但选到更优策略时直接说明是B类配置选择；只有补测时说明仅增加覆盖。报告每个batch、context和策略的收益/回退、容量与未测项，不能只列最大值。
+
+handoff记录本版规则、生效时点、两类范围、不可变基线与策略档案、实际尝试/状态数量、单位及Pareto检查、回放命令、W/S/A待办、接口缺口、下一条可执行假设和真实中断证据，分别标明闭环、两类性能收益及Agent效率证据。恢复时核对原始记录和hash，复用合法已完成实验，不重置预算、不重跑已有曲线充当新优化。

@@ -1,0 +1,12 @@
+Stage04 integration suite (after expert memory placement fix):
+env PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3_hybrid.py -q -p no:cacheprovider
+..............                                                           [100%]
+14 passed in 10.33s
+
+Frozen primitives and existing Kimi regressions:
+env PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3_dcp.py tests/unit_tests/programs/test_kimi_k3_kda_tp.py tests/unit_tests/programs/test_kimi_k3.py -k 'not one_layer_cluster_graph_simulates' -q -p no:cacheprovider
+.............................................                            [100%]
+45 passed, 2 deselected in 46.03s
+
+Total: 59 passed, 2 deselected. Full-model performance cases are separate.
+git diff --check: passed.

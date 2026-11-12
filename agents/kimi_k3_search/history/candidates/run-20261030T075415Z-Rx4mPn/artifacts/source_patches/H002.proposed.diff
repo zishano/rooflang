@@ -1,0 +1,10 @@
+--- a/programs/models/kimi_k3/hybrid.py
++++ b/programs/models/kimi_k3/hybrid.py
+@@
+                 import_core(core,a)
+                 boundary=core.operations['input_dependency'][0]
+-                connect(*xs[a],boundary,'x')
++                boundary_edge=next(e for e in g._out_edges(boundary) if e.mapping)
++                boundary_target=next(iter(boundary_edge.mapping.values()))
++                g.remove_kernel(boundary)
++                connect(*xs[a],boundary_edge.dst,boundary_target)

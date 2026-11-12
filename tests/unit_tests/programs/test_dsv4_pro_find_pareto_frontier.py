@@ -61,8 +61,12 @@ def test_workloads_include_intermediate_context_lengths():
         "decode-8k": ("decode", 8192),
         "prefill-16k": ("prefill", 16384),
         "decode-16k": ("decode", 16384),
+        "prefill-32k": ("prefill", 32768),
+        "decode-32k": ("decode", 32768),
         "prefill-64k": ("prefill", 65536),
         "decode-64k": ("decode", 65536),
+        "prefill-128k": ("prefill", 131072),
+        "decode-128k": ("decode", 131072),
         "prefill-256k": ("prefill", 262144),
         "decode-256k": ("decode", 262144),
         "prefill-1m": ("prefill", 1048576),
@@ -107,7 +111,7 @@ def test_case_ids_include_the_full_search_configuration():
 def test_point_label_contains_only_ep_degree():
     point = {"batch_size": 16, "cp": 4, "dp": 2, "ep": 8, "pp": 2}
 
-    assert _point_label(point) == "EP=8"
+    assert _point_label(point) == "B16 CP4/DP2/EP8/PP2"
 
 
 def test_case_enumeration_applies_batch_multipliers_and_limit():
@@ -1276,7 +1280,7 @@ def test_main_resumes_and_optionally_reruns_failures(tmp_path, monkeypatch):
     assert parallel_calls[-1] == (
         {cases[0].case_id, cases[1].case_id},
         {("prefill-8k", "h200", 8, 1, 8, 8, (61,)): 8},
-        True,
+        {'legacy'},
     )
     assert writes[-1] == (
         existing + [{"case_id": "new", "status": "ok"}], "dsv4_pro",
@@ -1285,5 +1289,5 @@ def test_main_resumes_and_optionally_reruns_failures(tmp_path, monkeypatch):
     assert finder.main([
         "--output-dir", str(tmp_path), "--rerun-failures", "--no-plot",
     ]) == 0
-    assert parallel_calls[-1] == ({cases[0].case_id}, {}, True)
+    assert parallel_calls[-1] == ({cases[0].case_id}, {}, {'legacy'})
     assert len(writes) == 1

@@ -1,0 +1,16 @@
+--- P33/hybrid.py
++++ P34/hybrid.py
+@@ -193,8 +193,11 @@
+ 
+     kda_policy=None
+     if config.projection_tp:
+-        from rooflang.programs.models.kimi_k3.hybrid_optimizations.kda_policy import choose_kda_layout
+-        kda_policy=choose_kda_layout(B,config.ep,config.tp,expand_batch)
++        # Stage-wide heads minimize physical weight replicas; no cost/answer lookup.
++        kda_policy={'policy':'stage_wide_KDA_heads_v1',
++                    'selected_tp':config.ep,'selected_adp':1,
++                    'declared_mla_tp':config.tp,
++                    'reason':'full stage head ownership, exact original global KDA work/state; no measured-case policy'}
+     for lid,layer in enumerate(layers):
+         # MLA retains the declared layout; KDA selects a legal independent
+         # batch/head layout from public shapes and unchanged kernel costs.

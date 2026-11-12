@@ -1,0 +1,11 @@
+--- P32/hybrid.py
++++ P32b/hybrid.py
+@@ -298,7 +298,7 @@
+             g.add_data_edge(result,e.dst,e.mapping)
+         layer_records.append({'layer':lid,'type':'KDA' if layer.is_kda else 'MLA',
+                               'replaced_weight_bytes':expected_weights,'integrated_weight_bytes':actual_weights,
+-                              'attention_dp_replicas':A,'attention_tp':T,'attention_dcp':C,
++                              'attention_dp_replicas':A,'attention_tp':T,'attention_dcp':1 if layer.is_kda else C,
+                               'kda_batch_layout':kda_batch_layout,'pp_stage':layer_stages[lid]})
+ 
+     # Later stateless branch placement retains the parent's declared policy.

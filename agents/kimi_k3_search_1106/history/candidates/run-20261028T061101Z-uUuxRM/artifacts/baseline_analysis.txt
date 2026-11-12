@@ -1,0 +1,88 @@
+status Counter({'ok': 388, 'oom': 50}) unique 438
+groups [('decode-8k', 'gb300', 8), ('decode-16k', 'gb300', 8), ('decode-32k', 'gb300', 8), ('decode-64k', 'gb300', 8), ('decode-128k', 'gb300', 8)]
+zero denominators []
+SWEEP ('decode-8k', 'gb300', 8, 1, 8, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 2, 4, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 4, 2, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 8, 1, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 1, 4, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 2, 2, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 4, 1, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 1, 2, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', False), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 2, 1, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', False), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-8k', 'gb300', 8, 1, 1, 1, (12, 12, 12, 12, 12, 11, 11, 11)) [(1, 'ok', True), (2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'ok', False), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 1, 8, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 2, 4, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 4, 2, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 8, 1, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 1, 4, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 2, 2, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 4, 1, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', True), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 1, 2, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', False), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 2, 1, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', False), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-16k', 'gb300', 8, 1, 1, 1, (12, 12, 12, 12, 12, 11, 11, 11)) [(1, 'ok', True), (2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'ok', False), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 1, 8, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 2, 4, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 4, 2, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 8, 1, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 1, 4, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', False), (1024, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 2, 2, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', False), (1024, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 4, 1, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'ok', False), (1024, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 1, 2, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'ok', False), (1024, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 2, 1, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'ok', False), (1024, 'oom', None)]
+SWEEP ('decode-32k', 'gb300', 8, 1, 1, 1, (12, 12, 12, 12, 12, 11, 11, 11)) [(1, 'ok', True), (2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'ok', False), (1024, 'ok', False), (2048, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 1, 8, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 2, 4, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 4, 2, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 8, 1, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', True), (512, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 1, 4, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 2, 2, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 4, 1, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 1, 2, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'ok', False), (1024, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 2, 1, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'ok', False), (1024, 'oom', None)]
+SWEEP ('decode-64k', 'gb300', 8, 1, 1, 1, (12, 12, 12, 12, 12, 11, 11, 11)) [(1, 'ok', True), (2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', False), (256, 'ok', False), (512, 'ok', False), (1024, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 1, 8, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 2, 4, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 4, 2, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 8, 1, 8, (93,)) [(8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 1, 4, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 2, 2, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 4, 1, 4, (47, 46)) [(4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', True), (256, 'ok', False), (512, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 1, 2, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', False), (256, 'ok', False), (512, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 2, 1, 2, (24, 23, 23, 23)) [(2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', True), (128, 'ok', False), (256, 'ok', False), (512, 'oom', None)]
+SWEEP ('decode-128k', 'gb300', 8, 1, 1, 1, (12, 12, 12, 12, 12, 11, 11, 11)) [(1, 'ok', True), (2, 'ok', True), (4, 'ok', True), (8, 'ok', True), (16, 'ok', True), (32, 'ok', True), (64, 'ok', False), (128, 'ok', False), (256, 'ok', False), (512, 'oom', None)]
+FRONTIER decode-8k:gb300:g8:b512:cp1:dp4:ep4:pp47-46 15.277214690283671 1955.4834803563099 compute 0.9073288284519525 comm 0.03195844528507172 bubble 0.060712726262975775 hbm 258.872147912
+FRONTIER decode-8k:gb300:g8:b512:cp1:dp8:ep8:pp93 27.33316488969294 1749.3225529403483 compute 0.9160446455318483 comm 0.03379768107464771 bubble 0.050157673393504014 hbm 267.755104248
+FRONTIER decode-8k:gb300:g8:b256:cp1:dp8:ep8:pp93 29.74108588032607 951.7147481704343 compute 0.9535954897749561 comm 0.01868965688615709 bubble 0.02771485333888679 hbm 256.52334796
+FRONTIER decode-8k:gb300:g8:b128:cp1:dp8:ep8:pp93 31.11147174996333 497.78354799941326 compute 0.9754953184445506 comm 0.00987858624492209 bubble 0.014626095310527292 hbm 250.907469816
+FRONTIER decode-8k:gb300:g8:b64:cp1:dp8:ep8:pp93 31.845139122810547 254.76111298248438 compute 0.9873823067137595 comm 0.00509603315139298 bubble 0.007521660134847536 hbm 248.099530744
+FRONTIER decode-8k:gb300:g8:b32:cp1:dp8:ep8:pp93 46.84802257725969 187.39209030903876 compute 0.9906832865587142 comm 0.0037767444108066112 bubble 0.0055399690304792065 hbm 246.695561208
+FRONTIER decode-8k:gb300:g8:b16:cp1:dp8:ep8:pp93 68.01288872261885 136.0257774452377 compute 0.9931964132338934 comm 0.0027781555925975344 bubble 0.004025431173509061 hbm 245.99357644
+FRONTIER decode-8k:gb300:g8:b8:cp1:dp8:ep8:pp93 87.85930106057259 87.85930106057259 compute 0.9955575675429149 comm 0.0018399528691366194 bubble 0.002602479587948469 hbm 245.642584056
+FRONTIER decode-16k:gb300:g8:b512:cp1:dp4:ep4:pp47-46 14.899154543546933 1907.0917815740074 compute 0.9117299523668001 comm 0.031192278616693107 bubble 0.057077769016506796 hbm 272.768297008
+FRONTIER decode-16k:gb300:g8:b512:cp1:dp8:ep8:pp93 26.67266909741668 1707.0508222346675 compute 0.9180064307294468 comm 0.033007930487980223 bubble 0.04898563878257301 hbm 275.00286156
+FRONTIER decode-16k:gb300:g8:b256:cp1:dp8:ep8:pp93 29.3457325166378 939.0634405324096 compute 0.9542009743759664 comm 0.018445794826461574 bubble 0.02735323079757202 hbm 260.147226616
+FRONTIER decode-16k:gb300:g8:b128:cp1:dp8:ep8:pp93 30.893778357595014 494.3004537215202 compute 0.9756651006731825 comm 0.009810141838306443 bubble 0.014524757488511095 hbm 252.719409144
+FRONTIER decode-16k:gb300:g8:b64:cp1:dp8:ep8:pp93 31.73070736430209 253.84565891441673 compute 0.9874274166802085 comm 0.005077814141050866 bubble 0.007494769178740631 hbm 249.005500408
+FRONTIER decode-16k:gb300:g8:b32:cp1:dp8:ep8:pp93 46.72407852741089 186.89631410964355 compute 0.990707842589656 comm 0.0037667900579984 bubble 0.005525367352345548 hbm 247.14854604
+FRONTIER decode-16k:gb300:g8:b16:cp1:dp8:ep8:pp93 67.88217816488991 135.76435632977982 compute 0.9932094524498134 comm 0.0027728311994685765 bubble 0.004017716350718022 hbm 246.220068856
+FRONTIER decode-16k:gb300:g8:b8:cp1:dp8:ep8:pp93 87.75016472533538 87.75016472533538 compute 0.9955630756659332 comm 0.0018376715318629193 bubble 0.0025992528022039194 hbm 245.755830264
+FRONTIER decode-32k:gb300:g8:b256:cp1:dp4:ep4:pp47-46 16.141831148443885 1033.0771935004086 compute 0.9522718236289823 comm 0.017165548458486987 bubble 0.030562627912530685 hbm 258.213144624
+FRONTIER decode-32k:gb300:g8:b256:cp1:dp8:ep8:pp93 28.585742158471927 914.7437490711017 compute 0.9553657470484409 comm 0.017976676598656753 bubble 0.02665757635290234 hbm 267.394983928
+FRONTIER decode-32k:gb300:g8:b128:cp1:dp8:ep8:pp93 30.46740491026895 487.4784785643032 compute 0.9759977035172078 comm 0.009676059464186369 bubble 0.014326237018605805 hbm 256.3432878
+FRONTIER decode-32k:gb300:g8:b64:cp1:dp8:ep8:pp93 31.50429342444349 252.0343473955479 compute 0.9875166758376356 comm 0.005041764158300859 bubble 0.007441560004063558 hbm 250.817439736
+FRONTIER decode-32k:gb300:g8:b32:cp1:dp8:ep8:pp93 46.47814755651236 185.91259022604945 compute 0.9907565683543739 comm 0.00374703794683601 bubble 0.005496393698790122 hbm 248.054515704
+FRONTIER decode-32k:gb300:g8:b16:cp1:dp8:ep8:pp93 67.62225851458922 135.24451702917844 compute 0.9932353815146124 comm 0.0027622434052860826 bubble 0.004002375080101481 hbm 246.673053688
+FRONTIER decode-32k:gb300:g8:b8:cp1:dp8:ep8:pp93 87.53270343550429 87.53270343550429 compute 0.9955740510365662 comm 0.0018331257869627989 bubble 0.0025928231764710467 hbm 245.98232268
+FRONTIER decode-64k:gb300:g8:b256:cp1:dp8:ep8:pp93 27.178038521042303 869.6972326733537 compute 0.9575261585030406 comm 0.0171065596937284 bubble 0.02536728180323103 hbm 281.890498552
+FRONTIER decode-64k:gb300:g8:b128:cp1:dp8:ep8:pp93 29.649016608402256 474.3842657344361 compute 0.9766363593989631 comm 0.009418597754584018 bubble 0.013945042846452888 hbm 263.591045112
+FRONTIER decode-64k:gb300:g8:b64:cp1:dp8:ep8:pp93 31.06102259400451 248.48818075203607 compute 0.9876914452068682 comm 0.0049711783167643514 bubble 0.007337376476367403 hbm 254.441318392
+FRONTIER decode-64k:gb300:g8:b32:cp1:dp8:ep8:pp93 45.993971414287905 183.97588565715162 compute 0.9908525027596158 comm 0.0037081487257861227 bubble 0.005439348514598094 hbm 249.866455032
+FRONTIER decode-64k:gb300:g8:b16:cp1:dp8:ep8:pp93 67.10834519923249 134.21669039846498 compute 0.9932866501001753 comm 0.00274130854953539 bubble 0.00397204135028936 hbm 247.579023352
+FRONTIER decode-64k:gb300:g8:b8:cp1:dp8:ep8:pp93 87.10099836671819 87.10099836671819 compute 0.9955958396847018 comm 0.0018241014324071698 bubble 0.0025800588828910525 hbm 246.435307512
+FRONTIER decode-128k:gb300:g8:b128:cp1:dp4:ep4:pp47-46 15.780306607716332 504.9698114469226 compute 0.9713477953733605 comm 0.00848852564569394 bubble 0.020163678980945593 hbm 282.342516784
+FRONTIER decode-128k:gb300:g8:b128:cp1:dp8:ep8:pp93 28.137412366644625 450.198597866314 compute 0.9778168623918669 comm 0.008942700909546004 bubble 0.01324043669858706 hbm 278.086559736
+FRONTIER decode-128k:gb300:g8:b64:cp1:dp8:ep8:pp93 30.21087808162345 241.6870246529876 compute 0.9880267029578387 comm 0.004835774437619068 bubble 0.007137522604542256 hbm 261.689075704
+FRONTIER decode-128k:gb300:g8:b32:cp1:dp8:ep8:pp93 45.05526428915178 180.22105715660712 compute 0.9910385190332229 comm 0.0036327427440444007 bubble 0.005328738222732669 hbm 253.490333688
+FRONTIER decode-128k:gb300:g8:b16:cp1:dp8:ep8:pp93 66.10360144023336 132.20720288046672 compute 0.9933868907165134 comm 0.0027003766059134483 bubble 0.003912732677573125 hbm 249.39096268
+FRONTIER decode-128k:gb300:g8:b8:cp1:dp8:ep8:pp93 86.25023827958968 86.25023827958968 compute 0.9956387796722503 comm 0.001806316681711728 bubble 0.0025549036460379318 hbm 247.341277176

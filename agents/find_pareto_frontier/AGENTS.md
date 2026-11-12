@@ -58,6 +58,12 @@ Quantify each frontier region's compute, memory, communication, dependency, PP i
 
 Cover device/stream/memory placement, graph transforms, communication ordering, parallel mapping, PP boundaries/balance, overlap dependencies, case construction, pruning, batch/OOM growth, scheduling, resume behavior, and frontier computation. Maintain a scratch hypothesis ledger with mechanism, bound, change, cases, result, and decision.
 
+### Diagnostic artifact lifecycle
+
+For every Dense Feedback collection, complete collect → analyze/current baseline comparison → save compact evidence → clean up. After analysis and all writers/readers finish, immediately delete consumed `artifacts/dense_feedback/` profiles (especially `profile.json`), full traces, exhaustive operator/tensor/layout/dependency/communication/memory tables, and detailed reports, including full copies in offline analysis directories. Do not postpone cleanup until search completion or retain compressed duplicates.
+
+First preserve compact summaries with configuration/source identity, original performance-record references, Top-5 hotspots, layer/device/type aggregates, selected evidence for conclusions, observations versus inferences, next hypotheses, and reproduction commands/scripts. Record removed paths, sizes, SHA256 hashes, cleanup time, summary paths and recollection instructions in an analysis index with status `details_deleted_after_analysis`. Keep original performance JSONL, compact comparisons, source snapshots/patches and reproduction scripts; never delete read-only historical evidence. Retain files needed by an active comparison only until it finishes. Later full-profile comparisons require targeted recollection under the original source/configuration; do not cite deleted details as available evidence. Cleanup is an Agent step after analysis, not a simulator action before analysis.
+
 ## 5. Optimization Loop
 
 For each credible hypothesis: state a falsifiable prediction; make the smallest allowed change; run syntax/tests/placement checks and focused fresh simulations; independently compare exact matching cases; inspect regressions; retain only the best valid state.

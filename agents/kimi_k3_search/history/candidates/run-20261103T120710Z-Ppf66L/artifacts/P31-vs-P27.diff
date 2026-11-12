@@ -1,0 +1,55 @@
+--- P27/hybrid.py
++++ P31/hybrid.py
+@@ -117,15 +117,16 @@
+         raise ValueError("hybrid requires one sharded-capable logits producer")
+     logits = logits_sources[0]
+     logits_copies = [logits]
+-    # Edge column distribution is enabled for the single-stage layout.
+-    # PP boundaries retain the original full edge operators and placement.
+-    if T > 1 and (config.pp == 1 or config.projection_tp):
+-        emb_prev, embedding_copies, emb_next = g.split_kernel(embedding_column_split, emb, T)
++    # Explicit projection layout uses every rank in each edge stage.
++    # Restore the full hidden/logit outputs before existing consumers.
++    edge_degree = config.ep if config.projection_tp else T
++    if edge_degree > 1 and (config.pp == 1 or config.projection_tp):
++        emb_prev, embedding_copies, emb_next = g.split_kernel(embedding_column_split, emb, edge_degree)
+         for comm in (*emb_prev.values(), *emb_next.values()):
+             comm.layer_id = 0
+         for rank, copy in enumerate(embedding_copies):
+             desired[copy] = rank
+-        logit_prev, logits_copies, logit_next = g.split_kernel(column_split, logits, T)
++        logit_prev, logits_copies, logit_next = g.split_kernel(column_split, logits, edge_degree)
+         for comm in (*logit_prev.values(), *logit_next.values()):
+             comm.layer_id = len(layers)-1
+         last_stage_offset = (config.pp - 1) * config.ep
+@@ -513,10 +514,13 @@
+     # B trial: paired gated-up columns and matching down contraction rows.
+     # Gate/up global intervals are paired, not one contiguous 2*N interval.
+     if config.ep > 1:
+-        for lid,layer in enumerate(layers):
+-            if layer.sw_up is None or layer.sw_down is None:
++        chains = [(lid, layer, "sw_up", "sw_down") for lid, layer in enumerate(layers)]
++        if config.projection_tp:
++            chains += [(lid, layer, "dense_up", "dense_down") for lid, layer in enumerate(layers)]
++        for lid,layer,up_name,down_name in chains:
++            up,down=getattr(layer,up_name,None),getattr(layer,down_name,None)
++            if up is None or down is None:
+                 continue
+-            up,down=layer.sw_up,layer.sw_down
+             width=up.outputs['y'].shape[-1]
+             if up.N != 2*width or down.K != width or width % (128*config.ep):
+                 raise ValueError('shared FFN requires paired gate/up and aligned scale blocks')
+@@ -569,8 +573,11 @@
+             consumer=next(e.dst for e in g._out_edges(reduce) if e.mapping)
+             explicit[broad.inputs['x']]=hw.find_local_memory(all_devices[desired[source]])
+             explicit[reduce.outputs['y']]=hw.find_local_memory(all_devices[desired[consumer]])
+-            layer.sw_up=up_parts;layer.sw_down=down_parts
+-            layer.shared_tp_broadcast=broad;layer.shared_tp_reduce=reduce
++            setattr(layer,up_name,up_parts);setattr(layer,down_name,down_parts)
++            if up_name == "sw_up":
++                layer.shared_tp_broadcast=broad;layer.shared_tp_reduce=reduce
++            else:
++                layer.dense_tp_broadcast=broad;layer.dense_tp_reduce=reduce
+     # EXP-009 B trial: real output-column slices of the remaining routed-down.
+     # Full Gather restores ROUTED_D before all original fanout/norm/routing users.
+     if config.ep > 1:

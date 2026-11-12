@@ -1,0 +1,90 @@
+    # B architecture: all stage ranks hold paired expert-intermediate columns
+    # and matching down rows for every expert. Local weighted sums commute
+    # with the final full hidden Reduce; nonlinear gates stay within each
+    # paired intermediate slice. Routing is recomputed and charged per rank.
+    if config.ep > 1:
+        for lid,layer in enumerate(layers):
+            if not layer.experts:
+                continue
+            dispatch,combine=layer.dispatch,layer.combine
+            old_experts=list(layer.experts)
+            involved=[dispatch,combine,*old_experts]
+            if any(not e.mapping for op in involved for e in (*g._in_edges(op),*g._out_edges(op))):
+                raise ValueError('expert TP requires review of external controls')
+            allowed=set(involved)
+            for op in old_experts:
+                if any(e.src not in allowed for e in g._in_edges(op)) or any(e.dst not in allowed for e in g._out_edges(op)):
+                    raise ValueError('expert has an unhandled external consumer/producer')
+            stage=layer_stages[lid]*config.ep
+            group=all_devices[stage:stage+config.ep]
+            before={}
+            for name,tensor in dispatch.inputs.items():
+                broad=Broadcast(tensor.size_bytes,config.ep)
+                broad.inputs={'x':Tensor(tensor.dtype,tensor.shape)}
+                broad.outputs={f'o{rank}':Tensor(tensor.dtype,tensor.shape) for rank in range(config.ep)}
+                broad.layer_id=lid;g.add_kernel(broad);desired[broad]=stage
+                edges=[e for e in g._in_edges(dispatch) if name in e.mapping.values()]
+                if len(edges)!=1:raise ValueError('ambiguous dispatch input version')
+                edge=edges[0];port=next(p for p,n in edge.mapping.items() if n==name)
+                connect(edge.src,port,broad,'x')
+                explicit[broad.inputs['x']]=hw.find_local_memory(all_devices[desired[edge.src]])
+                for rank in range(config.ep):explicit[broad.outputs[f'o{rank}']]=hw.find_local_memory(group[rank])
+                before[name]=broad
+            weights=[{} for _ in range(config.ep)]
+            math={}
+            read_fraction=old_experts[0].weight_read_fraction
+            for expert_id,(up,down) in enumerate(zip(old_experts[::2],old_experts[1::2])):
+                width=up.outputs['y'].shape[-1]
+                if up.N!=2*width or down.K!=width or width%(32*config.ep):
+                    raise ValueError('FP4 expert paired columns/K32 blocks not aligned')
+                if up.weight_read_fraction!=read_fraction or down.weight_read_fraction!=read_fraction:
+                    raise ValueError('nonuniform expert-read fractions need separate bundles')
+                _,ups,_=column_split(up,config.ep)
+                _,downs,_=row_split(down,config.ep)
+                for op in (up,down):
+                    for dtype,value in (op.flops_by_dtype or {op.w_dtype:op.flops}).items():
+                        math[dtype]=math.get(dtype,0)+value/config.ep
+                for rank,(up_part,down_part) in enumerate(zip(ups,downs)):
+                    start,stop=rank*(width//config.ep),(rank+1)*(width//config.ep)
+                    up_part.weights['w'].weight_id=(up.weights['w'].weight_id,'paired_gate_up_columns',(start,stop),(width+start,width+stop))
+                    if 's' in up_part.weights:
+                        up_part.weights['s'].weight_id=(up.weights['s'].weight_id,'fp4_output_columns_K32_blocks',(start,stop),(width+start,width+stop),(0,up.K//32))
+                    down_part.weights['w'].weight_id=(down.weights['w'].weight_id,'contracting_rows',(start,stop))
+                    if 's' in down_part.weights:
+                        down_part.weights['s'].weight_id=(down.weights['s'].weight_id,'fp4_all_output_columns_K32_blocks',(0,down.N),(start//32,stop//32))
+                    for prefix,part in (('up',up_part),('down',down_part)):
+                        for name,tensor in part.weights.items():weights[rank][f'e{expert_id}_{prefix}_{name}']=tensor
+            # Preserve the original simulator dtype of routing/combine work.
+            # Both original kernels infer BF16 from their first data input.
+            for op in (dispatch,combine):
+                for dtype,value in (op.flops_by_dtype or {next(iter(op.inputs.values())).dtype:op.flops}).items():
+                    math[dtype]=math.get(dtype,0)+value
+            output=combine.outputs['y']
+            class ExpertPartialReduce(BatchedOutputReduce):
+                @property
+                def flops(self):
+                    return self.batch_factor*(self.world-1)*self.output_width
+            reduce=ExpertPartialReduce(output.size_bytes,config.ep)
+            reduce.batch_factor=B;reduce.output_width=output.shape[-1]
+            reduce.inputs={f'i{rank}':Tensor(output.dtype,output.shape) for rank in range(config.ep)}
+            reduce.outputs={'y':Tensor(output.dtype,output.shape)}
+            reduce.layer_id=lid;g.add_kernel(reduce);desired[reduce]=stage
+            partials=[]
+            for rank in range(config.ep):
+                part=CostOp('fused_tp_experts_local_weighted_combine',
+                    {name:Tensor(t.dtype,t.shape) for name,t in dispatch.inputs.items()},
+                    {'y':Tensor(output.dtype,output.shape)},dict(math),weights[rank])
+                part.weight_read_fraction=read_fraction;part.layer_id=lid
+                g.add_kernel(part);desired[part]=stage+rank;partials.append(part)
+                for name,broad in before.items():connect(broad,f'o{rank}',part,name)
+                connect(part,'y',reduce,f'i{rank}')
+                explicit[reduce.inputs[f'i{rank}']]=hw.find_local_memory(group[rank])
+            outgoing=list(g._out_edges(combine))
+            for edge in outgoing:
+                g.add_data_edge(reduce,edge.dst,edge.mapping)
+            explicit[reduce.outputs['y']]=hw.find_local_memory(all_devices[desired[outgoing[0].dst]])
+            for op in involved:
+                g.remove_kernel(op);desired.pop(op,None)
+            layer.experts=[]
+            layer.expert_tp_parts=partials
+            layer.dispatch=before['x'];layer.combine=reduce

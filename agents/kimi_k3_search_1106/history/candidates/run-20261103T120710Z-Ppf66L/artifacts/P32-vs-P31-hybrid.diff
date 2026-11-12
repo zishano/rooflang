@@ -1,0 +1,33 @@
+--- P31/hybrid.py
++++ P32/hybrid.py
+@@ -192,6 +192,15 @@
+         return k
+ 
+     for lid,layer in enumerate(layers):
++        # B trial: KDA owns complete heads for disjoint request groups.
++        # MLA keeps the declared ATP/ADP/DCP layout; every layer boundary
++        # restores the original full hidden tensor with charged collectives.
++        A,T,C=config.dpa,config.tp,config.dcp
++        kda_batch_layout=(config.projection_tp and layer.is_kda
++                          and config.tp>1 and B%config.ep==0)
++        if kda_batch_layout:
++            A,T,C=config.ep,1,1
++        b=B//A;h=H//T
+         offset=layer_stages[lid]*config.ep
+         devices=all_devices[offset:offset+config.ep]
+         for value in vars(layer).values():
+@@ -289,8 +298,12 @@
+             g.add_data_edge(result,e.dst,e.mapping)
+         layer_records.append({'layer':lid,'type':'KDA' if layer.is_kda else 'MLA',
+                               'replaced_weight_bytes':expected_weights,'integrated_weight_bytes':actual_weights,
+-                              'attention_dp_replicas':A,'pp_stage':layer_stages[lid]})
+-
++                              'attention_dp_replicas':A,'attention_tp':T,'attention_dcp':C,
++                              'kda_batch_layout':kda_batch_layout,'pp_stage':layer_stages[lid]})
++
++    # Later stateless branch placement retains the parent's declared policy.
++    A,T,C=config.dpa,config.tp,config.dcp
++    b=B//A;h=H//T
+     state_ready=add(KeepAlive('full_state_ready',{},{}))
+     g.add_control_edge(sampling,state_ready)
+     for hold in holds:

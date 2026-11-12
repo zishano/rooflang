@@ -1,0 +1,9 @@
+env PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3_kda_tp.py tests/unit_tests/programs/test_kimi_k3_dcp.py -q -p no:cacheprovider
+..................................                                       [100%]
+34 passed in 0.78s
+
+env PYTHONPATH=.. /mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3.py -k 'config_matches or text_graph_layer_types' -q -p no:cacheprovider
+...                                                                      [100%]
+3 passed, 10 deselected in 1.16s
+
+No Simulator.run in these tests. Two standalone simulations logged in small_graph_results.jsonl.

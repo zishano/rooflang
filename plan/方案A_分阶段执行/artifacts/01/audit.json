@@ -1,0 +1,4334 @@
+{
+  "source_hashes": {
+    "programs/models/kimi_k3/config.py": "723f63f417577844d1dad37fdd30bb336f9e5df1060af2ff84ced20e02a12a36",
+    "programs/models/kimi_k3/model.py": "ccbd2f2e23252ff60defc07e851e2767abffad7b522fb9a39a31b9ee43170b51",
+    "programs/models/kimi_k3/optimization.py": "8260176c10990ba22af15481b060b303bd3a9e79556e0320c0a41de5d3fbedeb",
+    "programs/models/kimi_k3/__init__.py": "2187ce70f0be2bc482394f2bbf6cfe09b49525742c8d83f563fc073a144945a7",
+    "programs/presets/gb300.py": "ac43f182f475d5b450f0d912cdb987663eef594c57ea333acfe89d24f3cec2db",
+    "language/optimization/split.py": "039a46a74c70c6206578ce05476f6a11f3912b362b8cb64edf818e5ad9559330",
+    "language/kernels/forward.py": "693044b3acf3c2bb7212cc11509ca7574f4a83c49c89766e5804eb777b5a51d2",
+    "language/kernels/comm.py": "ae76a30241a3d757c0180189d8ab0e5c333d094ef06f7731ad28144f07fbe306",
+    "language/kernels/kernel.py": "8ecfb426200a63ec6dd02eee36335cfcbbae48d88799844e8540f16f81b55ffe",
+    "language/utils.py": "b133f4325bd9136ca95f6828e6c53fc5afdf7f114b9ee00370aaf4132f734c94",
+    "language/placement.py": "a2264080c1e648b5b06f8117ba6faa9ebd6d4cd9c335d8be7baab0b9247d0f19",
+    "runtime/simulator.py": "40d6dcfc3d06513c8372480dbdf3a3f37d42996b51029525385ff6dbcd704d13",
+    "programs/experiments/find_pareto_frontier.py": "2d15345abbf7326bf7aac8601ec34a473c47e20b0bbc25fad9022fb9ecb5e6ba",
+    "agents/find_pareto_frontier/AGENTS.md": "25b23362d9f2b3a640c8bfcdbc58c2e1c52b2a1a5722bd16f27b3250f6a73836",
+    "agents/find_pareto_frontier/run-agent.sh": "174c36ea94d45263bb6aac07a3441d3b69ab492b7f5b17d65604599f9e33f50c",
+    "agents/find_pareto_frontier/entrypoint.sh": "dd4934bebd8290e8b9bb765cda8f92e2d672bd42376baab652655f7b87daaf05",
+    "tests/unit_tests/programs/test_kimi_k3.py": "7638d20e2619bdb98a6c1094ea4bcbacb8d1c44029527996ee7af885638cff78",
+    "run_kimik3_pareto.sh": "af9940dc0b940e0899a114be051ca595e998cdc09b31fa2d6b58ef12cd0d0df2",
+    "run_kimik3_layer_timeline.sh": "935afa2ac464b802c1b606687c7071b7d2764e274eb50324184b4d5ce790b1f7",
+    "run_kimik3_agent.sh": "af09de84e7c4aa2d6c16f644c3ea77972d090e1a75bc409c8a21bf968e63aced",
+    "run_kimik3_prefill_layer_timeline.sh": "20f5c7fccbc2e4c2ad37d5389dea6ff2eca7491bf5e8758df620c4103da76aef",
+    "run_kimik3.sh": "09e7ae730ee276d5b5df22e2ee75e1e0924dda2b632289cbf8bc3396d0fbed1b"
+  },
+  "data_hashes": {
+    "results/kimi_k3_gb300_8gpu_decode/raw_results.jsonl": "4bbf83931e18efe5dfa9a333d5475485425180b889e395c857c49c4cd37fb88f",
+    "results/kimi_k3_gb300_8gpu_decode/all_points.csv": "d359dd6b313bd01f28758d51be85a9a9482202cce0c1cb7989836f1d9c342acd",
+    "results/kimi_k3_gb300_8gpu_decode/batch_16/all_points.csv": "71c13a24b24002e57b92252e23110bfea45bbf3c81832478d60842c4ec620e0e",
+    "results/kimi_k3_gb300_8gpu_decode/batch_16/pareto_frontier.csv": "3f50d21054a4e3d07d42192421e6f5659ce0e084f0981bbcc4e16d8d420f48ec",
+    "results/kimi_k3_gb300_8gpu_decode/batch_256/all_points.csv": "477cefbfa9c99c992c8c9f9f5795bcfc6eabefb437ee4007b5374b9af952d365",
+    "results/kimi_k3_gb300_8gpu_decode/batch_256/pareto_frontier.csv": "22fe34ffffd35b92cca99e0a65ba4b6361cca55cdcef3e7406c0321c71113cc4",
+    "results/kimi_k3_gb300_8gpu_decode/pareto_by_cp_frontier.csv": "303c6b64ac9bb9c6cfb29d2cdc3fdf30b8aabb7eda3cad158fc9acdf57cdbab7",
+    "results/kimi_k3_gb300_8gpu_decode/pareto_frontier.csv": "8704a92e9365b51c5b61e79670a4c0b8742ac2faf6f61eac02a8ea5577e9ac3f"
+  },
+  "jsonl": {
+    "results/kimi_k3_gb300_8gpu_decode/raw_results.jsonl": {
+      "count": 438,
+      "parse_errors": [],
+      "duplicates": 0,
+      "status": {
+        "ok": 388,
+        "oom": 50
+      },
+      "sweeps": [
+        {
+          "layout": [
+            "decode-128k",
+            1,
+            1,
+            1,
+            [
+              12,
+              12,
+              12,
+              12,
+              12,
+              11,
+              11,
+              11
+            ]
+          ],
+          "ok_batches": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-128k:gb300:g8:b512:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "cp": 1,
+              "dp": 1,
+              "ep": 1,
+              "error": "OOM on 'n0-hbm3e-6': 306.46 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-6",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 306.46024132,
+              "pid": 3657229,
+              "pp": 8,
+              "pp_partition": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                11,
+                11,
+                11
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 36.4991314932704,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            1,
+            2,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-128k:gb300:g8:b512:cp1:dp2:ep2:pp24-23-23-23",
+              "cp": 1,
+              "dp": 2,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-0': 288.55 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.546343488,
+              "pid": 3657229,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 56.25674069300294,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            1,
+            4,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-128k:gb300:g8:b512:cp1:dp4:ep4:pp47-46",
+              "cp": 1,
+              "dp": 4,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 290.74 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 290.741731272,
+              "pid": 3657232,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 77.47239778749645,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            1,
+            8,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "failures": [
+            {
+              "batch_size": 256,
+              "case_id": "decode-128k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "cp": 1,
+              "dp": 8,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-1': 289.23 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-1",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 289.231120376,
+              "pid": 3657232,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 118.69932948611677,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            2,
+            1,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-128k:gb300:g8:b512:cp2:dp1:ep2:pp24-23-23-23",
+              "cp": 2,
+              "dp": 1,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-0': 288.55 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.546343488,
+              "pid": 3657232,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 46.87584597058594,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            2,
+            2,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-128k:gb300:g8:b512:cp2:dp2:ep4:pp47-46",
+              "cp": 2,
+              "dp": 2,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-6': 288.19 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-6",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.188917808,
+              "pid": 3657229,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 72.74371519125998,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            2,
+            4,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "failures": [
+            {
+              "batch_size": 256,
+              "case_id": "decode-128k:gb300:g8:b256:cp2:dp4:ep8:pp93",
+              "cp": 2,
+              "dp": 4,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-2': 288.80 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-2",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.80015564,
+              "pid": 3657229,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 116.3606132529676,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            4,
+            1,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-128k:gb300:g8:b512:cp4:dp1:ep4:pp47-46",
+              "cp": 4,
+              "dp": 1,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 290.74 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 290.741731272,
+              "pid": 3657232,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 54.31177511624992,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            4,
+            2,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "failures": [
+            {
+              "batch_size": 256,
+              "case_id": "decode-128k:gb300:g8:b256:cp4:dp2:ep8:pp93",
+              "cp": 4,
+              "dp": 2,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-4': 288.80 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-4",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.80015564,
+              "pid": 3657232,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 94.20253719203174,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-128k",
+            8,
+            1,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "failures": [
+            {
+              "batch_size": 256,
+              "case_id": "decode-128k:gb300:g8:b256:cp8:dp1:ep8:pp93",
+              "cp": 8,
+              "dp": 1,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 289.23 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 289.231120376,
+              "pid": 3657229,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 131072,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 75.37781533040106,
+              "workload": "decode-128k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            1,
+            1,
+            1,
+            [
+              12,
+              12,
+              12,
+              12,
+              12,
+              11,
+              11,
+              11
+            ]
+          ],
+          "ok_batches": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-16k:gb300:g8:b2048:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "cp": 1,
+              "dp": 1,
+              "ep": 1,
+              "error": "OOM on 'n0-hbm3e-2': 290.76 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-2",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 290.763564096,
+              "pid": 2765416,
+              "pp": 8,
+              "pp_partition": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                11,
+                11,
+                11
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 33.73882067389786,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            1,
+            2,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-16k:gb300:g8:b2048:cp1:dp2:ep2:pp24-23-23-23",
+              "cp": 1,
+              "dp": 2,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-6': 291.72 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-6",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 291.717371464,
+              "pid": 2765416,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 55.38146337494254,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            1,
+            4,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-16k:gb300:g8:b2048:cp1:dp4:ep4:pp47-46",
+              "cp": 1,
+              "dp": 4,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 288.04 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.036405192,
+              "pid": 2765413,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 77.77207457087934,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            1,
+            8,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-16k:gb300:g8:b1024:cp1:dp8:ep8:pp93",
+              "cp": 1,
+              "dp": 8,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-1': 288.29 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-1",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.287401976,
+              "pid": 2765416,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 120.62419264018536,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            2,
+            1,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-16k:gb300:g8:b2048:cp2:dp1:ep2:pp24-23-23-23",
+              "cp": 2,
+              "dp": 1,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-6': 291.72 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-6",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 291.717371464,
+              "pid": 2765413,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 48.4071545843035,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            2,
+            2,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-16k:gb300:g8:b2048:cp2:dp2:ep4:pp47-46",
+              "cp": 2,
+              "dp": 2,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-6': 289.36 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-6",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 289.359128624,
+              "pid": 2765416,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 78.15032375231385,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            2,
+            4,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-16k:gb300:g8:b1024:cp2:dp4:ep8:pp93",
+              "cp": 2,
+              "dp": 4,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.29 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.287401976,
+              "pid": 2765413,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 121.89191414043307,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            4,
+            1,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-16k:gb300:g8:b2048:cp4:dp1:ep4:pp47-46",
+              "cp": 4,
+              "dp": 1,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 288.04 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.036405192,
+              "pid": 2765413,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 65.75721890106797,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            4,
+            2,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-16k:gb300:g8:b1024:cp4:dp2:ep8:pp93",
+              "cp": 4,
+              "dp": 2,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.29 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.287401976,
+              "pid": 2765416,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 95.6560020186007,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-16k",
+            8,
+            1,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-16k:gb300:g8:b1024:cp8:dp1:ep8:pp93",
+              "cp": 8,
+              "dp": 1,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.29 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.287401976,
+              "pid": 2765413,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 16384,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 77.641750279814,
+              "workload": "decode-16k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            1,
+            1,
+            1,
+            [
+              12,
+              12,
+              12,
+              12,
+              12,
+              11,
+              11,
+              11
+            ]
+          ],
+          "ok_batches": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-32k:gb300:g8:b2048:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "cp": 1,
+              "dp": 1,
+              "ep": 1,
+              "error": "OOM on 'n0-hbm3e-0': 303.03 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 303.034787328,
+              "pid": 3657229,
+              "pp": 8,
+              "pp_partition": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                11,
+                11,
+                11
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 37.09425589814782,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            1,
+            2,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-32k:gb300:g8:b1024:cp1:dp2:ep2:pp24-23-23-23",
+              "cp": 1,
+              "dp": 2,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-0': 288.67 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.672172608,
+              "pid": 3657229,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 55.9396075475961,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            1,
+            4,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-32k:gb300:g8:b1024:cp1:dp4:ep4:pp47-46",
+              "cp": 1,
+              "dp": 4,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 288.59 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.59005332,
+              "pid": 3657232,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 88.37550289742649,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            1,
+            8,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-32k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "cp": 1,
+              "dp": 8,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-1': 288.27 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-1",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.268527608,
+              "pid": 3657229,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 121.89163377694786,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            2,
+            1,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-32k:gb300:g8:b1024:cp2:dp1:ep2:pp24-23-23-23",
+              "cp": 2,
+              "dp": 1,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-0': 288.67 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.672172608,
+              "pid": 3657232,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 49.42805331759155,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            2,
+            2,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-32k:gb300:g8:b1024:cp2:dp2:ep4:pp47-46",
+              "cp": 2,
+              "dp": 2,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 288.59 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.59005332,
+              "pid": 3657229,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 96.60807642713189,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            2,
+            4,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-32k:gb300:g8:b512:cp2:dp4:ep8:pp93",
+              "cp": 2,
+              "dp": 4,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-2': 288.27 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-2",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.268527608,
+              "pid": 3657232,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 122.11164270527661,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            4,
+            1,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-32k:gb300:g8:b1024:cp4:dp1:ep4:pp47-46",
+              "cp": 4,
+              "dp": 1,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 288.59 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.59005332,
+              "pid": 3657232,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 84.4708244483918,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            4,
+            2,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-32k:gb300:g8:b512:cp4:dp2:ep8:pp93",
+              "cp": 4,
+              "dp": 2,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-4': 288.27 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-4",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.268527608,
+              "pid": 3657229,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 115.62737396731973,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-32k",
+            8,
+            1,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-32k:gb300:g8:b512:cp8:dp1:ep8:pp93",
+              "cp": 8,
+              "dp": 1,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.27 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.268527608,
+              "pid": 3657232,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 32768,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 89.84901911392808,
+              "workload": "decode-32k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            1,
+            1,
+            1,
+            [
+              12,
+              12,
+              12,
+              12,
+              12,
+              11,
+              11,
+              11
+            ]
+          ],
+          "ok_batches": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-64k:gb300:g8:b1024:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "cp": 1,
+              "dp": 1,
+              "ep": 1,
+              "error": "OOM on 'n0-hbm3e-2': 294.79 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-2",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 294.790095936,
+              "pid": 3657229,
+              "pp": 8,
+              "pp_partition": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                11,
+                11,
+                11
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 35.62339929305017,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            1,
+            2,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-64k:gb300:g8:b1024:cp1:dp2:ep2:pp24-23-23-23",
+              "cp": 1,
+              "dp": 2,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-4': 288.62 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-4",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.624742888,
+              "pid": 3657229,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 57.78460160456598,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            1,
+            4,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-64k:gb300:g8:b512:cp1:dp4:ep4:pp47-46",
+              "cp": 1,
+              "dp": 4,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-4': 289.60 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-4",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 289.598203952,
+              "pid": 3657232,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 77.8967604432255,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            1,
+            8,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-64k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "cp": 1,
+              "dp": 8,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-2': 288.36 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-2",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.362899448,
+              "pid": 3657232,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 122.03824336454272,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            2,
+            1,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-64k:gb300:g8:b1024:cp2:dp1:ep2:pp24-23-23-23",
+              "cp": 2,
+              "dp": 1,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-4': 288.62 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-4",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.624742888,
+              "pid": 3657232,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 45.758452052250504,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            2,
+            2,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-64k:gb300:g8:b512:cp2:dp2:ep4:pp47-46",
+              "cp": 2,
+              "dp": 2,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-6': 289.60 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-6",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 289.598203952,
+              "pid": 3657229,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 78.7012220043689,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            2,
+            4,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-64k:gb300:g8:b512:cp2:dp4:ep8:pp93",
+              "cp": 2,
+              "dp": 4,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.36 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.362899448,
+              "pid": 3657229,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 124.43298171646893,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            4,
+            1,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-64k:gb300:g8:b512:cp4:dp1:ep4:pp47-46",
+              "cp": 4,
+              "dp": 1,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-4': 289.60 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-4",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 289.598203952,
+              "pid": 3657232,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 61.16895263828337,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            4,
+            2,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-64k:gb300:g8:b512:cp4:dp2:ep8:pp93",
+              "cp": 4,
+              "dp": 2,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.36 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.362899448,
+              "pid": 3657232,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 97.78171510249376,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-64k",
+            8,
+            1,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "failures": [
+            {
+              "batch_size": 512,
+              "case_id": "decode-64k:gb300:g8:b512:cp8:dp1:ep8:pp93",
+              "cp": 8,
+              "dp": 1,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.36 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.362899448,
+              "pid": 3657229,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 65536,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 79.83158725127578,
+              "workload": "decode-64k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            1,
+            1,
+            1,
+            [
+              12,
+              12,
+              12,
+              12,
+              12,
+              11,
+              11,
+              11
+            ]
+          ],
+          "ok_batches": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-8k:gb300:g8:b2048:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "cp": 1,
+              "dp": 1,
+              "ep": 1,
+              "error": "OOM on 'n0-hbm3e-2': 288.75 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-2",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.750298176,
+              "pid": 2765413,
+              "pp": 8,
+              "pp_partition": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                11,
+                11,
+                11
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 33.46463886089623,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            1,
+            2,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-8k:gb300:g8:b2048:cp1:dp2:ep2:pp24-23-23-23",
+              "cp": 1,
+              "dp": 2,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-0': 291.39 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 291.3900816,
+              "pid": 2765413,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 54.09733342193067,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            1,
+            4,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-8k:gb300:g8:b2048:cp1:dp4:ep4:pp47-46",
+              "cp": 1,
+              "dp": 4,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 288.29 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.288063432,
+              "pid": 2765416,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 79.66835711151361,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            1,
+            8,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-8k:gb300:g8:b1024:cp1:dp8:ep8:pp93",
+              "cp": 1,
+              "dp": 8,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-1': 288.05 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-1",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.048326648,
+              "pid": 2765413,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 121.46501086466014,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            2,
+            1,
+            2,
+            [
+              24,
+              23,
+              23,
+              23
+            ]
+          ],
+          "ok_batches": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-8k:gb300:g8:b2048:cp2:dp1:ep2:pp24-23-23-23",
+              "cp": 2,
+              "dp": 1,
+              "ep": 2,
+              "error": "OOM on 'n0-hbm3e-0': 291.39 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 291.3900816,
+              "pid": 2765416,
+              "pp": 4,
+              "pp_partition": [
+                24,
+                23,
+                23,
+                23
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 44.533272756263614,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            2,
+            2,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-8k:gb300:g8:b2048:cp2:dp2:ep4:pp47-46",
+              "cp": 2,
+              "dp": 2,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 288.29 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.288063432,
+              "pid": 2765413,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 75.1595630440861,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            2,
+            4,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-8k:gb300:g8:b1024:cp2:dp4:ep8:pp93",
+              "cp": 2,
+              "dp": 4,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.05 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.048326648,
+              "pid": 2765416,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 125.12551411613822,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            4,
+            1,
+            4,
+            [
+              47,
+              46
+            ]
+          ],
+          "ok_batches": [
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "failures": [
+            {
+              "batch_size": 2048,
+              "case_id": "decode-8k:gb300:g8:b2048:cp4:dp1:ep4:pp47-46",
+              "cp": 4,
+              "dp": 1,
+              "ep": 4,
+              "error": "OOM on 'n0-hbm3e-0': 288.29 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.288063432,
+              "pid": 2765416,
+              "pp": 2,
+              "pp_partition": [
+                47,
+                46
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 54.348261239007115,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            4,
+            2,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-8k:gb300:g8:b1024:cp4:dp2:ep8:pp93",
+              "cp": 4,
+              "dp": 2,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.05 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.048326648,
+              "pid": 2765413,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 96.69181779958308,
+              "workload": "decode-8k"
+            }
+          ]
+        },
+        {
+          "layout": [
+            "decode-8k",
+            8,
+            1,
+            8,
+            [
+              93
+            ]
+          ],
+          "ok_batches": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512
+          ],
+          "failures": [
+            {
+              "batch_size": 1024,
+              "case_id": "decode-8k:gb300:g8:b1024:cp8:dp1:ep8:pp93",
+              "cp": 8,
+              "dp": 1,
+              "ep": 8,
+              "error": "OOM on 'n0-hbm3e-0': 288.05 GB used, 288.00 GB capacity",
+              "hardware": "gb300",
+              "n_gpus": 8,
+              "oom_capacity_gb": 288,
+              "oom_memory": "n0-hbm3e-0",
+              "oom_memory_kind": "hbm",
+              "oom_used_gb": 288.048326648,
+              "pid": 2765416,
+              "pp": 1,
+              "pp_partition": [
+                93
+              ],
+              "seq_prefill": 8192,
+              "stage": "decode",
+              "status": "oom",
+              "wall_time_s": 77.81508372537792,
+              "workload": "decode-8k"
+            }
+          ]
+        }
+      ],
+      "frontiers": {
+        "decode-128k": {
+          "original": [
+            {
+              "case_id": "decode-128k:gb300:g8:b1:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "timing": "original",
+              "x": 86.19678369521662,
+              "y": 10.774597961902078
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b2:cp1:dp2:ep2:pp24-23-23-23",
+              "timing": "original",
+              "x": 86.13574939343152,
+              "y": 21.53393734835788
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b4:cp1:dp4:ep4:pp47-46",
+              "timing": "original",
+              "x": 86.10820768831415,
+              "y": 43.054103844157076
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 86.09444310902151,
+              "y": 86.09444310902151
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 65.92509690776895,
+              "y": 131.8501938155379
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 44.891590184954275,
+              "y": 179.5663607398171
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 30.06478516171548,
+              "y": 240.51828129372385
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 27.885788027976425,
+              "y": 446.1726084476228
+            }
+          ],
+          "elapsed": [
+            {
+              "case_id": "decode-128k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 86.09444310902151,
+              "y": 86.09444310902151
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 65.92509690776895,
+              "y": 131.8501938155379
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 44.891590184954275,
+              "y": 179.5663607398171
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 30.06478516171548,
+              "y": 240.51828129372385
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 27.885788027976425,
+              "y": 446.1726084476228
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b128:cp1:dp4:ep4:pp47-46",
+              "timing": "elapsed",
+              "x": 15.646699702136674,
+              "y": 500.69439046837357
+            }
+          ],
+          "overlapped": [
+            {
+              "case_id": "decode-128k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 86.25023827958968,
+              "y": 86.25023827958968
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 66.10360144023336,
+              "y": 132.20720288046672
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 45.05526428915178,
+              "y": 180.22105715660712
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 30.21087808162345,
+              "y": 241.6870246529876
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 28.137412366644625,
+              "y": 450.198597866314
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b128:cp1:dp4:ep4:pp47-46",
+              "timing": "overlapped",
+              "x": 15.780306607716332,
+              "y": 504.9698114469226
+            }
+          ],
+          "combined": [
+            {
+              "case_id": "decode-128k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 86.25023827958968,
+              "y": 86.25023827958968
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 66.10360144023336,
+              "y": 132.20720288046672
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 45.05526428915178,
+              "y": 180.22105715660712
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 30.21087808162345,
+              "y": 241.6870246529876
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 28.137412366644625,
+              "y": 450.198597866314
+            },
+            {
+              "case_id": "decode-128k:gb300:g8:b128:cp1:dp4:ep4:pp47-46",
+              "timing": "overlapped",
+              "x": 15.780306607716332,
+              "y": 504.9698114469226
+            }
+          ]
+        },
+        "decode-16k": {
+          "original": [
+            {
+              "case_id": "decode-16k:gb300:g8:b1:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "timing": "original",
+              "x": 87.69483537493021,
+              "y": 10.961854421866276
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b2:cp1:dp2:ep2:pp24-23-23-23",
+              "timing": "original",
+              "x": 87.63166193440586,
+              "y": 21.907915483601464
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b4:cp1:dp4:ep4:pp47-46",
+              "timing": "original",
+              "x": 87.60315545163377,
+              "y": 43.801577725816884
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 87.58890882192225,
+              "y": 87.58890882192225
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 67.69395243452482,
+              "y": 135.38790486904963
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 46.54807881921637,
+              "y": 186.1923152768655
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 31.569584809212294,
+              "y": 252.55667847369835
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 30.590706159935717,
+              "y": 489.4512985589715
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 28.80442742384142,
+              "y": 921.7416775629255
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 25.792259926538165,
+              "y": 1650.7046352984426
+            }
+          ],
+          "elapsed": [
+            {
+              "case_id": "decode-16k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 87.58890882192225,
+              "y": 87.58890882192225
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 67.69395243452482,
+              "y": 135.38790486904963
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 46.54807881921637,
+              "y": 186.1923152768655
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 31.569584809212294,
+              "y": 252.55667847369835
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 30.590706159935717,
+              "y": 489.4512985589715
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 28.80442742384142,
+              "y": 921.7416775629255
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 25.792259926538165,
+              "y": 1650.7046352984426
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b512:cp1:dp4:ep4:pp47-46",
+              "timing": "elapsed",
+              "x": 14.433861003471504,
+              "y": 1847.5342084443525
+            }
+          ],
+          "overlapped": [
+            {
+              "case_id": "decode-16k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 87.75016472533538,
+              "y": 87.75016472533538
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 67.88217816488991,
+              "y": 135.76435632977982
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 46.72407852741089,
+              "y": 186.89631410964355
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.73070736430209,
+              "y": 253.84565891441673
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 30.893778357595014,
+              "y": 494.3004537215202
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 29.3457325166378,
+              "y": 939.0634405324096
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 26.67266909741668,
+              "y": 1707.0508222346675
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b512:cp1:dp4:ep4:pp47-46",
+              "timing": "overlapped",
+              "x": 14.899154543546933,
+              "y": 1907.0917815740074
+            }
+          ],
+          "combined": [
+            {
+              "case_id": "decode-16k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 87.75016472533538,
+              "y": 87.75016472533538
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 67.88217816488991,
+              "y": 135.76435632977982
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 46.72407852741089,
+              "y": 186.89631410964355
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.73070736430209,
+              "y": 253.84565891441673
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 30.893778357595014,
+              "y": 494.3004537215202
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 29.3457325166378,
+              "y": 939.0634405324096
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 26.67266909741668,
+              "y": 1707.0508222346675
+            },
+            {
+              "case_id": "decode-16k:gb300:g8:b512:cp1:dp4:ep4:pp47-46",
+              "timing": "overlapped",
+              "x": 14.899154543546933,
+              "y": 1907.0917815740074
+            }
+          ]
+        },
+        "decode-32k": {
+          "original": [
+            {
+              "case_id": "decode-32k:gb300:g8:b1:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "timing": "original",
+              "x": 87.47764789197724,
+              "y": 10.934705986497155
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b2:cp1:dp2:ep2:pp24-23-23-23",
+              "timing": "original",
+              "x": 87.41478686625342,
+              "y": 21.853696716563356
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b4:cp1:dp4:ep4:pp47-46",
+              "timing": "original",
+              "x": 87.3864212844847,
+              "y": 43.69321064224235
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 87.37224505547606,
+              "y": 87.37224505547606
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 67.4354694673995,
+              "y": 134.870938934799
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 46.30399225928705,
+              "y": 185.2159690371482
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 31.34545628536651,
+              "y": 250.76365028293208
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 30.17260063449697,
+              "y": 482.7616101519515
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 28.07186577100224,
+              "y": 898.2997046720717
+            }
+          ],
+          "elapsed": [
+            {
+              "case_id": "decode-32k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 87.37224505547606,
+              "y": 87.37224505547606
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 67.4354694673995,
+              "y": 134.870938934799
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 46.30399225928705,
+              "y": 185.2159690371482
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 31.34545628536651,
+              "y": 250.76365028293208
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 30.17260063449697,
+              "y": 482.7616101519515
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 28.07186577100224,
+              "y": 898.2997046720717
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b256:cp1:dp4:ep4:pp47-46",
+              "timing": "elapsed",
+              "x": 15.864289308159378,
+              "y": 1015.3145157222002
+            }
+          ],
+          "overlapped": [
+            {
+              "case_id": "decode-32k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 87.53270343550429,
+              "y": 87.53270343550429
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 67.62225851458922,
+              "y": 135.24451702917844
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 46.47814755651236,
+              "y": 185.91259022604945
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.50429342444349,
+              "y": 252.0343473955479
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 30.46740491026895,
+              "y": 487.4784785643032
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 28.585742158471927,
+              "y": 914.7437490711017
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b256:cp1:dp4:ep4:pp47-46",
+              "timing": "overlapped",
+              "x": 16.141831148443885,
+              "y": 1033.0771935004086
+            }
+          ],
+          "combined": [
+            {
+              "case_id": "decode-32k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 87.53270343550429,
+              "y": 87.53270343550429
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 67.62225851458922,
+              "y": 135.24451702917844
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 46.47814755651236,
+              "y": 185.91259022604945
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.50429342444349,
+              "y": 252.0343473955479
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 30.46740491026895,
+              "y": 487.4784785643032
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 28.585742158471927,
+              "y": 914.7437490711017
+            },
+            {
+              "case_id": "decode-32k:gb300:g8:b256:cp1:dp4:ep4:pp47-46",
+              "timing": "overlapped",
+              "x": 16.141831148443885,
+              "y": 1033.0771935004086
+            }
+          ]
+        },
+        "decode-64k": {
+          "original": [
+            {
+              "case_id": "decode-64k:gb300:g8:b1:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "timing": "original",
+              "x": 87.0464843743792,
+              "y": 10.8808105467974
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b2:cp1:dp2:ep2:pp24-23-23-23",
+              "timing": "original",
+              "x": 86.98424126538939,
+              "y": 21.746060316347346
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b4:cp1:dp4:ep4:pp47-46",
+              "timing": "original",
+              "x": 86.95615437003046,
+              "y": 43.47807718501523
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 86.94211738592975,
+              "y": 86.94211738592975
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 66.92438060786782,
+              "y": 133.84876121573564
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 45.82341901139568,
+              "y": 183.2936760455827
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 30.90661278814795,
+              "y": 247.2529023051836
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 29.369764585313224,
+              "y": 469.9162333650116
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 26.71311601311084,
+              "y": 854.8197124195469
+            }
+          ],
+          "elapsed": [
+            {
+              "case_id": "decode-64k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 86.94211738592975,
+              "y": 86.94211738592975
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 66.92438060786782,
+              "y": 133.84876121573564
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 45.82341901139568,
+              "y": 183.2936760455827
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 30.90661278814795,
+              "y": 247.2529023051836
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 29.369764585313224,
+              "y": 469.9162333650116
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 26.71311601311084,
+              "y": 854.8197124195469
+            }
+          ],
+          "overlapped": [
+            {
+              "case_id": "decode-64k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 87.10099836671819,
+              "y": 87.10099836671819
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 67.10834519923249,
+              "y": 134.21669039846498
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 45.993971414287905,
+              "y": 183.97588565715162
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.06102259400451,
+              "y": 248.48818075203607
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 29.649016608402256,
+              "y": 474.3842657344361
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 27.178038521042303,
+              "y": 869.6972326733537
+            }
+          ],
+          "combined": [
+            {
+              "case_id": "decode-64k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 87.10099836671819,
+              "y": 87.10099836671819
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 67.10834519923249,
+              "y": 134.21669039846498
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 45.993971414287905,
+              "y": 183.97588565715162
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.06102259400451,
+              "y": 248.48818075203607
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 29.649016608402256,
+              "y": 474.3842657344361
+            },
+            {
+              "case_id": "decode-64k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 27.178038521042303,
+              "y": 869.6972326733537
+            }
+          ]
+        },
+        "decode-8k": {
+          "original": [
+            {
+              "case_id": "decode-8k:gb300:g8:b1:cp1:dp1:ep1:pp12-12-12-12-12-11-11-11",
+              "timing": "original",
+              "x": 87.80383404001503,
+              "y": 10.97547925500188
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b2:cp1:dp2:ep2:pp24-23-23-23",
+              "timing": "original",
+              "x": 87.74050351809447,
+              "y": 21.935125879523618
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b4:cp1:dp4:ep4:pp47-46",
+              "timing": "original",
+              "x": 87.7119261907991,
+              "y": 43.85596309539955
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 87.69764416391428,
+              "y": 87.69764416391428
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 67.8239384269346,
+              "y": 135.6478768538692
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 46.67108965656279,
+              "y": 186.68435862625117
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 31.682855318172948,
+              "y": 253.46284254538358
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 30.804134545134957,
+              "y": 492.8661527221593
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 29.185235465246556,
+              "y": 933.9275348878898
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "timing": "original",
+              "x": 26.40936775812548,
+              "y": 1690.1995365200307
+            }
+          ],
+          "elapsed": [
+            {
+              "case_id": "decode-8k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 87.69764416391428,
+              "y": 87.69764416391428
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 67.8239384269346,
+              "y": 135.6478768538692
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 46.67108965656279,
+              "y": 186.68435862625117
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 31.682855318172948,
+              "y": 253.46284254538358
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 30.804134545134957,
+              "y": 492.8661527221593
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 29.185235465246556,
+              "y": 933.9275348878898
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "timing": "elapsed",
+              "x": 26.40936775812548,
+              "y": 1690.1995365200307
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b512:cp1:dp4:ep4:pp47-46",
+              "timing": "elapsed",
+              "x": 14.78839564097883,
+              "y": 1892.9146420452903
+            }
+          ],
+          "overlapped": [
+            {
+              "case_id": "decode-8k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 87.85930106057259,
+              "y": 87.85930106057259
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 68.01288872261885,
+              "y": 136.0257774452377
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 46.84802257725969,
+              "y": 187.39209030903876
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.845139122810547,
+              "y": 254.76111298248438
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.11147174996333,
+              "y": 497.78354799941326
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 29.74108588032607,
+              "y": 951.7147481704343
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 27.33316488969294,
+              "y": 1749.3225529403483
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b512:cp1:dp4:ep4:pp47-46",
+              "timing": "overlapped",
+              "x": 15.277214690283671,
+              "y": 1955.4834803563099
+            }
+          ],
+          "combined": [
+            {
+              "case_id": "decode-8k:gb300:g8:b8:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 87.85930106057259,
+              "y": 87.85930106057259
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b16:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 68.01288872261885,
+              "y": 136.0257774452377
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b32:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 46.84802257725969,
+              "y": 187.39209030903876
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b64:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.845139122810547,
+              "y": 254.76111298248438
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b128:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 31.11147174996333,
+              "y": 497.78354799941326
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b256:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 29.74108588032607,
+              "y": 951.7147481704343
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b512:cp1:dp8:ep8:pp93",
+              "timing": "overlapped",
+              "x": 27.33316488969294,
+              "y": 1749.3225529403483
+            },
+            {
+              "case_id": "decode-8k:gb300:g8:b512:cp1:dp4:ep4:pp47-46",
+              "timing": "overlapped",
+              "x": 15.277214690283671,
+              "y": 1955.4834803563099
+            }
+          ]
+        }
+      }
+    }
+  },
+  "csv": {
+    "results/kimi_k3_gb300_8gpu_decode/all_points.csv": {
+      "count": 438,
+      "status": {
+        "ok": 388,
+        "oom": 50
+      },
+      "missing_ids": [],
+      "field_mismatches": []
+    },
+    "results/kimi_k3_gb300_8gpu_decode/batch_16/all_points.csv": {
+      "count": 50,
+      "status": {
+        "ok": 50
+      },
+      "missing_ids": [],
+      "field_mismatches": []
+    },
+    "results/kimi_k3_gb300_8gpu_decode/batch_16/pareto_frontier.csv": {
+      "count": 20,
+      "status": {
+        "ok": 20
+      },
+      "missing_ids": [],
+      "field_mismatches": [],
+      "combined_match": true
+    },
+    "results/kimi_k3_gb300_8gpu_decode/batch_256/all_points.csv": {
+      "count": 50,
+      "status": {
+        "ok": 46,
+        "oom": 4
+      },
+      "missing_ids": [],
+      "field_mismatches": []
+    },
+    "results/kimi_k3_gb300_8gpu_decode/batch_256/pareto_frontier.csv": {
+      "count": 10,
+      "status": {
+        "ok": 10
+      },
+      "missing_ids": [],
+      "field_mismatches": [],
+      "combined_match": true
+    },
+    "results/kimi_k3_gb300_8gpu_decode/pareto_by_cp_frontier.csv": {
+      "count": 136,
+      "status": {
+        "ok": 136
+      },
+      "missing_ids": [],
+      "field_mismatches": [],
+      "combined_match": true
+    },
+    "results/kimi_k3_gb300_8gpu_decode/pareto_frontier.csv": {
+      "count": 35,
+      "status": {
+        "ok": 35
+      },
+      "missing_ids": [],
+      "field_mismatches": [],
+      "combined_match": true
+    }
+  },
+  "evidence": {
+    "programs/models/kimi_k3/config.py": [],
+    "programs/models/kimi_k3/model.py": [
+      {
+        "line": 36,
+        "text": "def _make_gemm(B, S, N, K, w_dtype, a_dtype=\"bf16\", out_dtype=\"bf16\"):"
+      },
+      {
+        "line": 48,
+        "text": "def _make_norm(B, S, dim):"
+      },
+      {
+        "line": 57,
+        "text": "def _make_gated_up(B, S, N, K, w_dtype, a_dtype=\"bf16\","
+      },
+      {
+        "line": 72,
+        "text": "def _make_attn_res(B, S, residual_count):"
+      },
+      {
+        "line": 89,
+        "text": "class LayerMeta:"
+      },
+      {
+        "line": 151,
+        "text": "def _tag_weights(kernel, layer_id, name):"
+      },
+      {
+        "line": 166,
+        "text": "def _tag_layer_weights(layer, layer_id):"
+      },
+      {
+        "line": 181,
+        "text": "def _build_token_input(g, B, S):"
+      },
+      {
+        "line": 199,
+        "text": "def _build_output_head(g, B, hidden_src):"
+      },
+      {
+        "line": 219,
+        "text": "def _build_mla(g, layer, B, S, cache_len, attn_fan, is_prefill):"
+      },
+      {
+        "line": 305,
+        "text": "def _build_kda(g, layer, B, S, attn_fan, is_prefill):"
+      },
+      {
+        "line": 339,
+        "text": "\"q\": Tensor(\"bf16\", (B, S, H * KDA_HD)),"
+      },
+      {
+        "line": 340,
+        "text": "\"k\": Tensor(\"bf16\", (B, S, H * KDA_HD)),"
+      },
+      {
+        "line": 341,
+        "text": "\"v\": Tensor(\"bf16\", (B, S, H * KDA_HD)),"
+      },
+      {
+        "line": 342,
+        "text": "\"g\": Tensor(\"bf16\", (B, S, H * KDA_HD)),"
+      },
+      {
+        "line": 358,
+        "text": "sa.outputs = {\"y\": Tensor(\"bf16\", (B, S, H * KDA_HD))}"
+      },
+      {
+        "line": 390,
+        "text": "def _build_layers(g, B, S, context_len, prev_out):"
+      },
+      {
+        "line": 497,
+        "text": "attn_out_norm = _make_norm(B, S, H * KDA_HD)"
+      },
+      {
+        "line": 610,
+        "text": "M_e = Fraction(M * TOPK, N_EXPERTS)"
+      },
+      {
+        "line": 718,
+        "text": "def _build_decode_cache_read(g, B, context_len, layers):"
+      },
+      {
+        "line": 796,
+        "text": "def _build_cache_persistence_barrier(g, layers, output_src, output_name):"
+      },
+      {
+        "line": 831,
+        "text": "def declare_model(batch_size=BATCH, seq_prefill=S_PREFILL, decode=False):"
+      }
+    ],
+    "programs/models/kimi_k3/optimization.py": [
+      {
+        "line": 69,
+        "text": "def _place_comm_tensor_memories(g, placement):"
+      },
+      {
+        "line": 131,
+        "text": "def _cluster_resources(hw):"
+      },
+      {
+        "line": 156,
+        "text": "def _nearby_memory(device, gpus_by_node, memories_by_node):"
+      },
+      {
+        "line": 165,
+        "text": "def _record_kv_cache_footprints("
+      },
+      {
+        "line": 205,
+        "text": "def _kv_layer_id(input_name):"
+      },
+      {
+        "line": 210,
+        "text": "def _cache_persistence_split(kernel, n):"
+      },
+      {
+        "line": 281,
+        "text": "def _validate_args("
+      },
+      {
+        "line": 291,
+        "text": "if cp * dp != ep:"
+      },
+      {
+        "line": 315,
+        "text": "def _set_expert_weight_read_fraction("
+      },
+      {
+        "line": 336,
+        "text": "def _split_prefill_state(g, layer_copies, split, degree, attr_suffix):"
+      },
+      {
+        "line": 353,
+        "text": "def _context_split_kda(g, layer_copies, dp, cp):"
+      },
+      {
+        "line": 454,
+        "text": "def _place_experts_and_routes("
+      },
+      {
+        "line": 522,
+        "text": "def _place_pp_boundary_spawn(g, placement, spawn, memory):"
+      },
+      {
+        "line": 540,
+        "text": "def _insert_pp_block_residual_sends("
+      },
+      {
+        "line": 586,
+        "text": "def optimize_model_cluster_prefill("
+      },
+      {
+        "line": 741,
+        "text": "def optimize_model_cluster_decode("
+      },
+      {
+        "line": 1020,
+        "text": "def optimize_model_superchip(g, hw):"
+      }
+    ],
+    "programs/models/kimi_k3/__init__.py": [
+      {
+        "line": 22,
+        "text": "def __getattr__(name):"
+      }
+    ],
+    "programs/presets/gb300.py": [
+      {
+        "line": 13,
+        "text": "def _validate_nvl_scope(nvl_scope: int, max_scope: int) -> None:"
+      },
+      {
+        "line": 20,
+        "text": "class GB300Cluster(HardwareGraph):"
+      },
+      {
+        "line": 134,
+        "text": "class GB300SuperChip(HardwareGraph):"
+      }
+    ],
+    "language/optimization/split.py": [
+      {
+        "line": 40,
+        "text": "def _shard_shape(shape, n, dim=0):"
+      },
+      {
+        "line": 52,
+        "text": "def _make_scatter(tensor, n, dim=0):"
+      },
+      {
+        "line": 63,
+        "text": "def _make_gather(tensor, n, dim=0):"
+      },
+      {
+        "line": 74,
+        "text": "def _make_broadcast(tensor, n):"
+      },
+      {
+        "line": 83,
+        "text": "def _make_reduce(tensor, n, dtype=\"bf16\"):"
+      },
+      {
+        "line": 92,
+        "text": "def _make_dependency_gather(tensor, n):"
+      },
+      {
+        "line": 101,
+        "text": "def _context_split_attn_decode(kernel, n):"
+      },
+      {
+        "line": 141,
+        "text": "kv_transform_tokens=kernel.kv_transform_tokens / n)"
+      },
+      {
+        "line": 166,
+        "text": "kv_transform_tokens=kernel.kv_transform_tokens / n)"
+      },
+      {
+        "line": 207,
+        "text": "def kv_persistence_split(kernel, n):"
+      },
+      {
+        "line": 246,
+        "text": "def general_dup(kernel, n):"
+      },
+      {
+        "line": 261,
+        "text": "def _propagate_weight_id(orig_weights, copy_weights, shard_idx, split_type):"
+      },
+      {
+        "line": 269,
+        "text": "def column_split(kernel, n):"
+      },
+      {
+        "line": 316,
+        "text": "def row_split(kernel, n):"
+      },
+      {
+        "line": 362,
+        "text": "def head_split(kernel, n):"
+      },
+      {
+        "line": 415,
+        "text": "kv_transform_tokens=kernel.kv_transform_tokens)"
+      },
+      {
+        "line": 473,
+        "text": "def context_split_prefill(kernel, n):"
+      },
+      {
+        "line": 478,
+        "text": "def context_split_decode(kernel, n):"
+      },
+      {
+        "line": 483,
+        "text": "def _context_split(kernel, n, *, is_prefill):"
+      },
+      {
+        "line": 520,
+        "text": "def _context_port_dim(kernel, port, *, is_input):"
+      },
+      {
+        "line": 529,
+        "text": "def _context_split_attn_prefill(kernel, n):"
+      },
+      {
+        "line": 561,
+        "text": "kv_transform_tokens=kernel.kv_transform_tokens / n)"
+      },
+      {
+        "line": 585,
+        "text": "kv_transform_tokens=kernel.kv_transform_tokens / n)"
+      },
+      {
+        "line": 629,
+        "text": "def _make_context_copy(kernel, n):"
+      },
+      {
+        "line": 729,
+        "text": "def batch_split(kernel, n):"
+      },
+      {
+        "line": 749,
+        "text": "def _make_batch_copy(kernel, n):"
+      },
+      {
+        "line": 780,
+        "text": "kv_transform_tokens=kernel.kv_transform_tokens)"
+      },
+      {
+        "line": 837,
+        "text": "kv_transform_tokens=kernel.kv_transform_tokens)"
+      }
+    ],
+    "language/kernels/forward.py": [
+      {
+        "line": 20,
+        "text": "class Nop(Kernel):"
+      },
+      {
+        "line": 46,
+        "text": "class ReadInput(Kernel):"
+      },
+      {
+        "line": 77,
+        "text": "class Slice(Kernel):"
+      },
+      {
+        "line": 90,
+        "text": "class Embedding(Kernel):"
+      },
+      {
+        "line": 126,
+        "text": "class ElementwiseOp(Kernel):"
+      },
+      {
+        "line": 165,
+        "text": "class Gemm(Kernel):"
+      },
+      {
+        "line": 199,
+        "text": "class RMSNorm(Kernel):"
+      },
+      {
+        "line": 230,
+        "text": "class PartialRMSNorm(Kernel):"
+      },
+      {
+        "line": 259,
+        "text": "class LayerNorm(Kernel):"
+      },
+      {
+        "line": 290,
+        "text": "class AttnRes(Kernel):"
+      },
+      {
+        "line": 331,
+        "text": "class Attn(Kernel):"
+      },
+      {
+        "line": 374,
+        "text": "class KimiK3MlaAttn(Kernel):"
+      },
+      {
+        "line": 480,
+        "text": "class KimiK3DeltaAttn(Kernel):"
+      },
+      {
+        "line": 549,
+        "text": "class KimiK3DeltaAttnCpSummary(Kernel):"
+      },
+      {
+        "line": 618,
+        "text": "class KimiK3DeltaAttnCpMerge(Kernel):"
+      },
+      {
+        "line": 656,
+        "text": "class KimiK3DeltaAttnStateStore(Kernel):"
+      },
+      {
+        "line": 687,
+        "text": "class StridedGemm(Kernel):"
+      },
+      {
+        "line": 727,
+        "text": "class DpskV4SparseAttn(Kernel):"
+      },
+      {
+        "line": 848,
+        "text": "class Glm52SparseAttn(Kernel):"
+      },
+      {
+        "line": 1067,
+        "text": "class TokenDispatch(Kernel):"
+      },
+      {
+        "line": 1108,
+        "text": "class TokenCombine(Kernel):"
+      },
+      {
+        "line": 1143,
+        "text": "class Sampling(Kernel):"
+      }
+    ],
+    "language/kernels/comm.py": [
+      {
+        "line": 25,
+        "text": "class CommKernel(Kernel):"
+      },
+      {
+        "line": 60,
+        "text": "class AllReduce(CommKernel):"
+      },
+      {
+        "line": 97,
+        "text": "class ReduceScatter(CommKernel):"
+      },
+      {
+        "line": 133,
+        "text": "class AllGather(CommKernel):"
+      },
+      {
+        "line": 163,
+        "text": "class AllToAll(CommKernel):"
+      },
+      {
+        "line": 193,
+        "text": "class Broadcast(CommKernel):"
+      },
+      {
+        "line": 224,
+        "text": "class Scatter(CommKernel):"
+      },
+      {
+        "line": 255,
+        "text": "class Gather(CommKernel):"
+      },
+      {
+        "line": 286,
+        "text": "class Reduce(CommKernel):"
+      },
+      {
+        "line": 323,
+        "text": "class Send(CommKernel):"
+      },
+      {
+        "line": 350,
+        "text": "class Recv(CommKernel):"
+      }
+    ],
+    "language/kernels/kernel.py": [
+      {
+        "line": 21,
+        "text": "class Kernel:"
+      }
+    ],
+    "language/utils.py": [
+      {
+        "line": 7,
+        "text": "def dtype_bytes(dtype: str) -> float:"
+      },
+      {
+        "line": 17,
+        "text": "def gemm_scale_bytes(out_features: int, in_features: int,"
+      }
+    ],
+    "language/placement.py": [
+      {
+        "line": 27,
+        "text": "class DeviceAssignment:"
+      },
+      {
+        "line": 41,
+        "text": "class MemoryFootprint:"
+      },
+      {
+        "line": 49,
+        "text": "class Placement:"
+      }
+    ],
+    "runtime/simulator.py": [
+      {
+        "line": 30,
+        "text": "def _fabric_key(edge: FabricEdge, direction: str) -> FabricKey:"
+      },
+      {
+        "line": 34,
+        "text": "def _direction_bw(edge: FabricEdge, direction: str) -> float:"
+      },
+      {
+        "line": 39,
+        "text": "class Bound(Enum):"
+      },
+      {
+        "line": 46,
+        "text": "class TensorInfo:"
+      },
+      {
+        "line": 53,
+        "text": "class OOMError(Exception):"
+      },
+      {
+        "line": 69,
+        "text": "class TraceEntry:"
+      },
+      {
+        "line": 92,
+        "text": "class SimulationResult:"
+      },
+      {
+        "line": 105,
+        "text": "class RunningKernel:"
+      },
+      {
+        "line": 216,
+        "text": "class Simulator:"
+      }
+    ],
+    "programs/experiments/find_pareto_frontier.py": [
+      {
+        "line": 76,
+        "text": "def _select_model(name):"
+      },
+      {
+        "line": 130,
+        "text": "class ParallelConfig:"
+      },
+      {
+        "line": 142,
+        "text": "class Case:"
+      },
+      {
+        "line": 165,
+        "text": "def _sweep_key(case: Case) -> SweepKey:"
+      },
+      {
+        "line": 177,
+        "text": "def _record_sweep_key(record: dict) -> SweepKey:"
+      },
+      {
+        "line": 189,
+        "text": "def _next_pending_batch("
+      },
+      {
+        "line": 201,
+        "text": "def _divisors(value: int) -> list[int]:"
+      },
+      {
+        "line": 210,
+        "text": "def _balanced_partition(total: int, parts: int) -> tuple[int, ...]:"
+      },
+      {
+        "line": 218,
+        "text": "def enumerate_parallel_configs("
+      },
+      {
+        "line": 252,
+        "text": "def batch_quantum(stage: str, seq_prefill: int, config: ParallelConfig) -> int:"
+      },
+      {
+        "line": 257,
+        "text": "def _default_batch_multipliers(maximum: int) -> list[int]:"
+      },
+      {
+        "line": 270,
+        "text": "def enumerate_cases("
+      },
+      {
+        "line": 312,
+        "text": "def _largest_node_scope(n_gpus: int, maximum: int, quantum: int = 1) -> int:"
+      },
+      {
+        "line": 321,
+        "text": "def build_hardware(name: str, n_gpus: int):"
+      },
+      {
+        "line": 349,
+        "text": "def _ordered_gpus(hardware) -> list[Compute]:"
+      },
+      {
+        "line": 363,
+        "text": "def _max_memory_gb(memory_usage, kind: str) -> float:"
+      },
+      {
+        "line": 372,
+        "text": "def _peak_memory_gb(result, kind: str) -> float:"
+      },
+      {
+        "line": 376,
+        "text": "def _kv_cache_memory(result) -> dict[Memory, float]:"
+      },
+      {
+        "line": 386,
+        "text": "def _project_memory(result, concurrent_batches: int) -> dict[Memory, float]:"
+      },
+      {
+        "line": 395,
+        "text": "def _concurrent_kv_batches(stage: str, pp_degree: int) -> int:"
+      },
+      {
+        "line": 400,
+        "text": "def _memory_feasible(memory_usage) -> bool:"
+      },
+      {
+        "line": 407,
+        "text": "def _output_path_kernels(graph) -> tuple[set, set]:"
+      },
+      {
+        "line": 431,
+        "text": "def _gpu_timing_totals_us("
+      },
+      {
+        "line": 538,
+        "text": "def _gpu_timing_metrics("
+      },
+      {
+        "line": 566,
+        "text": "def run_case(case: Case) -> dict:"
+      },
+      {
+        "line": 681,
+        "text": "def pareto_frontier("
+      },
+      {
+        "line": 711,
+        "text": "def grouped_frontiers("
+      },
+      {
+        "line": 730,
+        "text": "def _combined_plot_frontiers("
+      },
+      {
+        "line": 757,
+        "text": "def _cp_plot_frontiers("
+      },
+      {
+        "line": 769,
+        "text": "def _read_jsonl(path: Path) -> list[dict]:"
+      },
+      {
+        "line": 785,
+        "text": "def _write_csv(path: Path, records: Sequence[dict]) -> None:"
+      },
+      {
+        "line": 799,
+        "text": "def _point_label(point: dict) -> str:"
+      },
+      {
+        "line": 809,
+        "text": "def _shared_axis_limits("
+      },
+      {
+        "line": 840,
+        "text": "def _plain_tick_label("
+      },
+      {
+        "line": 862,
+        "text": "def write_outputs("
+      },
+      {
+        "line": 1054,
+        "text": "def write_cp_comparison_outputs("
+      },
+      {
+        "line": 1142,
+        "text": "def _pending_sweeps("
+      },
+      {
+        "line": 1173,
+        "text": "def _run_parallel("
+      },
+      {
+        "line": 1243,
+        "text": "def _parser() -> argparse.ArgumentParser:"
+      },
+      {
+        "line": 1321,
+        "text": "def main(argv: Sequence[str] | None = None) -> int:"
+      }
+    ],
+    "agents/find_pareto_frontier/AGENTS.md": [],
+    "agents/find_pareto_frontier/run-agent.sh": [
+      {
+        "line": 266,
+        "text": "docker_args+=(--mount \"type=bind,source=$script_dir/entrypoint.sh,target=/usr/local/bin/rooflang-agent,readonly\")"
+      },
+      {
+        "line": 283,
+        "text": "--mount \"type=bind,source=$run_artifacts_dir,target=/workspace/artifacts\""
+      },
+      {
+        "line": 284,
+        "text": "--mount \"type=bind,source=$run_task_dir/AGENTS.md,target=/workspace/task/AGENTS.md,readonly\""
+      },
+      {
+        "line": 285,
+        "text": "--mount \"type=bind,source=$run_rooflang,target=/workspace/rooflang,readonly\""
+      },
+      {
+        "line": 286,
+        "text": "--mount \"type=bind,source=$run_target_file,target=/workspace/rooflang/$target_rel\""
+      },
+      {
+        "line": 287,
+        "text": "--mount \"type=bind,source=$run_experiments_dir,target=/workspace/rooflang/$experiments_rel\""
+      },
+      {
+        "line": 288,
+        "text": "--mount \"type=bind,source=$results_path,target=$results_target,readonly\""
+      }
+    ],
+    "agents/find_pareto_frontier/entrypoint.sh": [
+      {
+        "line": 7,
+        "text": "readonly task_file=/workspace/task/AGENTS.md"
+      },
+      {
+        "line": 47,
+        "text": "echo \"[agent-update] Running codex update\" >&2"
+      },
+      {
+        "line": 48,
+        "text": "codex update >&2"
+      }
+    ],
+    "tests/unit_tests/programs/test_kimi_k3.py": [
+      {
+        "line": 20,
+        "text": "def test_config_matches_kimi_k3_text_model():"
+      },
+      {
+        "line": 53,
+        "text": "def test_text_graph_layer_types_caches_and_precisions(monkeypatch, decode):"
+      },
+      {
+        "line": 124,
+        "text": "def test_prefill_kda_cp_summary_allgather_and_merge(monkeypatch):"
+      },
+      {
+        "line": 185,
+        "text": "def test_decode_uses_context_cp_for_mla_and_batch_cp_for_kda(monkeypatch):"
+      },
+      {
+        "line": 214,
+        "text": "def test_pareto_model_selection_supports_kimi_k3():"
+      },
+      {
+        "line": 224,
+        "text": "def test_one_layer_cluster_graph_simulates(monkeypatch, decode):"
+      },
+      {
+        "line": 249,
+        "text": "def test_decode_kda_bridge_crosses_pipeline_boundary(monkeypatch):"
+      },
+      {
+        "line": 268,
+        "text": "def test_decode_attn_residual_crosses_pipeline_boundary("
+      },
+      {
+        "line": 297,
+        "text": "def test_decode_existing_cp_comm_materializes_pp_residual(monkeypatch):"
+      },
+      {
+        "line": 335,
+        "text": "def test_prefill_attn_residual_crosses_pipeline_boundary(monkeypatch):"
+      }
+    ]
+  },
+  "run_scripts": {
+    "run_kimik3_pareto.sh": "#!/usr/bin/env bash\n# Kimi K3：GB300 8 GPU、32K/64K/128K decode；搜索合法并行配置，batch 翻倍直到 OOM。\n# --hardware gb300 --gpu-counts 8 对应 GB300Cluster(nvl_scope=8, n_nodes=1)。\n# PP 使用均匀层数划分；这是当前搜索器的采样范围，不是所有架构的穷举。\n# 同目录结果自动续跑。WORKERS=1 可降低主机资源占用；追加 --dry-run 查看规模。\n# 从已有结果单独绘制固定 batch：追加 --plot-only --plot-batch-sizes 256 512。\n# 从已有结果重绘各 CP 曲线：追加 --plot-only；默认叠加 CP1/2/4/8。\nset -euo pipefail\n\nscript_dir=$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\ncd -- \"$script_dir\"\nexport PYTHONPATH=\"$(dirname -- \"$script_dir\")${PYTHONPATH:+:$PYTHONPATH}\"\nexport MPLCONFIGDIR=\"$script_dir/.cache/matplotlib\"\nexport MPLBACKEND=Agg\n\npython_bin=\"${ROOFLANG_PYTHON:-$script_dir/.venv/bin/python}\"\nif [[ ! -x \"$python_bin\" && -z \"${ROOFLANG_PYTHON:-}\" ]]; then\n  python_bin=\"/mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python\"\nfi\nif [[ ! -x \"$python_bin\" ]]; then\n  echo \"Python environment not found: $python_bin\" >&2\n  echo \"Set ROOFLANG_PYTHON to a Python executable with requirements installed.\" >&2\n  exit 127\nfi\n\nexec \"$python_bin\" -m rooflang.programs.experiments.find_pareto_frontier \\\n  --model kimi_k3 \\\n  --workloads decode-32k decode-64k decode-128k \\\n  --hardware gb300 \\\n  --gpu-counts 8 \\\n  --workers \"${WORKERS:-2}\" \\\n  --output-dir results/kimi_k3_gb300_8gpu_decode \\\n  --point-labels \\\n  --plot-cp-degrees 1 2 4 8 \\\n  \"$@\"\n",
+    "run_kimik3_layer_timeline.sh": "#!/usr/bin/env bash\n# 修改下面的参数区后，直接运行本脚本即可生成单 GPU 单层时间线。\n# 使用 --print-config 仅显示实际参数，不执行模拟。\nset -euo pipefail\n\nscript_dir=$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\n\n# ==================== 模拟参数（在这里修改） ====================\nmodel=\"kimi_k3\"                    # Kimi K3\nhardware=\"GB300Cluster8GPU\"        # GB300Cluster(nvl_scope=8, n_nodes=1)\nbatch_size=8                       # 全局 batch size\ncontext=8192                       # decode KV context 长度\ncp=2                               # Context Parallel\ndp=4                               # Data Parallel\nep=8                               # Expert Parallel\npp_partition=93                    # 单个 PP stage 包含 Kimi K3 的全部 93 层\ngpu_index=0                        # GPU 编号：0～7\nlayer=0                            # 模型层编号，从 0 开始\ninclude_pp=false                    # PP=1，没有跨 stage 的 PP 边界\noutput_dir=\"$script_dir/results/kimi_k3_gb300_8gpu_layer_timing\"\n# 约束：cp * dp == ep；ep * PP stage 数 == 8。\n# batch_size 必须能被 cp*dp 整除；选定 GPU 必须属于该层所在 PP stage。\n# ==============================================================\n\nexport PYTHONPATH=\"$(dirname -- \"$script_dir\")${PYTHONPATH:+:$PYTHONPATH}\"\nexport MPLCONFIGDIR=\"$script_dir/.cache/matplotlib\"\nexport MPLBACKEND=Agg\n\npython_bin=\"${ROOFLANG_PYTHON:-$script_dir/.venv/bin/python}\"\nif [[ ! -x \"$python_bin\" && -z \"${ROOFLANG_PYTHON:-}\" ]]; then\n  python_bin=\"/mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python\"\nfi\nif [[ ! -x \"$python_bin\" ]]; then\n  printf 'Python 不可执行：%s\\n请通过 ROOFLANG_PYTHON 指定 Python 解释器的完整路径。\\n' \"$python_bin\" >&2\n  exit 1\nfi\n\n# 保留调用者工作目录，--output-dir 相对路径按调用者目录解析。\npp_options=()\nif [[ \"$include_pp\" == true ]]; then\n  pp_options+=(--include-pp)\nfi\nexec \"$python_bin\" \"$script_dir/analysis/kimi_k3_single_layer_timing.py\" \\\n  --model \"$model\" \\\n  --hardware \"$hardware\" \\\n  --batch-size \"$batch_size\" \\\n  --context \"$context\" \\\n  --cp \"$cp\" --dp \"$dp\" --ep \"$ep\" \\\n  --pp-partition \"${pp_partition[@]}\" \\\n  --gpu-index \"$gpu_index\" \\\n  --layer \"$layer\" \\\n  --output-dir \"$output_dir\" \\\n  --two-lane \"${pp_options[@]}\" \"$@\"\n",
+    "run_kimik3_agent.sh": "#!/usr/bin/env bash\nset -euo pipefail\n\nscript_dir=$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\nif [[ -n \"${TMP_DOCKER_CONFIG:-}\" ]]; then\n  export DOCKER_CONFIG=\"$TMP_DOCKER_CONFIG\"\nfi\n\nbash agents/find_pareto_frontier/run-agent.sh \\\n  --agent codex \\\n  --agent-model 'gpt-6.1-sol' \\\n  --model kimi_k3 \\\n  --preset gb300 \\\n  --results \"$script_dir/results/kimi_k3_gb300_8gpu_decode\" \\\n  --env-file \"${RUNTIME_ENV:-$script_dir/agents/find_pareto_frontier/agent.env}\" \\\n  --build\n",
+    "run_kimik3_prefill_layer_timeline.sh": "#!/usr/bin/env bash\n# 修改下面的参数区后，直接运行本脚本即可生成单 GPU 单层 prefill 三轨时间线。\n# 使用 --print-config 仅显示实际参数，不执行模拟。\nset -euo pipefail\n\nscript_dir=$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\n\n# ==================== 模拟参数（与 run_layer_timeline.sh 对齐） ====================\nmodel=\"kimi_k3\"                  # dsv4_flash 或 dsv4_pro\nhardware=\"B300Cluster1Node\"         # H200Cluster1Node 或 B300Cluster1Node\nbatch_size=8                       # 全局 batch size\ncontext=8192                       # prefill 输入序列长度\ncp=2                               # Context Parallel\ndp=2                               # Data Parallel\nep=4                               # Expert Parallel\npp_partition=(46 47)               # 每个 PP stage 的层数；Flash 共 43 层，Pro 共 61 层\ngpu_index=0                        # GPU 编号：0～7\nlayer=0                            # 模型层编号，从 0 开始\ninclude_pp=true                   # 包含本层输出侧 PP 边界；(22 21) 时选 layer=21、gpu_index=0\noutput_dir=\"$script_dir/results/prefill_layer_timing\"\n# 约束：cp * dp == ep；ep * PP stage 数 == 8。\n# batch_size 必须能被 cp*dp 整除；选定 GPU 必须属于该层所在 PP stage。\n# ==============================================================\n\nexport PYTHONPATH=\"$(dirname -- \"$script_dir\")${PYTHONPATH:+:$PYTHONPATH}\"\nexport MPLCONFIGDIR=\"$script_dir/.cache/matplotlib\"\nexport MPLBACKEND=Agg\n\npython_bin=\"${ROOFLANG_PYTHON:-$script_dir/.venv/bin/python}\"\nif [[ ! -x \"$python_bin\" && -z \"${ROOFLANG_PYTHON:-}\" ]]; then\n  python_bin=\"/mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python\"\nfi\nif [[ ! -x \"$python_bin\" ]]; then\n  printf 'Python 不可执行：%s\\n请通过 ROOFLANG_PYTHON 指定 Python 解释器的完整路径。\\n' \"$python_bin\" >&2\n  exit 1\nfi\n\npp_options=()\nif [[ \"$include_pp\" == true ]]; then\n  pp_options+=(--include-pp)\nfi\nexec \"$python_bin\" \"$script_dir/analysis/single_layer_timing.py\" \\\n  --stage prefill \\\n  --model \"$model\" \\\n  --hardware \"$hardware\" \\\n  --batch-size \"$batch_size\" \\\n  --context \"$context\" \\\n  --cp \"$cp\" --dp \"$dp\" --ep \"$ep\" \\\n  --pp-partition \"${pp_partition[@]}\" \\\n  --gpu-index \"$gpu_index\" \\\n  --layer \"$layer\" \\\n  --output-dir \"$output_dir\" \\\n  --two-lane \"${pp_options[@]}\" \"$@\"\n",
+    "run_kimik3.sh": "#!/usr/bin/env bash\n# Kimi K3 单步 decode：8 张 GB300，batch=8，CP=1，DP=8，EP=8，PP=1。\nset -euo pipefail\n\nscript_dir=$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\n\nexec bash \"$script_dir/run.sh\" \\\n  --model kimi_k3 \\\n  --hardware GB300Cluster8GPU \\\n  --stage decode \\\n  --batch-size 8 \\\n  --cp 1 --dp 8 --ep 8 \\\n  --pp-partition 93\n"
+  },
+  "initial_git_status": " M .gitignore\n M agents/find_pareto_frontier/entrypoint.sh\n M agents/find_pareto_frontier/run-agent.sh\n M programs/experiments/find_pareto_frontier.py\n M programs/experiments/main.py\n M tests/unit_tests/programs/test_dsv4_pro_find_pareto_frontier.py\n?? analysis/kimi_k3_single_layer_timing.py\n?? plan/\n?? run_kimik3.sh\n?? run_kimik3_agent.sh\n?? run_kimik3_layer_timeline.sh\n?? run_kimik3_pareto.sh\n?? run_kimik3_prefill_layer_timeline.sh\n",
+  "missing_provenance": [
+    "per-case source hash",
+    "historical exact CLI",
+    "dependency lock",
+    "per-case full trace",
+    "checkpoint numerical reference"
+  ]
+}

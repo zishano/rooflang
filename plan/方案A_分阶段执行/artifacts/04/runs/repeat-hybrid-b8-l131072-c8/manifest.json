@@ -1,0 +1,40 @@
+{
+  "source_hashes": {
+    "programs/models/kimi_k3/model.py": "ccbd2f2e23252ff60defc07e851e2767abffad7b522fb9a39a31b9ee43170b51",
+    "programs/models/kimi_k3/config.py": "723f63f417577844d1dad37fdd30bb336f9e5df1060af2ff84ced20e02a12a36",
+    "programs/models/kimi_k3/optimization.py": "8260176c10990ba22af15481b060b303bd3a9e79556e0320c0a41de5d3fbedeb",
+    "programs/models/kimi_k3/dcp.py": "9e6057ae7d06f2e507d221d577213797026797a114f52d99c68ba5edcfa3d5a6",
+    "programs/models/kimi_k3/kda_tp.py": "9ddaf24c2fe2efd5c653e4f46d12cc03e277e9e40be72af4efa0e6eff549a772",
+    "programs/models/kimi_k3/hybrid.py": "07c15556e9247e2f886845f95d71c4ba339d427d2db4cd6f9c09d084caba1b6e",
+    "runtime/simulator.py": "40d6dcfc3d06513c8372480dbdf3a3f37d42996b51029525385ff6dbcd704d13",
+    "language/kernels/forward.py": "693044b3acf3c2bb7212cc11509ca7574f4a83c49c89766e5804eb777b5a51d2",
+    "language/kernels/comm.py": "ae76a30241a3d757c0180189d8ab0e5c333d094ef06f7731ad28144f07fbe306",
+    "programs/presets/gb300.py": "ac43f182f475d5b450f0d912cdb987663eef594c57ea333acfe89d24f3cec2db",
+    "programs/experiments/find_pareto_frontier.py": "2d15345abbf7326bf7aac8601ec34a473c47e20b0bbc25fad9022fb9ecb5e6ba",
+    "programs/experiments/kimi_k3_hybrid.py": "f38a3a95a0c4f03a1368340a32af709a08b2264ffd6ebd38becbf6f69e940d3b"
+  },
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "executable": "/mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python",
+  "dependencies": {
+    "numpy": "2.5.2",
+    "networkx": "3.6.1",
+    "pytest": "9.1.1"
+  },
+  "argv": [
+    "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/programs/experiments/kimi_k3_hybrid.py",
+    "--mode",
+    "hybrid",
+    "--batch",
+    "8",
+    "--context",
+    "131072",
+    "--dcp",
+    "8",
+    "--run-id",
+    "repeat-hybrid-b8-l131072-c8"
+  ],
+  "seed": null,
+  "routing": "approximate_balanced_routing",
+  "cache": "snapshot historical context; current KV generation counted, no append",
+  "timing": "Simulator read_input start; token=Sampling, state=completion barrier; original includes terminal KV sinks; overlapped is ideal bound"
+}

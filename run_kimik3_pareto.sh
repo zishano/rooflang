@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Kimi K3：GB300 8 GPU、32K/64K/128K decode；搜索合法并行配置，batch 翻倍直到 OOM。
+# hybrid默认DCP=1，仅枚举ADP/TP；显式追加--dcp-degrees 1 2 4 8可搜索DCP。
+# Kimi K3：GB300 8 GPU；枚举PP×EP=8、stage内ADP×TP=EP、DCP|TP。
+# legacy和hybrid均从合法最小batch翻倍到OOM；可用--max-batch-size设置上限。
+# --parallel-families hybrid 可只搜新策略；--parallel-families legacy 可只搜旧策略。
 # --hardware gb300 --gpu-counts 8 对应 GB300Cluster(nvl_scope=8, n_nodes=1)。
 # PP 使用均匀层数划分；这是当前搜索器的采样范围，不是所有架构的穷举。
 # 同目录结果自动续跑。WORKERS=1 可降低主机资源占用；追加 --dry-run 查看规模。
@@ -25,11 +28,11 @@ fi
 
 exec "$python_bin" -m rooflang.programs.experiments.find_pareto_frontier \
   --model kimi_k3 \
-  --workloads decode-32k decode-64k decode-128k \
+  --workloads decode-8k decode-16k \
   --hardware gb300 \
   --gpu-counts 8 \
+  --parallel-families legacy hybrid \
   --workers "${WORKERS:-2}" \
-  --output-dir results/kimi_k3_gb300_8gpu_decode \
+  --output-dir results/kimi_k3_gb300_8gpu_hybrid_v5_pareto \
   --point-labels \
-  --plot-cp-degrees 1 2 4 8 \
   "$@"

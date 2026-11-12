@@ -1,0 +1,47 @@
+{
+  "declared_weight_bytes": 54901383296.0,
+  "physical_weight_bytes": 54901383296.0,
+  "physical_weights_by_memory": {
+    "n0-hbm3e-0": 53546483372.0,
+    "n0-hbm3e-1": 193557132.0,
+    "n0-hbm3e-7": 193557132.0,
+    "n0-hbm3e-2": 193557132.0,
+    "n0-hbm3e-3": 193557132.0,
+    "n0-hbm3e-4": 193557132.0,
+    "n0-hbm3e-5": 193557132.0,
+    "n0-hbm3e-6": 193557132.0
+  },
+  "kernel_weight_bytes_with_references": 54901383296.0,
+  "layer_types": {
+    "KDA": 3,
+    "MLA": 1
+  },
+  "kernel_count": 6008,
+  "flops": 11303431056.0,
+  "layer_records": [
+    {
+      "layer": 0,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 1,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 2,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 3,
+      "type": "MLA",
+      "replaced_weight_bytes": 217068480.0,
+      "integrated_weight_bytes": 217068480.0
+    }
+  ]
+}

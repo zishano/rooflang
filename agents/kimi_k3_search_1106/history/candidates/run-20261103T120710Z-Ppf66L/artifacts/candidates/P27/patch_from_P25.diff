@@ -1,0 +1,109 @@
+--- P25/programs/models/kimi_k3/hybrid.py
++++ P27/programs/models/kimi_k3/hybrid.py
+@@ -31,8 +31,12 @@
+     ep: int = 8
+     pp: int = 1
+     pp_partition: tuple[int, ...] | None = None
++    expert_tp: bool = False
++    projection_tp: bool = False
+ 
+     def validate(self):
++        if type(self.expert_tp) is not bool or type(self.projection_tp) is not bool:
++            raise ValueError("expert_tp and projection_tp must explicitly be bools")
+         if type(self.batch) is not int or self.batch<1 or not isinstance(self.context,int) or self.context<1:
+             raise ValueError('requires positive integer batch and context')
+         if (self.tp not in (1,2,4,8) or self.dcp not in (1,2,4,8)
+@@ -115,7 +119,7 @@
+     logits_copies = [logits]
+     # Edge column distribution is enabled for the single-stage layout.
+     # PP boundaries retain the original full edge operators and placement.
+-    if T > 1:
++    if T > 1 and (config.pp == 1 or config.projection_tp):
+         emb_prev, embedding_copies, emb_next = g.split_kernel(embedding_column_split, emb, T)
+         for comm in (*emb_prev.values(), *emb_next.values()):
+             comm.layer_id = 0
+@@ -296,7 +300,7 @@
+         # B trial: preserve original full routed norm, split only the following
+         # linear contraction rows. All partial hidden outputs are fully reduced
+         # before the unchanged MoE/residual joins. EP1 keeps parent fusion.
+-        if config.ep > 1 and layer.routed_up is not None:
++        if config.ep > 1 and config.projection_tp and layer.routed_up is not None:
+             up=layer.routed_up
+             if up.K % config.ep:
+                 raise ValueError('routed-up contraction rows not divisible by EP')
+@@ -377,7 +381,7 @@
+     # and matching down rows for every expert. Local weighted sums commute
+     # with the final full hidden Reduce; nonlinear gates stay within each
+     # paired intermediate slice. Routing is recomputed and charged per rank.
+-    if config.ep > 1:
++    if config.ep > 1 and config.expert_tp:
+         for lid,layer in enumerate(layers):
+             if not layer.experts:
+                 continue
+--- P25/programs/experiments/find_pareto_frontier.py
++++ P27/programs/experiments/find_pareto_frontier.py
+@@ -190,6 +190,8 @@
+     parallel_family: str = "legacy"
+     attn_tp: int = 1
+     dcp: int = 1
++    expert_tp: bool = False
++    projection_tp: bool = False
+ 
+     @property
+     def case_id(self) -> str:
+@@ -200,7 +202,7 @@
+             f"pp{partition}"
+         )
+         if self.parallel_family == "hybrid":
+-            return f"{legacy_id}:hybrid-v3:tp{self.attn_tp}:dcp{self.dcp}"
++            return f"{legacy_id}:hybrid-v3:tp{self.attn_tp}:dcp{self.dcp}" + (":expert-tp" if self.expert_tp else "") + (":projection-tp" if self.projection_tp else "")
+         return legacy_id
+ 
+     @property
+@@ -212,7 +214,7 @@
+         partition = "-".join(map(str, self.pp_partition))
+         return (
+             f"{prefix}:hybrid-v3:adp{self.dp}:atp{self.attn_tp}:"
+-            f"dcp{self.dcp}:ep{self.ep}:pp{partition}"
++            f"dcp{self.dcp}:ep{self.ep}:pp{partition}" + (":expert-tp" if self.expert_tp else "") + (":projection-tp" if self.projection_tp else "")
+         )
+ 
+ 
+@@ -229,7 +231,7 @@
+         case.ep,
+         case.pp_partition,
+     )
+-    return key if case.parallel_family == "legacy" else (*key, "hybrid-v3", case.attn_tp, case.dcp)
++    return key if case.parallel_family == "legacy" else (*key, "hybrid-v3", case.attn_tp, case.dcp, *(("expert-tp",) if case.expert_tp else ()), *(("projection-tp",) if case.projection_tp else ()))
+ 
+ 
+ def _record_sweep_key(record: dict) -> SweepKey:
+@@ -245,7 +247,7 @@
+     return key if record.get("parallel_family", "legacy") == "legacy" else (
+         *key, ("hybrid-v3" if ':hybrid-v3:' in record.get('case_id','') else
+                "hybrid-v2" if ':hybrid-v2:' in record.get('case_id','') else "hybrid-v1"),
+-        record["attn_tp"], record["dcp"])
++        record["attn_tp"], record["dcp"], *(("expert-tp",) if record.get("expert_tp",False) else ()), *(("projection-tp",) if record.get("projection_tp",False) else ()))
+ 
+ 
+ def _next_pending_batch(
+@@ -694,7 +696,7 @@
+             from rooflang.programs.models.kimi_k3.hybrid import HybridConfig, optimize_model_hybrid_decode
+             hybrid_config = HybridConfig(batch=case.batch_size, context=seq_prefill, dcp=case.dcp,
+                                          tp=case.attn_tp,dpa=case.dp,ep=case.ep,
+-                                         pp=len(case.pp_partition),pp_partition=case.pp_partition)
++                                         pp=len(case.pp_partition),pp_partition=case.pp_partition, expert_tp=case.expert_tp, projection_tp=case.projection_tp)
+             hybrid_config.validate()
+         hardware = build_hardware(case.hardware, case.n_gpus)
+         graph, layers, emb, read_input, kv_reads, output_head = declare_model(
+@@ -715,6 +717,10 @@
+                 config=hybrid_config)
+             record.update(routing="approximate_balanced_routing", cache_scope="snapshot_no_append",
+                           attn_dp=case.dp, layout_version="hybrid-v3",
++                          expert_tp_enabled=hybrid_config.expert_tp, projection_tp_enabled=hybrid_config.projection_tp,
++                          effective_expert_tp=case.ep if case.expert_tp else 1,
++                          effective_expert_ep=1 if case.expert_tp else case.ep,
++                          expert_layout="paired_intermediate_columns_matching_down_rows" if case.expert_tp else "original_expert_EP",
+                           pipeline_scope="single_wave; stage throughput/overlap are analytic projections",
+                           pp_send_count=len(hybrid_meta['pp_sends']),
+                           attention_state_bytes=sum(t.size_bytes for k in hybrid_meta['preloads']

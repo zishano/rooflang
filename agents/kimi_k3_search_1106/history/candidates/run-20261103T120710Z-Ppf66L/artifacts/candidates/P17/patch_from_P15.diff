@@ -1,0 +1,89 @@
+--- P15/programs/models/kimi_k3/hybrid.py
++++ P17/programs/models/kimi_k3/hybrid.py
+@@ -9,6 +9,7 @@
+ from rooflang.language.placement import Placement
+ from rooflang.language.kernels.comm import Broadcast, CommKernel, Scatter, Gather, Send
+ from rooflang.language.kernels.forward import ElementwiseOp
++from rooflang.language.kernels.identity import Spawn
+ from rooflang.programs.models.kimi_k3 import model
+ from rooflang.programs.models.kimi_k3.config import D, H, Q_LORA, QK_HD, V_HD
+ from rooflang.programs.models.kimi_k3.dcp import build_mla_core, CostOp, KeepAlive
+@@ -439,6 +440,78 @@
+             explicit[reduce.outputs['y']]=hw.find_local_memory(all_devices[desired[consumer]])
+             layer.sw_up=up_parts;layer.sw_down=down_parts
+             layer.shared_tp_broadcast=broad;layer.shared_tp_reduce=reduce
++    # EXP-009 B trial: real output-column slices of the remaining routed-down.
++    # Full Gather restores ROUTED_D before all original fanout/norm/routing users.
++    if config.ep > 1:
++        for lid,layer in enumerate(layers):
++            down=layer.routed_down
++            if down is None:
++                continue
++            if down.N % config.ep:
++                raise ValueError('routed-down output columns not divisible by EP')
++            incoming_controls=[edge.src for edge in g._in_edges(down) if not edge.mapping]
++            outgoing_controls=[edge.dst for edge in g._out_edges(down) if not edge.mapping]
++            prev,copies,nxt=g.split_kernel(column_split,down,config.ep)
++            for predecessor in incoming_controls:
++                g.add_control_edge(predecessor,prev['x'])
++            for successor in outgoing_controls:
++                g.add_control_edge(nxt['y'],successor)
++            stage=layer_stages[lid]*config.ep
++            for rank,copy in enumerate(copies):
++                copy.layer_id=lid
++                copy.weight_read_fraction=down.weight_read_fraction
++                desired[copy]=stage+rank
++            broadcast=prev['x'];gather=nxt['y']
++            broadcast.layer_id=gather.layer_id=lid
++            for rank in range(config.ep):
++                memory=hw.find_local_memory(all_devices[stage+rank])
++                explicit[broadcast.outputs[f'o{rank}']]=memory
++                explicit[gather.inputs[f'i{rank}']]=memory
++            source=next(e.src for e in g._in_edges(broadcast) if e.mapping)
++            consumer=next(e.dst for e in g._out_edges(gather) if e.mapping)
++            explicit[broadcast.inputs['x']]=hw.find_local_memory(all_devices[desired[source]])
++            explicit[gather.outputs['y']]=hw.find_local_memory(all_devices[desired[consumer]])
++            shared_broadcast=layer.shared_tp_broadcast
++            shared_input=next(e for e in g._in_edges(shared_broadcast) if e.mapping)
++            routed_input=next(e for e in g._in_edges(broadcast) if e.mapping)
++            alias_source=shared_input.src
++            if alias_source is not routed_input.src or not isinstance(alias_source,Spawn):
++                raise ValueError('broadcast reuse requires exact common Spawn data version')
++            shared_port=next(iter(shared_input.mapping))
++            routed_port=next(iter(routed_input.mapping))
++            if shared_port==routed_port:
++                raise ValueError('expected distinct original alias outputs')
++            lhs,rhs=alias_source.outputs[shared_port],alias_source.outputs[routed_port]
++            if lhs.dtype!=rhs.dtype or lhs.shape!=rhs.shape:
++                raise ValueError('broadcast alias shape/dtype mismatch')
++            if any(not e.mapping for e in (*g._in_edges(broadcast),*g._out_edges(broadcast))):
++                raise ValueError('unhandled broadcast controls')
++            for rank,copy in enumerate(copies):
++                port=f'o{rank}'
++                users=[e for e in g._out_edges(shared_broadcast) if port in e.mapping]
++                if len(users)!=1:
++                    raise ValueError('expected sole shared-up consumer before reuse')
++                user=users[0];target=user.mapping[port]
++                fan=Spawn(2)
++                tensor=shared_broadcast.outputs[port]
++                fan.inputs={'x':Tensor(tensor.dtype,tensor.shape)}
++                fan.outputs={name:Tensor(tensor.dtype,tensor.shape) for name in ('shared','routed')}
++                fan.layer_id=lid;g.add_kernel(fan);desired[fan]=stage+rank
++                g._remove_data_mapping(shared_broadcast,user.dst,port)
++                connect(shared_broadcast,port,fan,'x')
++                connect(fan,'shared',user.dst,target)
++                # Duplicate broadcast is removed below, so disconnect its old
++                # destination before creating the new routed input edge.
++                g._remove_data_mapping(broadcast,copy,port)
++                connect(fan,'routed',copy,'x')
++                memory=hw.find_local_memory(all_devices[stage+rank])
++                for tensor in (*fan.inputs.values(),*fan.outputs.values()):explicit[tensor]=memory
++            g.remove_kernel(broadcast)
++            if any(routed_port in e.mapping for e in g._out_edges(alias_source)):
++                raise ValueError('original alias still consumed')
++            del alias_source.outputs[routed_port]
++            alias_source.world=len(alias_source.outputs)
++            layer.routed_down=gather
+     # Placement preserves existing tensor memories on subsequent device changes.
+     # Assign expert ownership before the first tensor-memory placement.
+     for lid,layer in enumerate(layers):

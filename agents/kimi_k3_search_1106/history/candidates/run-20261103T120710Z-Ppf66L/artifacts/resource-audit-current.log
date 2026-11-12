@@ -1,0 +1,21 @@
+{
+  "workers": 8,
+  "pools_concurrent_max": 1,
+  "hard_budget": null,
+  "updated_at": "2026-11-04T15:35:00.560490+00:00",
+  "total_evaluation_rows": 3527,
+  "exact_full_record_duplicates": 8,
+  "unique_full_records": 3519,
+  "compatible_INITIAL_reused_original_records": 111,
+  "new_unique_records_excluding_original_seed_records": 3411,
+  "status_counts_unique": {
+    "ok": 3174,
+    "oom": 345
+  },
+  "sum_new_worker_wall_time_s": 226158.05921662325,
+  "time_scope": "sum of per-worker wall_time_s, not elapsed wall clock; excludes subsequent analysis overhead",
+  "count_scope": "exact complete-record digest dedup preserves independent recollections with different pid/wall_time; copied seeds do not count as new simulation",
+  "malformed": [],
+  "source_fixed_during_batches": true,
+  "analysis_overhead": "not included in worker fields; actual collector command records and logs retained; no invented time estimate"
+}

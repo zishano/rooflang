@@ -1,0 +1,9 @@
+"""Actual two-strategy complete trial replay; no exploratory seeds or cross-batch OOM pruning."""
+import pathlib,json,sys,hashlib,subprocess,os,datetime
+from rooflang.programs.experiments import find_pareto_frontier as f
+f._select_model('kimi_k3');A=pathlib.Path('/workspace/artifacts');m=f.evaluation_manifest();fp=m['source_fingerprint'];assert fp=='f72685dffef80c97d6ec15c880a617b63a1c716e623734e4467dafe9e8829941';scope=json.load(open(A/'P28-fullcurve-scope.json'));root=A/'evaluations'/('final-replay-'+fp);root.mkdir(exist_ok=True);identity={'source':m,'scope':scope,'driver_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),'exact_case_driver_sha256':hashlib.sha256((A/'analysis_tools/run_exact_cases.py').read_bytes()).hexdigest(),'workers':8,'exploration_seeding':False};p=root/'P28_trial_freeze.json'
+if p.exists():assert json.load(p.open())==identity
+else:p.write_text(json.dumps(identity,indent=2))
+for b in scope['batches']:
+ assert f.evaluation_manifest()==m;out=root/f'trial-batch-{b}';out.mkdir(exist_ok=True);cs=[{'workload':w,'batch':b,**s,'expert_tp':True,'projection_tp':True} for w in scope['contexts'] for s in scope['strategies']];cf=out/'cases.json';cf.write_text(json.dumps(cs,indent=2));cmd=[sys.executable,str(A/'analysis_tools/run_exact_cases.py'),'--cases',str(cf),'--output-dir',str(out),'--workers','8'];print('P28_ACTUAL_FULL_CURVE',b,flush=True);subprocess.run(cmd,cwd='/workspace/rooflang',env={**os.environ,'PYTHONPATH':'/workspace','WORKERS':'8'},check=True);rs=[json.loads(l) for l in (out/'raw_results.jsonl').open()];assert len(rs)==len(cs) and all(r['status'] in ('ok','oom') and r['source_fingerprint']==fp for r in rs)
+assert f.evaluation_manifest()==m;(root/'P28_trial_completed.json').write_text(json.dumps({'complete':True,'fingerprint':fp,'actual_cases':110,'time':datetime.datetime.now(datetime.timezone.utc).isoformat()}));print('P28_FULL_CURVE_COMPLETE',flush=True)

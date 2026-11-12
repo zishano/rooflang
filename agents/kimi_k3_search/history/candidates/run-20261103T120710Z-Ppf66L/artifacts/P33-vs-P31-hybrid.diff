@@ -1,0 +1,46 @@
+--- P31/hybrid.py
++++ P33/hybrid.py
+@@ -191,7 +191,17 @@
+             connect(src,'y',k,f'i{a}')
+         return k
+ 
++    kda_policy=None
++    if config.projection_tp:
++        from rooflang.programs.models.kimi_k3.hybrid_optimizations.kda_policy import choose_kda_layout
++        kda_policy=choose_kda_layout(B,config.ep,config.tp,expand_batch)
+     for lid,layer in enumerate(layers):
++        # MLA retains the declared layout; KDA selects a legal independent
++        # batch/head layout from public shapes and unchanged kernel costs.
++        A,T,C=config.dpa,config.tp,config.dcp
++        if layer.is_kda and kda_policy is not None:
++            T=kda_policy["selected_tp"];A=config.ep//T;C=1
++        b=B//A;h=H//T
+         offset=layer_stages[lid]*config.ep
+         devices=all_devices[offset:offset+config.ep]
+         for value in vars(layer).values():
+@@ -289,8 +299,14 @@
+             g.add_data_edge(result,e.dst,e.mapping)
+         layer_records.append({'layer':lid,'type':'KDA' if layer.is_kda else 'MLA',
+                               'replaced_weight_bytes':expected_weights,'integrated_weight_bytes':actual_weights,
+-                              'attention_dp_replicas':A,'pp_stage':layer_stages[lid]})
+-
++                              'attention_dp_replicas':A,'attention_tp':T,
++                              'attention_dcp':1 if layer.is_kda else C,
++                              'kda_layout_changed':layer.is_kda and T!=config.tp,
++                              'pp_stage':layer_stages[lid]})
++
++    # Preserve the parent's declared stateless branch placement policy.
++    A,T,C=config.dpa,config.tp,config.dcp
++    b=B//A;h=H//T
+     state_ready=add(KeepAlive('full_state_ready',{},{}))
+     g.add_control_edge(sampling,state_ready)
+     for hold in holds:
+@@ -692,7 +708,7 @@
+         _place_experts_and_routes(g,layer,{'dispatch':[layer.dispatch],'combine':[layer.combine]},
+                                   devices,placement,hw,shard_experts=True)
+     _place_comm_tensor_memories(g,placement)
+-    meta={'layer_records':layer_records,'state_ready':state_ready,
++    meta={'layer_records':layer_records,'kda_layout_policy':kda_policy,'state_ready':state_ready,
+                        'sampling':sampling,'preloads':preloads,'holds':holds,
+                        'pp_sends':pp_sends,'pp_partition':partition,
+                        'routing':'approximate_balanced_routing','cache':'snapshot; context is supplied historical KV, no append'}

@@ -1,0 +1,159 @@
+--- P9/programs/models/kimi_k3/hybrid.py
++++ P17/programs/models/kimi_k3/hybrid.py
+@@ -1,7 +1,7 @@
+ """Hybrid attention integration with PP stages and stage-local EP on eight GPUs."""
+ from dataclasses import dataclass
+ from rooflang.programs.models.kimi_k3.hybrid_optimizations.embedding_shard import embedding_column_split
+-from rooflang.language.optimization.split import column_split
++from rooflang.language.optimization.split import column_split, row_split
+ 
+ import networkx as nx
+ 
+@@ -9,6 +9,7 @@
+ from rooflang.language.placement import Placement
+ from rooflang.language.kernels.comm import Broadcast, CommKernel, Scatter, Gather, Send
+ from rooflang.language.kernels.forward import ElementwiseOp
++from rooflang.language.kernels.identity import Spawn
+ from rooflang.programs.models.kimi_k3 import model
+ from rooflang.programs.models.kimi_k3.config import D, H, Q_LORA, QK_HD, V_HD
+ from rooflang.programs.models.kimi_k3.dcp import build_mla_core, CostOp, KeepAlive
+@@ -378,6 +379,139 @@
+             for op in (layer.sw_up, layer.sw_down):
+                 desired[op]=layer_stages[lid]*config.ep+(1+lid%(config.ep-1) if A==1 and config.ep>=4 else config.ep-1)
+             desired[layer.routed_down]=layer_stages[lid]*config.ep+(1+(lid-1)%(config.ep-1) if A==1 and config.ep>=4 else config.ep-2)
++    # B trial: paired gated-up columns and matching down contraction rows.
++    # Gate/up global intervals are paired, not one contiguous 2*N interval.
++    if config.ep > 1:
++        for lid,layer in enumerate(layers):
++            if layer.sw_up is None or layer.sw_down is None:
++                continue
++            up,down=layer.sw_up,layer.sw_down
++            width=up.outputs['y'].shape[-1]
++            if up.N != 2*width or down.K != width or width % (128*config.ep):
++                raise ValueError('shared FFN requires paired gate/up and aligned scale blocks')
++            # This transform only contracts the original private two-op chain.
++            edges=g._out_edges(up)
++            if len(edges)!=1 or edges[0].dst is not down or not edges[0].mapping:
++                raise ValueError('shared-up has an unhandled external consumer')
++            controls=[e for k in (up,down) for e in (*g._in_edges(k),*g._out_edges(k)) if not e.mapping]
++            if controls:
++                raise ValueError('shared FFN has unhandled external control edges')
++            def paired_up(kernel,degree):
++                before,parts,after=column_split(kernel,degree)
++                shard=width//degree
++                for rank,part in enumerate(parts):
++                    start,stop=rank*shard,(rank+1)*shard
++                    part.weights['w'].weight_id=(kernel.weights['w'].weight_id,
++                          'paired_gate_up_columns',(start,stop),(width+start,width+stop))
++                    if 's' in part.weights:
++                        part.weights['s'].weight_id=(kernel.weights['s'].weight_id,
++                          'paired_gate_up_column_blocks',(start//128,stop//128),
++                          ((width+start)//128,(width+stop)//128))
++                    part.weight_read_fraction=kernel.weight_read_fraction
++                return before,parts,after
++            def matching_down(kernel,degree):
++                before,parts,after=row_split(kernel,degree)
++                old_reduce=after['y']
++                full_reduce=BatchedOutputReduce(old_reduce.total_bytes,degree)
++                full_reduce.batch_factor=B
++                full_reduce.inputs=old_reduce.inputs;full_reduce.outputs=old_reduce.outputs
++                after['y']=full_reduce
++                for part in parts:part.weight_read_fraction=kernel.weight_read_fraction
++                return before,parts,after
++            up_prev,up_parts,up_next=g.split_kernel(paired_up,up,config.ep)
++            down_prev,down_parts,down_next=g.split_kernel(matching_down,down,config.ep)
++            # Identical global intermediate indices and version at both ends:
++            # directly retain each local gated slice, no Gather/Scatter needed.
++            g.remove_kernel(up_next['y']);g.remove_kernel(down_prev['x'])
++            for first,second in zip(up_parts,down_parts):
++                connect(first,'y',second,'x')
++            stage=layer_stages[lid]*config.ep
++            broad=up_prev['x'];reduce=down_next['y']
++            broad.layer_id=reduce.layer_id=lid
++            for rank,(first,second) in enumerate(zip(up_parts,down_parts)):
++                first.layer_id=second.layer_id=lid
++                desired[first]=desired[second]=stage+rank
++                memory=hw.find_local_memory(all_devices[stage+rank])
++                explicit[broad.outputs[f'o{rank}']]=memory
++                explicit[reduce.inputs[f'i{rank}']]=memory
++            source=next(e.src for e in g._in_edges(broad) if e.mapping)
++            consumer=next(e.dst for e in g._out_edges(reduce) if e.mapping)
++            explicit[broad.inputs['x']]=hw.find_local_memory(all_devices[desired[source]])
++            explicit[reduce.outputs['y']]=hw.find_local_memory(all_devices[desired[consumer]])
++            layer.sw_up=up_parts;layer.sw_down=down_parts
++            layer.shared_tp_broadcast=broad;layer.shared_tp_reduce=reduce
++    # EXP-009 B trial: real output-column slices of the remaining routed-down.
++    # Full Gather restores ROUTED_D before all original fanout/norm/routing users.
++    if config.ep > 1:
++        for lid,layer in enumerate(layers):
++            down=layer.routed_down
++            if down is None:
++                continue
++            if down.N % config.ep:
++                raise ValueError('routed-down output columns not divisible by EP')
++            incoming_controls=[edge.src for edge in g._in_edges(down) if not edge.mapping]
++            outgoing_controls=[edge.dst for edge in g._out_edges(down) if not edge.mapping]
++            prev,copies,nxt=g.split_kernel(column_split,down,config.ep)
++            for predecessor in incoming_controls:
++                g.add_control_edge(predecessor,prev['x'])
++            for successor in outgoing_controls:
++                g.add_control_edge(nxt['y'],successor)
++            stage=layer_stages[lid]*config.ep
++            for rank,copy in enumerate(copies):
++                copy.layer_id=lid
++                copy.weight_read_fraction=down.weight_read_fraction
++                desired[copy]=stage+rank
++            broadcast=prev['x'];gather=nxt['y']
++            broadcast.layer_id=gather.layer_id=lid
++            for rank in range(config.ep):
++                memory=hw.find_local_memory(all_devices[stage+rank])
++                explicit[broadcast.outputs[f'o{rank}']]=memory
++                explicit[gather.inputs[f'i{rank}']]=memory
++            source=next(e.src for e in g._in_edges(broadcast) if e.mapping)
++            consumer=next(e.dst for e in g._out_edges(gather) if e.mapping)
++            explicit[broadcast.inputs['x']]=hw.find_local_memory(all_devices[desired[source]])
++            explicit[gather.outputs['y']]=hw.find_local_memory(all_devices[desired[consumer]])
++            shared_broadcast=layer.shared_tp_broadcast
++            shared_input=next(e for e in g._in_edges(shared_broadcast) if e.mapping)
++            routed_input=next(e for e in g._in_edges(broadcast) if e.mapping)
++            alias_source=shared_input.src
++            if alias_source is not routed_input.src or not isinstance(alias_source,Spawn):
++                raise ValueError('broadcast reuse requires exact common Spawn data version')
++            shared_port=next(iter(shared_input.mapping))
++            routed_port=next(iter(routed_input.mapping))
++            if shared_port==routed_port:
++                raise ValueError('expected distinct original alias outputs')
++            lhs,rhs=alias_source.outputs[shared_port],alias_source.outputs[routed_port]
++            if lhs.dtype!=rhs.dtype or lhs.shape!=rhs.shape:
++                raise ValueError('broadcast alias shape/dtype mismatch')
++            if any(not e.mapping for e in (*g._in_edges(broadcast),*g._out_edges(broadcast))):
++                raise ValueError('unhandled broadcast controls')
++            for rank,copy in enumerate(copies):
++                port=f'o{rank}'
++                users=[e for e in g._out_edges(shared_broadcast) if port in e.mapping]
++                if len(users)!=1:
++                    raise ValueError('expected sole shared-up consumer before reuse')
++                user=users[0];target=user.mapping[port]
++                fan=Spawn(2)
++                tensor=shared_broadcast.outputs[port]
++                fan.inputs={'x':Tensor(tensor.dtype,tensor.shape)}
++                fan.outputs={name:Tensor(tensor.dtype,tensor.shape) for name in ('shared','routed')}
++                fan.layer_id=lid;g.add_kernel(fan);desired[fan]=stage+rank
++                g._remove_data_mapping(shared_broadcast,user.dst,port)
++                connect(shared_broadcast,port,fan,'x')
++                connect(fan,'shared',user.dst,target)
++                # Duplicate broadcast is removed below, so disconnect its old
++                # destination before creating the new routed input edge.
++                g._remove_data_mapping(broadcast,copy,port)
++                connect(fan,'routed',copy,'x')
++                memory=hw.find_local_memory(all_devices[stage+rank])
++                for tensor in (*fan.inputs.values(),*fan.outputs.values()):explicit[tensor]=memory
++            g.remove_kernel(broadcast)
++            if any(routed_port in e.mapping for e in g._out_edges(alias_source)):
++                raise ValueError('original alias still consumed')
++            del alias_source.outputs[routed_port]
++            alias_source.world=len(alias_source.outputs)
++            layer.routed_down=gather
+     # Placement preserves existing tensor memories on subsequent device changes.
+     # Assign expert ownership before the first tensor-memory placement.
+     for lid,layer in enumerate(layers):

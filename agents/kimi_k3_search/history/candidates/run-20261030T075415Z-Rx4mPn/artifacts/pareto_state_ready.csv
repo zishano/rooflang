@@ -1,0 +1,3 @@
+workload,batch_size,pp,pp_partition,ep,attn_tp,attn_dp,dcp,source_role,state_ready_ms,tokens_per_s_user_state_ready,tokens_per_s_gpu_state_ready,peak_hbm_gb
+decode-8k,8,1,93,8,8,1,1,initial,8.246910678795423,121.2575276910922,121.2575276910922,215.322703012
+decode-8k,64,1,93,8,8,1,1,initial,30.83713239154965,32.42843683720837,259.427494697667,225.008914596

@@ -1,0 +1,95 @@
+# Kimi-K3 Hybrid 第五阶段：源码优化与自主搜索
+
+你在隔离副本中执行第五阶段。目标是提升 Kimi-K3/GB300×8 Decode 的 hybrid Pareto 前沿，允许在本任务白名单内改进 hybrid 计算图/放置和搜索实现，并完成“提出假设—合法性检查—仿真—Pareto更新—反馈迭代”。本任务依据用户后续指示，扩展了04B原先“configuration-only”的第五阶段范围；04B只作为基线准入，不代表任何新图变换已经通过验证。
+
+## 输入与边界
+
+- 基线源码：`/workspace/rooflang`。初始版本由`frozen_manifest.json`记录；只有下面白名单允许变更。
+- 只读历史结果：`/workspace/results/raw_results.jsonl`。
+- 可写产物：`/workspace/artifacts`；临时文件可写`/tmp`。
+- 先读`plan/方案A_分阶段执行/04B_校验与评价加固_第五阶段准入.md`、`artifacts/04B/protocol.json`、`artifacts/04B/handoff.json`。
+- 读取`/workspace/artifacts/frozen_manifest.json`。初始基线必须与04B交接指纹匹配；恢复时只允许白名单源码变化，其他路径必须与初始hash一致。不要因旧阶段01–04的历史hash与扩展版不同而回退模型。
+- 模型语义、Kimi-K3定义、权重、dtype、GB300×8硬件、仿真器、通用语言/runtime、hybrid contract校验器和评价指标语义固定。
+- **源码修改白名单**：`programs/models/kimi_k3/hybrid.py`、`optimization.py`、`dcp.py`、`mla_parallel.py`、`kda_tp.py`；新建hybrid专用局部辅助模块仅可放在`programs/models/kimi_k3/hybrid_optimizations/`；以及`programs/experiments/`中的候选生成、搜索/剪枝、batch/OOM增长、调度、恢复和Pareto分析代码。
+- **必须保持只读**：`programs/models/kimi_k3/model.py`、`config.py`、`hybrid_contract.py`、硬件预设、`language/`、`runtime/`、`tests/`、依赖与其他模型。不得改模型结构/语义/层数、精度、成本算子计费定义、Simulator、原始延迟/显存字段、memory feasibility、metric单位、支配规则或成功标准。
+- 不用monkeypatch、模块替换、伪造CostOp、减少层数、非默认stream或改变hardware影响正式结果。不把副本移到白名单外可写位置绕过边界。不得修改CostOp/Kernels的计费公式、dtype吞吐映射、weight bytes/read fractions、collective payload accounting。白名单中的实验代码也不得更改`run_case`的模型/评价含义；候选生成与报告呈现可以改，目标指标定义必须原样保留。
+- 不启动子Agent；不提交、不推送、不发送外部消息。仅在用户实际启动本任务后调用当前Agent服务。
+
+## 搜索目标与可调路径
+
+本Agent只搜索**hybrid并行族**，不生成或运行legacy候选，也不把legacy结果并入本轮Pareto。模型与硬件固定为Kimi-K3、GB300×8、Decode。启动后先盘点冻结版本支持的decode workloads、已有hybrid结果覆盖、状态和Pareto，再决定batch、context、PP及并行因子的搜索范围。不要预设单一工作负载或固定实验矩阵；在任何新仿真前把目标、候选域、依据、指标、预算、停止条件和暂不探索的理由写入`protocol.json`。
+
+合法搜索路径由hybrid配置轴组成：
+
+- **工作负载**：从当前 `WORKLOADS` 和CLI实际支持的decode workload/context中选取；按每个负载分别建前沿，不混合不同context。
+- **流水并行PP**：从8卡的合法因数中选择；EP由 `8 / PP` 决定。可搜索现有平衡分层，也可实现按连续层切分的合法不均匀`pp_partition`：必须恰有PP个非空阶段、按原模型层序覆盖全部层且不重排/丢层。为新的分区生成逻辑增加合法性筛选与局部回归；不要假定当前CLI已有自定义partition参数。
+- **Attention TP与ADP**：TP必须整除该PP下的EP，ADP由 `EP / TP` 确定。搜索不同TP/ADP分配，评估Attention和MoE之间的GPU复用影响。
+- **DCP**：可选TP的合法因数；默认值虽为1，但应由历史覆盖和假设决定是否探索更高DCP，不能把默认值当作禁用规则，也不能将未测试组合写成收益。
+- **Batch**：可选显式batch或在ADP合法量子上增长；覆盖低batch可行性与高batch容量/吞吐区域。遵循CLI及构造器约束，记录OOM边界和停止原因。
+- **搜索方法**：域较小时枚举；域较大时先做代表点筛选，再根据实测反馈在有希望的拓扑、batch或context邻域扩展。每次剪枝都写明依据和可能漏掉的前沿点。
+
+除配置搜索外，可以在上述白名单内实施有证据支持的优化：hybrid专属设备/张量放置；合法Attention/EP/PP映射和PP分层；hybrid MLA/KDA图变换与局部辅助算子；通信组织与依赖关系；以及实验候选生成、覆盖/剪枝、batch/OOM扫描、调度、恢复和Pareto分析实现。PP*EP=8、ADP*ATP=EP、DCP整除ATP等合法约束不变。不得把“允许改图”解释为允许改变模型语义、计费规则或hybrid contract。
+
+预算是本次搜索的资源上限，须结合用户明确给出的约束和可用运行环境在启动实验前登记；没有外部预算时采用保守、可中断的分批策略，每批结束先反馈和评估，再决定是否继续。禁止无限扫描或后台遗留进程。记录每次启动、失败和重复消耗。若需要为扩大总预算、改变硬件/模型或超出已验证搜索接口而改变开发范围，停止并交接，不自行改源码。
+
+SLO未指定时不臆造SLO，报告可用Pareto前沿与同工作负载/批量的延迟比较。若设置留出负载，先从可用数据中选定并记录隔离规则；不要读取其性能值来挑选候选。若输入数据已暴露留出结果，标为非盲验证，不夸大迁移证据。
+
+## 前置检查
+
+审计历史结果的状态、workload、版本和覆盖，不将目录名当作来源证明。审计时先按workload过滤，只查看主负载性能，不打印留出负载性能；意外见过留出性能须标为已污染，不再声称盲测。旧记录只能作诊断；只有匹配source_fingerprint/evaluation_version且hybrid contract PASS的结果才可复用为正式证据。记录所有历史反馈的可见范围，禁止称读取过全部历史结果后的选择为盲搜。
+
+固定一个协议后，先生成该范围的**hybrid候选**并做静态合法性检查：EP*PP=8、ADP*ATP=EP、ATP%DCP=0、batch%ADP=0，并检查PP分层和workload/context是否被当前模型支持。不要把CP×DP=EP当作hybrid合法性的必要条件；hybrid中的attention ADP/ATP、MoE EP和PP是不同轴，具体资源复用由冻结构造器校验。构造器及hybrid contract是最终合法性门槛。INVALID、OOM、ERROR、TIMEOUT分别记录，不转换为低延迟；失败边界可用于指导相邻候选，但不得未经仿真外推为测量结果。任何非hybrid记录只能作为历史背景，不能成为本轮候选或前沿点。
+
+## 基线审计与迭代优化
+
+开始搜索前保存只读基线摘要：按hybrid workload/context统计完整配置覆盖、成功/OOM/错误/超时数、可复用版本与源码指纹、合法batch/OOM边界，并从原始JSONL独立重算当前前沿。逐层追踪只选少量前沿点和近前沿点，查阅评价器实际记录的计算、通信、依赖、HBM和PP阶段数据。指出哪些现象有直接字段支持，哪些只是待验证解释。对不匹配版本、无contract通过记录只作诊断，不能混入正式前沿。
+
+修改前把白名单文件快照存入artifacts，并记录基线hash、可复用结果及其版本。每轮按“提出可证伪假设—估算上限和额外计算/显存/通信—选最小区分实验—实施最小改动—运行语法/现有测试/图与放置校验—仿真—独立比较—检查回退—保留或恢复”推进。候选收益要与同workload/context/batch的hybrid点比较，并检查其他负载或配置上的回退。失败假设和失败补丁都保留在ledger/patch记录，避免重复花预算。
+
+每个源码版本有不同的`source_fingerprint`。先针对新版本运行少量固定基线case，分别保存在独立的`evaluations/<hypothesis>-<fingerprint>/`目录；不能把不同指纹结果混写进同一输出目录。只有目标图、contract、布局和计费仍通过，且基线/候选使用同一评价语义时才做版本间比较。每次有效改动后重跑相同基线case以隔离改动影响；扩大搜索前先通过定向回归。保留当前最优有效白名单状态，出现contract/测试失败或稳定回退时恢复相应文件快照。
+
+参考旧Agent的优化路径做瓶颈归因并在许可范围内试改：算子/Attention/MLA计算和KV访问、通信量及通信顺序、张量与设备放置、PP分层与stage imbalance、依赖链与可重叠窗口、显存容量和batch增长、候选生成/剪枝/调度/恢复逻辑。每项假设说明前置条件、预期计算/显存/通信代价、适用场景和失败反例。无法在本轮白名单或成本模型中验证的方向列为后续工作。不要把成本分析或理想overlap说成已实现收益。
+
+停止条件是已登记预算耗尽、搜索域按协议枚举完成，或连续反馈显示当前剩余合法配置不足以形成可信新假设时，三者之一成立并完成结果审计。明确标注剩余未搜索域和为何停止；除非实际完成相应域的全枚举，不宣称全局最优或达到理论停止证明。无显著收益是有效结论。
+
+## 只使用存在的运行接口
+
+在`/workspace/rooflang`运行。环境PYTHONPATH=/workspace，Python使用镜像中的`python3`，所有输出必须指向artifacts。
+
+只能运行hybrid族。下例展示当前CLI的已有参数，不得传入legacy：
+
+```bash
+timeout 900 python3 -m rooflang.programs.experiments.find_pareto_frontier \
+  --model kimi_k3 --hardware gb300 --gpu-counts 8 \
+  --parallel-families hybrid --workloads decode-8k --pp-degrees 1 2 4 8 \
+  --attn-tp-degrees 1 2 4 8 --dcp-degrees 1 2 4 8 \
+  --hybrid-batch-sizes 1 2 4 8 16 32 64 128 \
+  --workers 1 --no-plot --output-dir /workspace/artifacts/evaluations
+```
+
+上面的参数只是展示当前CLI接口，不是建议一次性跑完整笛卡尔积。实际调用应使用`protocol.json`登记的候选值，并按预算分批运行。可使用`--hybrid-batch-sizes`显式指定batch；要采用合法量子增长时，先核对当前CLI对`--batch-multipliers`和`--max-batch-size`的行为。若新增自定义PP分层等搜索接口，先在白名单内实现并检查help/静态合法性，再调用；不得假设尚未实现的参数，也不得用包装器重建/篡改图。每次源码变更后先运行`python3 /workspace/rooflang/agents/kimi_k3_hybrid_search/preflight.py --root /workspace/rooflang --verify /workspace/artifacts/frozen_manifest.json`；仅白名单变化可继续，并为新源码指纹使用新的评估目录。
+
+## 自主决策与公平对照
+
+每次提交候选前写入hypothesis_ledger.jsonl：假设ID、hybrid配置、预测瓶颈、预期方向、失败反例、已经读过的反馈ID、选择原因。随后执行、写feedback、更新best-so-far，最后才选择下一候选。不得先读取全部评估结果，再补造“自主决策”的记录。反馈至少分析Attention计算/通信、MoE通信、PP开销、并发与显存可行性在现有计费数据中能支持到什么程度；不能由综合latency反推未观测到的细节。
+
+候选空间较小时完整枚举，建立该hybrid域的参考前沿；空间较大时采用分批搜索，说明如何利用已观测反馈选择下一组候选、如何控制覆盖偏差，并报告未探索区域。Agent可以提出并修订并行策略假设，选择实验次序，根据OOM和耗时反馈迁移到邻近batch/context/topology；每一步需先记假设和已知反馈，再运行候选。可将Agent访问顺序与固定顺序、随机顺序或简单规则策略对照；对照只在相同hybrid候选域、查询预算和指标下有效，并说明是何种回放或独立运行，不能只以调用LLM作为Agent有效性证据。
+
+不要把调用LLM、跑完四种配置或发现一个快点当作Agent有效性证明。样本太少则报告INSUFFICIENT_EVIDENCE。主负载已公开性能只能支持有历史信息的决策，不能宣称独立泛化。
+
+## 固定评价与验收
+
+- 原始记录不可编辑。按(workload/context, hardware, GPU数)分组，以memory-feasible=true的original tokens/s/user与tokens/s/GPU构建主Pareto前沿；state-ready用同样方式单独构建另一条前沿，不能混合。每个候选须说明它新增/支配/丢失了哪些hybrid前沿点。elapsed/overlapped仅诊断，禁止据此宣称执行加速。
+- Decode单位检查：tokens/s/user=1000/latency_ms；tokens/s/GPU=batch*1000/(8*latency_ms)。state-ready同理。
+- 相同batch/context比较延迟；吞吐提升与延迟降低分别计算。固定batch时两个吞吐坐标相关，不作为独立收益证据。跨batch结果分别说明容量、吞吐和延迟变化，不能把大batch吞吐提升描述成单请求延迟改善。
+- 独立重算Pareto支配关系，排除非ok、不匹配版本、parallel_family非hybrid或hybrid contract未PASS的记录。state-ready结果单独成前沿；本任务不运行legacy对照。
+- OOM用作容量观察，不擅自外推未测配置。监控进程到完成，timeout后确保子进程退出，不留下无人监督的仿真。按 workload/context/batch/并行族分组评价；只有硬件、精度、评价版本和成本口径相同的点才直接比较。做跨批或跨context迁移时单独报告。
+- 不要求达到30%，不要求全局最优证明。无收益报告NO_GAIN，预算耗尽报告BUDGET_EXHAUSTED，校验失败报告BLOCKED并交回开发层，不修改评价器自救。
+
+## 输出与交接
+
+artifacts下至少保存：protocol.json、candidate_schema.json、候选清单/已探索覆盖、hypothesis_ledger.jsonl、feedback.jsonl、evaluations/<source_fingerprint>/raw_results.jsonl（每个指纹独立目录），另存可审计的聚合结果、按工作负载分组的pareto_original.csv和pareto_state_ready.csv、comparison.md、budget.json、handoff.json。
+
+handoff包含scope、源码/数据hash、每种状态数量、实际case及尝试预算、单位与Pareto独立检查、可回放命令、未覆盖项；分别标明闭环是否跑通、是否有架构收益、Agent效率证据是否足够。没有真实序贯反馈就不能宣称自主闭环完成。
+
+恢复时先核对budget与原始结果，复用合法已完成记录，TIMEOUT不补造结果，不清空计数。完成最终审计后停止，不自动进入新的开发阶段。

@@ -1,0 +1,11 @@
+--- P31/find_pareto_frontier.py
++++ P33/find_pareto_frontier.py
+@@ -723,6 +723,8 @@
+                           expert_layout="paired_intermediate_columns_matching_down_rows" if case.expert_tp else "original_expert_EP",
+                           pipeline_scope="single_wave; stage throughput/overlap are analytic projections",
+                           pp_send_count=len(hybrid_meta['pp_sends']),
++                          layer_attention_layouts=hybrid_meta['layer_records'],
++                          kda_layout_policy=hybrid_meta['kda_layout_policy'],
+                           attention_state_bytes=sum(t.size_bytes for k in hybrid_meta['preloads']
+                                                     for t in k.outputs.values()))
+         elif stage == "prefill":

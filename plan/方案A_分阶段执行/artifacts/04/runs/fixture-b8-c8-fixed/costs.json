@@ -1,0 +1,101 @@
+{
+  "declared_weight_bytes": 202210559128.0,
+  "physical_weight_bytes": 202210559128.0,
+  "physical_weights_by_memory": {
+    "n0-hbm3e-7": 24219668736.0,
+    "n0-hbm3e-0": 32672877976.0,
+    "n0-hbm3e-6": 24219668736.0,
+    "n0-hbm3e-1": 24219668736.0,
+    "n0-hbm3e-5": 24219668736.0,
+    "n0-hbm3e-4": 24219668736.0,
+    "n0-hbm3e-3": 24219668736.0,
+    "n0-hbm3e-2": 24219668736.0
+  },
+  "kernel_weight_bytes_with_references": 202210559128.0,
+  "layer_types": {
+    "KDA": 10,
+    "MLA": 3
+  },
+  "kernel_count": 23561,
+  "flops": 252125206896.0,
+  "layer_records": [
+    {
+      "layer": 0,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 1,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 2,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 3,
+      "type": "MLA",
+      "replaced_weight_bytes": 217068480.0,
+      "integrated_weight_bytes": 217068480.0
+    },
+    {
+      "layer": 4,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 5,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 6,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 7,
+      "type": "MLA",
+      "replaced_weight_bytes": 217068480.0,
+      "integrated_weight_bytes": 217068480.0
+    },
+    {
+      "layer": 8,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 9,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 10,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    },
+    {
+      "layer": 11,
+      "type": "MLA",
+      "replaced_weight_bytes": 217068480.0,
+      "integrated_weight_bytes": 217068480.0
+    },
+    {
+      "layer": 12,
+      "type": "KDA",
+      "replaced_weight_bytes": 444738328.0,
+      "integrated_weight_bytes": 444738328.0
+    }
+  ]
+}

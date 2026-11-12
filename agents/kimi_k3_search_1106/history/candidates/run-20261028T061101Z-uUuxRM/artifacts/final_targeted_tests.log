@@ -1,0 +1,11 @@
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+.......................................................................  [100%]
+215 passed in 41.72s
+========== warnings summary ===============================
+../../opt/rooflang-venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:469
+  /opt/rooflang-venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: cache could not write path /workspace/rooflang/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/rooflang/.pytest_cache/v/cache/nodeids'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+215 passed, 1 warning in 42.28s

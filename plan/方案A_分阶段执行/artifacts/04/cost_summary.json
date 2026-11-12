@@ -1,0 +1,4561 @@
+{
+  "runs": {
+    "full-hybrid-b1-l8192-c1": {
+      "declared_weight_bytes": 1510940649464.0,
+      "physical_weight_bytes": 1510940649464.0,
+      "physical_weights_by_memory": {
+        "n0-hbm3e-7": 185285955852.0,
+        "n0-hbm3e-4": 185285955852.0,
+        "n0-hbm3e-5": 185285955852.0,
+        "n0-hbm3e-0": 213938958500.0,
+        "n0-hbm3e-6": 185285955852.0,
+        "n0-hbm3e-3": 185285955852.0,
+        "n0-hbm3e-1": 185285955852.0,
+        "n0-hbm3e-2": 185285955852.0
+      },
+      "kernel_weight_bytes_with_references": 1510940649464.0,
+      "layer_types": {
+        "KDA": 69,
+        "MLA": 24
+      },
+      "kernel_count": 178801,
+      "flops": 250400798962.0,
+      "layer_records": [
+        {
+          "layer": 0,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 1,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 2,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 3,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 4,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 5,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 6,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 7,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 8,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 9,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 10,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 11,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 12,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 13,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 14,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 15,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 16,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 17,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 18,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 19,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 20,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 21,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 22,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 23,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 24,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 25,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 26,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 27,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 28,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 29,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 30,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 31,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 32,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 33,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 34,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 35,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 36,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 37,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 38,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 39,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 40,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 41,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 42,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 43,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 44,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 45,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 46,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 47,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 48,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 49,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 50,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 51,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 52,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 53,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 54,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 55,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 56,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 57,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 58,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 59,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 60,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 61,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 62,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 63,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 64,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 65,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 66,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 67,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 68,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 69,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 70,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 71,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 72,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 73,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 74,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 75,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 76,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 77,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 78,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 79,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 80,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 81,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 82,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 83,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 84,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 85,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 86,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 87,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 88,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 89,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 90,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 91,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 92,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        }
+      ]
+    },
+    "full-hybrid-b1-l8192-c8": {
+      "declared_weight_bytes": 1510940649464.0,
+      "physical_weight_bytes": 1510940649464.0,
+      "physical_weights_by_memory": {
+        "n0-hbm3e-6": 185285955852.0,
+        "n0-hbm3e-5": 185285955852.0,
+        "n0-hbm3e-4": 185285955852.0,
+        "n0-hbm3e-1": 185285955852.0,
+        "n0-hbm3e-3": 185285955852.0,
+        "n0-hbm3e-0": 213938958500.0,
+        "n0-hbm3e-2": 185285955852.0,
+        "n0-hbm3e-7": 185285955852.0
+      },
+      "kernel_weight_bytes_with_references": 1510940649464.0,
+      "layer_types": {
+        "KDA": 69,
+        "MLA": 24
+      },
+      "kernel_count": 179617,
+      "flops": 250418613490.0,
+      "layer_records": [
+        {
+          "layer": 0,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 1,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 2,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 3,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 4,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 5,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 6,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 7,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 8,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 9,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 10,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 11,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 12,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 13,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 14,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 15,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 16,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 17,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 18,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 19,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 20,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 21,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 22,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 23,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 24,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 25,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 26,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 27,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 28,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 29,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 30,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 31,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 32,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 33,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 34,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 35,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 36,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 37,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 38,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 39,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 40,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 41,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 42,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 43,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 44,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 45,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 46,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 47,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 48,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 49,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 50,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 51,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 52,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 53,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 54,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 55,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 56,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 57,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 58,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 59,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 60,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 61,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 62,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 63,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 64,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 65,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 66,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 67,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 68,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 69,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 70,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 71,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 72,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 73,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 74,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 75,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 76,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 77,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 78,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 79,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 80,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 81,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 82,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 83,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 84,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 85,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 86,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 87,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 88,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 89,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 90,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 91,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 92,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        }
+      ]
+    },
+    "full-hybrid-b1-l131072-c1": {
+      "declared_weight_bytes": 1510940649464.0,
+      "physical_weight_bytes": 1510940649464.0,
+      "physical_weights_by_memory": {
+        "n0-hbm3e-2": 185285955852.0,
+        "n0-hbm3e-1": 185285955852.0,
+        "n0-hbm3e-0": 213938958500.0,
+        "n0-hbm3e-6": 185285955852.0,
+        "n0-hbm3e-7": 185285955852.0,
+        "n0-hbm3e-3": 185285955852.0,
+        "n0-hbm3e-4": 185285955852.0,
+        "n0-hbm3e-5": 185285955852.0
+      },
+      "kernel_weight_bytes_with_references": 1510940649464.0,
+      "layer_types": {
+        "KDA": 69,
+        "MLA": 24
+      },
+      "kernel_count": 178801,
+      "flops": 867875748082.0,
+      "layer_records": [
+        {
+          "layer": 0,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 1,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 2,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 3,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 4,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 5,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 6,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 7,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 8,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 9,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 10,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 11,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 12,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 13,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 14,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 15,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 16,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 17,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 18,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 19,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 20,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 21,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 22,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 23,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 24,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 25,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 26,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 27,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 28,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 29,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 30,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 31,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 32,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 33,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 34,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 35,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 36,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 37,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 38,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 39,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 40,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 41,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 42,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 43,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 44,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 45,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 46,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 47,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 48,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 49,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 50,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 51,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 52,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 53,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 54,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 55,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 56,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 57,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 58,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 59,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 60,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 61,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 62,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 63,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 64,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 65,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 66,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 67,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 68,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 69,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 70,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 71,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 72,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 73,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 74,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 75,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 76,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 77,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 78,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 79,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 80,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 81,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 82,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 83,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 84,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 85,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 86,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 87,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 88,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 89,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 90,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 91,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 92,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        }
+      ]
+    },
+    "full-hybrid-b1-l131072-c8": {
+      "declared_weight_bytes": 1510940649464.0,
+      "physical_weight_bytes": 1510940649464.0,
+      "physical_weights_by_memory": {
+        "n0-hbm3e-5": 185285955852.0,
+        "n0-hbm3e-2": 185285955852.0,
+        "n0-hbm3e-7": 185285955852.0,
+        "n0-hbm3e-1": 185285955852.0,
+        "n0-hbm3e-3": 185285955852.0,
+        "n0-hbm3e-4": 185285955852.0,
+        "n0-hbm3e-6": 185285955852.0,
+        "n0-hbm3e-0": 213938958500.0
+      },
+      "kernel_weight_bytes_with_references": 1510940649464.0,
+      "layer_types": {
+        "KDA": 69,
+        "MLA": 24
+      },
+      "kernel_count": 179617,
+      "flops": 867893562610.0,
+      "layer_records": [
+        {
+          "layer": 0,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 1,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 2,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 3,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 4,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 5,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 6,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 7,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 8,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 9,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 10,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 11,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 12,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 13,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 14,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 15,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 16,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 17,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 18,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 19,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 20,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 21,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 22,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 23,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 24,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 25,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 26,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 27,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 28,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 29,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 30,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 31,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 32,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 33,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 34,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 35,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 36,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 37,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 38,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 39,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 40,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 41,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 42,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 43,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 44,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 45,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 46,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 47,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 48,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 49,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 50,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 51,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 52,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 53,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 54,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 55,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 56,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 57,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 58,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 59,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 60,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 61,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 62,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 63,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 64,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 65,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 66,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 67,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 68,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 69,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 70,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 71,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 72,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 73,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 74,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 75,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 76,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 77,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 78,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 79,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 80,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 81,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 82,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 83,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 84,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 85,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 86,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 87,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 88,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 89,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 90,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 91,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 92,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        }
+      ]
+    },
+    "full-hybrid-b8-l131072-c1": {
+      "declared_weight_bytes": 1510940649464.0,
+      "physical_weight_bytes": 1510940649464.0,
+      "physical_weights_by_memory": {
+        "n0-hbm3e-2": 185285955852.0,
+        "n0-hbm3e-3": 185285955852.0,
+        "n0-hbm3e-6": 185285955852.0,
+        "n0-hbm3e-5": 185285955852.0,
+        "n0-hbm3e-7": 185285955852.0,
+        "n0-hbm3e-4": 185285955852.0,
+        "n0-hbm3e-1": 185285955852.0,
+        "n0-hbm3e-0": 213938958500.0
+      },
+      "kernel_weight_bytes_with_references": 1510940649464.0,
+      "layer_types": {
+        "KDA": 69,
+        "MLA": 24
+      },
+      "kernel_count": 178801,
+      "flops": 6942996651920.0,
+      "layer_records": [
+        {
+          "layer": 0,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 1,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 2,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 3,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 4,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 5,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 6,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 7,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 8,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 9,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 10,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 11,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 12,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 13,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 14,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 15,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 16,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 17,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 18,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 19,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 20,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 21,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 22,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 23,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 24,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 25,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 26,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 27,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 28,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 29,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 30,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 31,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 32,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 33,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 34,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 35,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 36,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 37,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 38,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 39,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 40,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 41,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 42,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 43,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 44,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 45,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 46,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 47,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 48,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 49,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 50,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 51,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 52,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 53,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 54,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 55,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 56,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 57,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 58,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 59,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 60,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 61,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 62,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 63,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 64,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 65,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 66,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 67,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 68,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 69,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 70,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 71,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 72,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 73,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 74,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 75,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 76,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 77,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 78,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 79,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 80,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 81,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 82,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 83,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 84,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 85,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 86,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 87,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 88,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 89,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 90,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 91,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 92,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        }
+      ]
+    },
+    "full-hybrid-b8-l131072-c8": {
+      "declared_weight_bytes": 1510940649464.0,
+      "physical_weight_bytes": 1510940649464.0,
+      "physical_weights_by_memory": {
+        "n0-hbm3e-1": 185285955852.0,
+        "n0-hbm3e-4": 185285955852.0,
+        "n0-hbm3e-5": 185285955852.0,
+        "n0-hbm3e-2": 185285955852.0,
+        "n0-hbm3e-7": 185285955852.0,
+        "n0-hbm3e-6": 185285955852.0,
+        "n0-hbm3e-3": 185285955852.0,
+        "n0-hbm3e-0": 213938958500.0
+      },
+      "kernel_weight_bytes_with_references": 1510940649464.0,
+      "layer_types": {
+        "KDA": 69,
+        "MLA": 24
+      },
+      "kernel_count": 179617,
+      "flops": 6943139168144.0,
+      "layer_records": [
+        {
+          "layer": 0,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 1,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 2,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 3,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 4,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 5,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 6,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 7,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 8,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 9,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 10,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 11,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 12,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 13,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 14,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 15,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 16,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 17,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 18,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 19,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 20,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 21,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 22,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 23,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 24,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 25,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 26,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 27,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 28,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 29,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 30,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 31,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 32,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 33,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 34,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 35,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 36,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 37,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 38,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 39,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 40,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 41,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 42,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 43,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 44,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 45,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 46,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 47,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 48,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 49,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 50,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 51,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 52,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 53,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 54,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 55,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 56,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 57,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 58,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 59,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 60,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 61,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 62,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 63,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 64,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 65,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 66,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 67,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 68,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 69,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 70,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 71,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 72,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 73,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 74,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 75,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 76,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 77,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 78,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 79,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 80,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 81,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 82,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 83,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 84,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 85,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 86,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 87,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 88,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 89,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 90,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 91,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 92,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        }
+      ]
+    },
+    "full-dpa-b8-l131072-c1": {
+      "declared_weight_bytes": 1510940649464.0,
+      "physical_weight_bytes": 1962332733376.0,
+      "physical_weights_by_memory": {
+        "n0-hbm3e-5": 245291591672.0,
+        "n0-hbm3e-2": 245291591672.0,
+        "n0-hbm3e-1": 245291591672.0,
+        "n0-hbm3e-6": 245291591672.0,
+        "n0-hbm3e-4": 245291591672.0,
+        "n0-hbm3e-0": 245291591672.0,
+        "n0-hbm3e-3": 245291591672.0,
+        "n0-hbm3e-7": 245291591672.0
+      },
+      "kernel_weight_bytes_with_references": 1962332733376.0,
+      "layer_types": {
+        "KDA": 69,
+        "MLA": 24
+      },
+      "kernel_count": 356493,
+      "flops": 6930879584144.0,
+      "layer_records": []
+    },
+    "repeat-hybrid-b8-l131072-c8": {
+      "declared_weight_bytes": 1510940649464.0,
+      "physical_weight_bytes": 1510940649464.0,
+      "physical_weights_by_memory": {
+        "n0-hbm3e-4": 185285955852.0,
+        "n0-hbm3e-0": 213938958500.0,
+        "n0-hbm3e-6": 185285955852.0,
+        "n0-hbm3e-3": 185285955852.0,
+        "n0-hbm3e-5": 185285955852.0,
+        "n0-hbm3e-7": 185285955852.0,
+        "n0-hbm3e-2": 185285955852.0,
+        "n0-hbm3e-1": 185285955852.0
+      },
+      "kernel_weight_bytes_with_references": 1510940649464.0,
+      "layer_types": {
+        "KDA": 69,
+        "MLA": 24
+      },
+      "kernel_count": 179617,
+      "flops": 6943139168144.0,
+      "layer_records": [
+        {
+          "layer": 0,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 1,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 2,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 3,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 4,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 5,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 6,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 7,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 8,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 9,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 10,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 11,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 12,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 13,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 14,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 15,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 16,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 17,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 18,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 19,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 20,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 21,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 22,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 23,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 24,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 25,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 26,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 27,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 28,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 29,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 30,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 31,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 32,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 33,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 34,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 35,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 36,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 37,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 38,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 39,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 40,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 41,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 42,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 43,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 44,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 45,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 46,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 47,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 48,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 49,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 50,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 51,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 52,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 53,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 54,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 55,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 56,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 57,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 58,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 59,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 60,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 61,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 62,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 63,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 64,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 65,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 66,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 67,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 68,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 69,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 70,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 71,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 72,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 73,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 74,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 75,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 76,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 77,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 78,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 79,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 80,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 81,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 82,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 83,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 84,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 85,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 86,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 87,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 88,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 89,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 90,
+          "type": "KDA",
+          "replaced_weight_bytes": 444738328.0,
+          "integrated_weight_bytes": 444738328.0
+        },
+        {
+          "layer": 91,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        },
+        {
+          "layer": 92,
+          "type": "MLA",
+          "replaced_weight_bytes": 217068480.0,
+          "integrated_weight_bytes": 217068480.0
+        }
+      ]
+    }
+  },
+  "checks": {
+    "full-hybrid-b1-l8192-c1": {
+      "trace_labels": {
+        "state_preload": 552,
+        "kv_preload": 192,
+        "fan": 2277,
+        "Spawn": 594,
+        "ReadInput": 1,
+        "Embedding": 1,
+        "Concat": 8,
+        "RMSNorm": 303,
+        "input_dependency": 69,
+        "f_a": 69,
+        "broadcast": 1104,
+        "f_b": 552,
+        "q": 552,
+        "k": 552,
+        "v": 552,
+        "beta": 552,
+        "gate": 552,
+        "recurrent": 552,
+        "state_store": 552,
+        "norm_gather": 552,
+        "global_norm": 69,
+        "norm_scatter": 552,
+        "sigmoid_mul": 552,
+        "wo": 552,
+        "wo_reduce": 552,
+        "AttnRes": 186,
+        "StridedGemm": 82525,
+        "Gemm": 83426,
+        "ElementwiseOp": 462,
+        "TokenDispatch": 92,
+        "TokenCombine": 92,
+        "Broadcast": 384,
+        "PartialRMSNorm": 24,
+        "mla_query_view_copy": 192,
+        "q_absorb": 192,
+        "local_attention": 192,
+        "latent_cast": 192,
+        "value_project": 192,
+        "mla_output_view_copy": 192,
+        "BatchedOutputReduce": 192,
+        "Sampling": 1,
+        "state_lifetime": 552,
+        "resident_boundary": 192,
+        "Nop": 24,
+        "full_state_ready": 1
+      },
+      "traced_layer_count": 93,
+      "state_write_before_completion": true,
+      "all_default_stream": true,
+      "source_hashes_match": true
+    },
+    "full-hybrid-b1-l8192-c8": {
+      "trace_labels": {
+        "state_preload": 552,
+        "kv_preload": 192,
+        "fan": 2277,
+        "Spawn": 786,
+        "ReadInput": 1,
+        "Embedding": 1,
+        "Concat": 8,
+        "RMSNorm": 303,
+        "input_dependency": 69,
+        "f_a": 69,
+        "broadcast": 1104,
+        "f_b": 552,
+        "q": 552,
+        "k": 552,
+        "v": 552,
+        "beta": 552,
+        "gate": 552,
+        "recurrent": 552,
+        "state_store": 552,
+        "norm_gather": 552,
+        "global_norm": 69,
+        "norm_scatter": 552,
+        "sigmoid_mul": 552,
+        "wo": 552,
+        "wo_reduce": 552,
+        "AttnRes": 186,
+        "StridedGemm": 82525,
+        "Gemm": 83426,
+        "ElementwiseOp": 462,
+        "TokenDispatch": 92,
+        "TokenCombine": 92,
+        "Broadcast": 384,
+        "PartialRMSNorm": 24,
+        "mla_query_view_copy": 192,
+        "q_absorb": 192,
+        "AllGather": 192,
+        "local_attention": 192,
+        "pack": 192,
+        "AllToAll": 192,
+        "merge_stats": 192,
+        "merge_sum": 192,
+        "latent_cast": 192,
+        "value_project": 192,
+        "mla_output_view_copy": 192,
+        "BatchedOutputReduce": 192,
+        "Sampling": 1,
+        "state_lifetime": 552,
+        "resident_boundary": 192,
+        "Nop": 24,
+        "full_state_ready": 1
+      },
+      "traced_layer_count": 93,
+      "state_write_before_completion": true,
+      "all_default_stream": true,
+      "source_hashes_match": true
+    },
+    "full-hybrid-b1-l131072-c1": {
+      "trace_labels": {
+        "state_preload": 552,
+        "kv_preload": 192,
+        "fan": 2277,
+        "Spawn": 594,
+        "ReadInput": 1,
+        "Embedding": 1,
+        "Concat": 8,
+        "RMSNorm": 303,
+        "input_dependency": 69,
+        "f_a": 69,
+        "broadcast": 1104,
+        "f_b": 552,
+        "q": 552,
+        "k": 552,
+        "v": 552,
+        "beta": 552,
+        "gate": 552,
+        "recurrent": 552,
+        "state_store": 552,
+        "norm_gather": 552,
+        "global_norm": 69,
+        "norm_scatter": 552,
+        "sigmoid_mul": 552,
+        "wo": 552,
+        "wo_reduce": 552,
+        "AttnRes": 186,
+        "StridedGemm": 82525,
+        "Gemm": 83426,
+        "ElementwiseOp": 462,
+        "TokenDispatch": 92,
+        "TokenCombine": 92,
+        "Broadcast": 384,
+        "PartialRMSNorm": 24,
+        "mla_query_view_copy": 192,
+        "q_absorb": 192,
+        "local_attention": 192,
+        "latent_cast": 192,
+        "value_project": 192,
+        "mla_output_view_copy": 192,
+        "BatchedOutputReduce": 192,
+        "Sampling": 1,
+        "state_lifetime": 552,
+        "resident_boundary": 192,
+        "Nop": 24,
+        "full_state_ready": 1
+      },
+      "traced_layer_count": 93,
+      "state_write_before_completion": true,
+      "all_default_stream": true,
+      "source_hashes_match": true
+    },
+    "full-hybrid-b1-l131072-c8": {
+      "trace_labels": {
+        "state_preload": 552,
+        "kv_preload": 192,
+        "fan": 2277,
+        "Spawn": 786,
+        "ReadInput": 1,
+        "Embedding": 1,
+        "Concat": 8,
+        "RMSNorm": 303,
+        "input_dependency": 69,
+        "f_a": 69,
+        "broadcast": 1104,
+        "f_b": 552,
+        "q": 552,
+        "k": 552,
+        "v": 552,
+        "beta": 552,
+        "gate": 552,
+        "recurrent": 552,
+        "state_store": 552,
+        "norm_gather": 552,
+        "global_norm": 69,
+        "norm_scatter": 552,
+        "sigmoid_mul": 552,
+        "wo": 552,
+        "wo_reduce": 552,
+        "AttnRes": 186,
+        "StridedGemm": 82525,
+        "Gemm": 83426,
+        "ElementwiseOp": 462,
+        "TokenDispatch": 92,
+        "TokenCombine": 92,
+        "Broadcast": 384,
+        "PartialRMSNorm": 24,
+        "mla_query_view_copy": 192,
+        "q_absorb": 192,
+        "AllGather": 192,
+        "local_attention": 192,
+        "pack": 192,
+        "AllToAll": 192,
+        "merge_stats": 192,
+        "merge_sum": 192,
+        "latent_cast": 192,
+        "value_project": 192,
+        "mla_output_view_copy": 192,
+        "BatchedOutputReduce": 192,
+        "Sampling": 1,
+        "state_lifetime": 552,
+        "resident_boundary": 192,
+        "Nop": 24,
+        "full_state_ready": 1
+      },
+      "traced_layer_count": 93,
+      "state_write_before_completion": true,
+      "all_default_stream": true,
+      "source_hashes_match": true
+    },
+    "full-hybrid-b8-l131072-c1": {
+      "trace_labels": {
+        "state_preload": 552,
+        "kv_preload": 192,
+        "fan": 2277,
+        "Spawn": 594,
+        "ReadInput": 1,
+        "Embedding": 1,
+        "Concat": 8,
+        "RMSNorm": 303,
+        "input_dependency": 69,
+        "f_a": 69,
+        "broadcast": 1104,
+        "f_b": 552,
+        "q": 552,
+        "k": 552,
+        "v": 552,
+        "beta": 552,
+        "gate": 552,
+        "recurrent": 552,
+        "state_store": 552,
+        "norm_gather": 552,
+        "global_norm": 69,
+        "norm_scatter": 552,
+        "sigmoid_mul": 552,
+        "wo": 552,
+        "wo_reduce": 552,
+        "AttnRes": 186,
+        "StridedGemm": 82525,
+        "Gemm": 83426,
+        "ElementwiseOp": 462,
+        "TokenDispatch": 92,
+        "TokenCombine": 92,
+        "Broadcast": 384,
+        "PartialRMSNorm": 24,
+        "mla_query_view_copy": 192,
+        "q_absorb": 192,
+        "local_attention": 192,
+        "latent_cast": 192,
+        "value_project": 192,
+        "mla_output_view_copy": 192,
+        "BatchedOutputReduce": 192,
+        "Sampling": 1,
+        "state_lifetime": 552,
+        "resident_boundary": 192,
+        "Nop": 24,
+        "full_state_ready": 1
+      },
+      "traced_layer_count": 93,
+      "state_write_before_completion": true,
+      "all_default_stream": true,
+      "source_hashes_match": true
+    },
+    "full-hybrid-b8-l131072-c8": {
+      "trace_labels": {
+        "state_preload": 552,
+        "kv_preload": 192,
+        "fan": 2277,
+        "Spawn": 786,
+        "ReadInput": 1,
+        "Embedding": 1,
+        "Concat": 8,
+        "RMSNorm": 303,
+        "input_dependency": 69,
+        "f_a": 69,
+        "broadcast": 1104,
+        "f_b": 552,
+        "q": 552,
+        "k": 552,
+        "v": 552,
+        "beta": 552,
+        "gate": 552,
+        "recurrent": 552,
+        "state_store": 552,
+        "norm_gather": 552,
+        "global_norm": 69,
+        "norm_scatter": 552,
+        "sigmoid_mul": 552,
+        "wo": 552,
+        "wo_reduce": 552,
+        "AttnRes": 186,
+        "StridedGemm": 82525,
+        "Gemm": 83426,
+        "ElementwiseOp": 462,
+        "TokenDispatch": 92,
+        "TokenCombine": 92,
+        "Broadcast": 384,
+        "PartialRMSNorm": 24,
+        "mla_query_view_copy": 192,
+        "q_absorb": 192,
+        "AllGather": 192,
+        "local_attention": 192,
+        "pack": 192,
+        "AllToAll": 192,
+        "merge_stats": 192,
+        "merge_sum": 192,
+        "latent_cast": 192,
+        "value_project": 192,
+        "mla_output_view_copy": 192,
+        "BatchedOutputReduce": 192,
+        "Sampling": 1,
+        "state_lifetime": 552,
+        "resident_boundary": 192,
+        "Nop": 24,
+        "full_state_ready": 1
+      },
+      "traced_layer_count": 93,
+      "state_write_before_completion": true,
+      "all_default_stream": true,
+      "source_hashes_match": true
+    },
+    "full-dpa-b8-l131072-c1": {
+      "trace_labels": {
+        "Scatter": 83088,
+        "ReadInput": 1297,
+        "Spawn": 5616,
+        "Embedding": 8,
+        "RMSNorm": 2976,
+        "Concat": 64,
+        "Gemm": 90768,
+        "KimiK3DeltaAttn": 552,
+        "KimiK3DeltaAttnStateStore": 552,
+        "ElementwiseOp": 2904,
+        "AttnRes": 1488,
+        "StridedGemm": 83176,
+        "TokenDispatch": 736,
+        "Gather": 82440,
+        "TokenCombine": 736,
+        "PartialRMSNorm": 192,
+        "Nop": 200,
+        "KimiK3MlaAttn": 192,
+        "Sampling": 8
+      },
+      "traced_layer_count": 0,
+      "state_write_before_completion": true,
+      "all_default_stream": true,
+      "source_hashes_match": true
+    },
+    "repeat-hybrid-b8-l131072-c8": {
+      "trace_labels": {
+        "state_preload": 552,
+        "kv_preload": 192,
+        "fan": 2277,
+        "Spawn": 786,
+        "ReadInput": 1,
+        "Embedding": 1,
+        "Concat": 8,
+        "RMSNorm": 303,
+        "input_dependency": 69,
+        "f_a": 69,
+        "broadcast": 1104,
+        "f_b": 552,
+        "q": 552,
+        "k": 552,
+        "v": 552,
+        "beta": 552,
+        "gate": 552,
+        "recurrent": 552,
+        "state_store": 552,
+        "norm_gather": 552,
+        "global_norm": 69,
+        "norm_scatter": 552,
+        "sigmoid_mul": 552,
+        "wo": 552,
+        "wo_reduce": 552,
+        "AttnRes": 186,
+        "StridedGemm": 82525,
+        "Gemm": 83426,
+        "ElementwiseOp": 462,
+        "TokenDispatch": 92,
+        "TokenCombine": 92,
+        "Broadcast": 384,
+        "PartialRMSNorm": 24,
+        "mla_query_view_copy": 192,
+        "q_absorb": 192,
+        "AllGather": 192,
+        "local_attention": 192,
+        "pack": 192,
+        "AllToAll": 192,
+        "merge_stats": 192,
+        "merge_sum": 192,
+        "latent_cast": 192,
+        "value_project": 192,
+        "mla_output_view_copy": 192,
+        "BatchedOutputReduce": 192,
+        "Sampling": 1,
+        "state_lifetime": 552,
+        "resident_boundary": 192,
+        "Nop": 24,
+        "full_state_ready": 1
+      },
+      "traced_layer_count": 93,
+      "state_write_before_completion": true,
+      "all_default_stream": true,
+      "source_hashes_match": true
+    }
+  },
+  "paired_dcp_comparisons": [
+    {
+      "batch": 1,
+      "context": 8192,
+      "baseline": "TP8/DCP1",
+      "candidate": "TP8/DCP8",
+      "latency_reduction_fraction": -0.009171746015388615,
+      "same_batch_throughput_gain_fraction": -0.009088389614158587
+    },
+    {
+      "batch": 1,
+      "context": 131072,
+      "baseline": "TP8/DCP1",
+      "candidate": "TP8/DCP8",
+      "latency_reduction_fraction": 0.02671248058742859,
+      "same_batch_throughput_gain_fraction": 0.027445621211243942
+    },
+    {
+      "batch": 8,
+      "context": 131072,
+      "baseline": "TP8/DCP1",
+      "candidate": "TP8/DCP8",
+      "latency_reduction_fraction": 0.14620052373480075,
+      "same_batch_throughput_gain_fraction": 0.17123519959783762
+    }
+  ],
+  "same_batch_dpa_comparisons": [
+    {
+      "candidate": "full-hybrid-b8-l131072-c1",
+      "baseline": "full-dpa-b8-l131072-c1",
+      "latency_reduction_fraction": 0.14373877925343925,
+      "same_batch_throughput_gain_fraction": 0.16786790732869528
+    },
+    {
+      "candidate": "full-hybrid-b8-l131072-c8",
+      "baseline": "full-dpa-b8-l131072-c1",
+      "latency_reduction_fraction": 0.26892461818038627,
+      "same_batch_throughput_gain_fraction": 0.3678480015440335
+    }
+  ],
+  "repeatability": [
+    {
+      "repeat": "repeat-hybrid-b8-l131072-c8",
+      "original": "full-hybrid-b8-l131072-c8",
+      "absolute_latency_difference_us": 0.0,
+      "relative_difference": 0.0
+    }
+  ]
+}
