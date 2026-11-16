@@ -1,0 +1,57 @@
+[
+  {
+    "file": "bundled/decode8k_20strategies/generate_plots.py",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_decode8k_20strategies_20261106/generate_plots.py",
+    "sha256": "e24fcfcd63b8212fcef40a494735ee41a26a4a3735113791e02606371fdeacb2"
+  },
+  {
+    "file": "bundled/decode8k_20strategies/adjust_axes.py",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_decode8k_20strategies_20261106/adjust_axes.py",
+    "sha256": "bb32918ed66d9d507e1f182724d119ec4b527a1e462668bf62d68b927a47defe"
+  },
+  {
+    "file": "bundled/decode8k_20strategies/grouped_before_after/generate.py",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_decode8k_20strategies_20261106/grouped_before_after/generate.py",
+    "sha256": "9ec5726c6bb7e431474aaa2fee45a23cbf1472514590709c086d7c842367a275"
+  },
+  {
+    "file": "bundled/decode8k_20strategies/raw_results.jsonl",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_decode8k_20strategies_20261106/raw_results.jsonl",
+    "sha256": "74ab2d1cfa6a7d0643be237bb13ff8f847b349d7941ee1760195d63bc705f90e"
+  },
+  {
+    "file": "bundled/decode8k_20strategies/raw_provenance.json",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_decode8k_20strategies_20261106/raw_provenance.json",
+    "sha256": "97634578219b48a2e0c1c0b616e2cab1fad04eb2117840dcd69e272c1cfe3612"
+  },
+  {
+    "file": "bundled/decode8k_20strategies/manifest.json",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_decode8k_20strategies_20261106/manifest.json",
+    "sha256": "9b8d3654c5de113003cb9faff4b3f5de504e4c4d612c8b6aeb7bbe01606a282d"
+  },
+  {
+    "file": "bundled/tp8_dcp_three_curves/generate_curves.py",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_tp8_dcp_three_curves_20261106/generate_curves.py",
+    "sha256": "e5f592b94c9b6c63c9d255c05510c89ac65cb01a200c304f6ca75c48b899ef4a"
+  },
+  {
+    "file": "bundled/tp8_dcp_three_curves/selected_raw_results.jsonl",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_tp8_dcp_three_curves_20261106/selected_raw_results.jsonl",
+    "sha256": "63ecda6fdcc47541b0abd5686c35052a25e1620dad3aba38a622dc7e8b641b34"
+  },
+  {
+    "file": "bundled/tp8_dcp_three_curves/raw_provenance.json",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_tp8_dcp_three_curves_20261106/raw_provenance.json",
+    "sha256": "a9a9a1c455e217f6074e28a2728a19408a8e5db6f65e16e3ee688b4b3cd3f0d2"
+  },
+  {
+    "file": "bundled/tp8_dcp_three_curves/capture_manifest.json",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_tp8_dcp_three_curves_20261106/capture_manifest.json",
+    "sha256": "31f4decc30ae2589eb2470f522b84bece1b58f5abb672e01415ecda9e561bf78"
+  },
+  {
+    "file": "bundled/tp8_dcp_three_curves/P39_evaluation_manifest.json",
+    "source": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/results/results/kimi_k3_tp8_dcp_three_curves_20261106/P39_evaluation_manifest.json",
+    "sha256": "73c260f50907a75f30234eb0aeea9dd94551a9cbd8c2f1b604790033ca86d34d"
+  }
+]

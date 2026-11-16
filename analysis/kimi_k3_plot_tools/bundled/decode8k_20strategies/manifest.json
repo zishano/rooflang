@@ -1,0 +1,256 @@
+{
+  "initial": "59268c4ba7ebe26128b3bcd5f3027e11b91aeb9a702f17cc7cc4102b2aae206f",
+  "optimized": "9d4fee00fe8d236979a088dd99d205c8dccbf3f4d6848bffae67db964040ac1f",
+  "source_report": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/agents/kimi_k3_search/runs/run-20261103T120710Z-Ppf66L/performance_report_20261106_full",
+  "workload": "decode-8k",
+  "strategies": [
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 8,
+      "tp": 1,
+      "dcp": 1,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP8_ATP1_DCP1"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 4,
+      "tp": 2,
+      "dcp": 1,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP4_ATP2_DCP1"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 4,
+      "tp": 2,
+      "dcp": 2,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP4_ATP2_DCP2"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 2,
+      "tp": 4,
+      "dcp": 1,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP2_ATP4_DCP1"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 2,
+      "tp": 4,
+      "dcp": 2,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP2_ATP4_DCP2"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 2,
+      "tp": 4,
+      "dcp": 4,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP2_ATP4_DCP4"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 1,
+      "tp": 8,
+      "dcp": 1,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP1_ATP8_DCP1"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 1,
+      "tp": 8,
+      "dcp": 2,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP1_ATP8_DCP2"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 1,
+      "tp": 8,
+      "dcp": 4,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP1_ATP8_DCP4"
+    },
+    {
+      "pp": 1,
+      "ep": 8,
+      "adp": 1,
+      "tp": 8,
+      "dcp": 8,
+      "partition": [
+        93
+      ],
+      "id": "PP1_EP8_ADP1_ATP8_DCP8"
+    },
+    {
+      "pp": 2,
+      "ep": 4,
+      "adp": 4,
+      "tp": 1,
+      "dcp": 1,
+      "partition": [
+        47,
+        46
+      ],
+      "id": "PP2_EP4_ADP4_ATP1_DCP1"
+    },
+    {
+      "pp": 2,
+      "ep": 4,
+      "adp": 2,
+      "tp": 2,
+      "dcp": 1,
+      "partition": [
+        47,
+        46
+      ],
+      "id": "PP2_EP4_ADP2_ATP2_DCP1"
+    },
+    {
+      "pp": 2,
+      "ep": 4,
+      "adp": 2,
+      "tp": 2,
+      "dcp": 2,
+      "partition": [
+        47,
+        46
+      ],
+      "id": "PP2_EP4_ADP2_ATP2_DCP2"
+    },
+    {
+      "pp": 2,
+      "ep": 4,
+      "adp": 1,
+      "tp": 4,
+      "dcp": 1,
+      "partition": [
+        47,
+        46
+      ],
+      "id": "PP2_EP4_ADP1_ATP4_DCP1"
+    },
+    {
+      "pp": 2,
+      "ep": 4,
+      "adp": 1,
+      "tp": 4,
+      "dcp": 2,
+      "partition": [
+        47,
+        46
+      ],
+      "id": "PP2_EP4_ADP1_ATP4_DCP2"
+    },
+    {
+      "pp": 2,
+      "ep": 4,
+      "adp": 1,
+      "tp": 4,
+      "dcp": 4,
+      "partition": [
+        47,
+        46
+      ],
+      "id": "PP2_EP4_ADP1_ATP4_DCP4"
+    },
+    {
+      "pp": 4,
+      "ep": 2,
+      "adp": 2,
+      "tp": 1,
+      "dcp": 1,
+      "partition": [
+        24,
+        23,
+        23,
+        23
+      ],
+      "id": "PP4_EP2_ADP2_ATP1_DCP1"
+    },
+    {
+      "pp": 4,
+      "ep": 2,
+      "adp": 1,
+      "tp": 2,
+      "dcp": 1,
+      "partition": [
+        24,
+        23,
+        23,
+        23
+      ],
+      "id": "PP4_EP2_ADP1_ATP2_DCP1"
+    },
+    {
+      "pp": 4,
+      "ep": 2,
+      "adp": 1,
+      "tp": 2,
+      "dcp": 2,
+      "partition": [
+        24,
+        23,
+        23,
+        23
+      ],
+      "id": "PP4_EP2_ADP1_ATP2_DCP2"
+    },
+    {
+      "pp": 8,
+      "ep": 1,
+      "adp": 1,
+      "tp": 1,
+      "dcp": 1,
+      "partition": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        11,
+        11,
+        11
+      ],
+      "id": "PP8_EP1_ADP1_ATP1_DCP1"
+    }
+  ],
+  "batch_policy": "powers of two from ADP to 1024; same test domain in both versions",
+  "new_simulations": 0,
+  "hashes": {
+    "raw_results.jsonl": "74ab2d1cfa6a7d0643be237bb13ff8f847b349d7941ee1760195d63bc705f90e",
+    "raw_provenance.json": "97634578219b48a2e0c1c0b616e2cab1fad04eb2117840dcd69e272c1cfe3612"
+  }
+}

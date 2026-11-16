@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-11-06T07:13:52.358169+00:00",
+  "initial": "59268c4ba7ebe26128b3bcd5f3027e11b91aeb9a702f17cc7cc4102b2aae206f",
+  "optimized": "9d4fee00fe8d236979a088dd99d205c8dccbf3f4d6848bffae67db964040ac1f",
+  "optimized_snapshot": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/agents/kimi_k3_search/runs/run-20261103T120710Z-Ppf66L/rooflang_20261106",
+  "snapshot_source_files_verified": 47,
+  "input_report": "/mnt/nvme1n1/data/lmk/PROJECT/TEST2/rooflang/agents/kimi_k3_search/runs/run-20261103T120710Z-Ppf66L/performance_report_20261106_full",
+  "records": 193,
+  "new_simulations": 0,
+  "note": "Reuse actual frozen P39 replay matching snapshot source hashes, not a fresh simulation.",
+  "sha256": {
+    "selected_raw_results.jsonl": "63ecda6fdcc47541b0abd5686c35052a25e1620dad3aba38a622dc7e8b641b34",
+    "raw_provenance.json": "a9a9a1c455e217f6074e28a2728a19408a8e5db6f65e16e3ee688b4b3cd3f0d2",
+    "P39_evaluation_manifest.json": "73c260f50907a75f30234eb0aeea9dd94551a9cbd8c2f1b604790033ca86d34d"
+  }
+}
