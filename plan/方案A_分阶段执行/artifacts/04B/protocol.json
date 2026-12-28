@@ -1,0 +1,23 @@
+{
+  "protocol_version": "04B-v1",
+  "evaluation_version": "hybrid-audit-v1",
+  "model": "kimi_k3",
+  "hardware": "gb300",
+  "n_gpus": 8,
+  "stage": "decode",
+  "default_dcp": 1,
+  "candidate_constraints": ["PP in [1,2,4,8]", "EP*PP=8", "ADP*ATP=EP", "ATP%DCP=0", "batch>0", "batch%ADP=0", "context equals declared model context", "balanced PP partition"],
+  "primary_frontiers": [
+    ["tokens_per_s_user", "tokens_per_s_gpu"],
+    ["tokens_per_s_user_state_ready", "tokens_per_s_gpu_state_ready"]
+  ],
+  "diagnostic_only": ["elapsed", "overlapped"],
+  "search_actions": ["select reviewed configuration"],
+  "source_modifications_during_search": false,
+  "cache_key": ["source_fingerprint", "evaluation_version", "case_id"],
+  "acceptance": "Only status=ok with matching fingerprint and contract PASS is a hybrid candidate. OOM/error are not gains. Legacy comparison needs identical source/evaluator and explicit completion boundary.",
+  "slo": null,
+  "real_gpu_validated": false,
+  "numerical_execution": false,
+  "agent_search_executed": false
+}

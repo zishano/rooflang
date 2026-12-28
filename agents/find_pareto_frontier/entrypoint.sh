@@ -81,6 +81,22 @@ case "$agent" in
             )
         fi
 
+        if [[ "${ROOFLANG_RESUME:-0}" == 1 ]]; then
+            exec "${command[@]}" - < <(
+                cat "$task_file"
+                cat <<'EOF'
+
+Continuation instructions: This is an existing retained run interrupted by an
+agent usage limit. Continue from the source and artifacts already mounted at
+/workspace/rooflang and /workspace/artifacts. Read the existing hypothesis
+ledger, raw results, supervisor logs, and prior trace before deciding what is
+unfinished. Do not restart completed experiments or create another run directory.
+Append to existing logs and update existing reports. Reuse existing artifact
+paths wherever possible. The previous Codex conversation was ephemeral, so
+reconstruct context from the retained files.
+EOF
+            )
+        fi
         exec "${command[@]}" - < "$task_file"
         ;;
     claude)

@@ -3,5 +3,6 @@
 
 networkx>=3.0
 matplotlib>=3.7
+numpy
 pytest>=7.0
 pytest-cov>=7.1

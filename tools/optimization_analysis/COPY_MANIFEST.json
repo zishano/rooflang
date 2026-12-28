@@ -1,0 +1,57 @@
+[
+  {
+    "source": "analysis/h38_decode8k_b1_b8_b16/collect.py",
+    "copy": "tools/optimization_analysis/reference_h38/collect.py",
+    "sha256": "7ec88ca84d6b1f1385e5a4cdee41263e486f1345e878a0689ecce06a6657d638"
+  },
+  {
+    "source": "analysis/h38_decode8k_b1_b8_b16/build_report.py",
+    "copy": "tools/optimization_analysis/reference_h38/build_report.py",
+    "sha256": "b66fe78dd79fb9ca1a93c125fbbacb76053a26f73abe82f6360fd01503bc36de"
+  },
+  {
+    "source": "analysis/h38_decode8k_b1_b8_b16/quantitative_costs.py",
+    "copy": "tools/optimization_analysis/reference_h38/quantitative_costs.py",
+    "sha256": "6ec550ea5ddc0f57a16bca8cf1a05effb19633e2f94b3d31789310276adbe1a3"
+  },
+  {
+    "source": "analysis/h38_decode8k_b1_b8_b16/export_actual_graph.py",
+    "copy": "tools/optimization_analysis/reference_h38/export_actual_graph.py",
+    "sha256": "87637b15f8d28ecd688e080d527e4e410e1c57ac490bbbf3c0f16291e7a88ba3"
+  },
+  {
+    "source": "analysis/h38_decode8k_b1_b8_b16/build_actual_drawio.py",
+    "copy": "tools/optimization_analysis/reference_h38/build_actual_drawio.py",
+    "sha256": "1d6054f7f1fae63a38da829ee1272e90b2d4b4ab0ed8b701889f8415b3c4d862"
+  },
+  {
+    "source": "analysis/h38_decode8k_b1_b8_b16/build_compact_graph.py",
+    "copy": "tools/optimization_analysis/reference_h38/build_compact_graph.py",
+    "sha256": "efcaaac2892ec4e35f272537154a51e8b714e67021b526b25495d0904e9fd076"
+  },
+  {
+    "source": "analysis/h38_decode8k_b1_b8_b16/build_operator_views.py",
+    "copy": "tools/optimization_analysis/reference_h38/build_operator_views.py",
+    "sha256": "9ea040676e3806ce324f27b171332e99a88f4094636cc0ba273921eb72cb75a5"
+  },
+  {
+    "source": "analysis/plot_two_lane_timeline.py",
+    "copy": "tools/optimization_analysis/plot_two_lane_timeline.py",
+    "sha256": "155007564af0657aea1a47fb8b43b72649c510f0819e69f00abe5feed563e0e9"
+  },
+  {
+    "source": "analysis/kernel_timeline_detail.py",
+    "copy": "tools/optimization_analysis/kernel_timeline_detail.py",
+    "sha256": "4f1fe3ecf79dc468bab084c649da177a73deec116aeee4d6a2f3e38c3d0670de"
+  },
+  {
+    "source": "analysis/timing_metrics.py",
+    "copy": "tools/optimization_analysis/timing_metrics.py",
+    "sha256": "e78496c56a871a64bfbd813134381a81501b2316b82b5f6ffed77c096215a1b4"
+  },
+  {
+    "source": "analysis/communication_metric_plots.py",
+    "copy": "tools/optimization_analysis/communication_metric_plots.py",
+    "sha256": "f9bbcb1caf00912109e850ff897c8e8ba90586f96612145dd789f6de00b1e1c9"
+  }
+]

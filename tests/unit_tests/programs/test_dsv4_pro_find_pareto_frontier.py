@@ -59,8 +59,14 @@ def test_workloads_include_intermediate_context_lengths():
     assert finder.WORKLOADS == {
         "prefill-8k": ("prefill", 8192),
         "decode-8k": ("decode", 8192),
+        "prefill-16k": ("prefill", 16384),
+        "decode-16k": ("decode", 16384),
+        "prefill-32k": ("prefill", 32768),
+        "decode-32k": ("decode", 32768),
         "prefill-64k": ("prefill", 65536),
         "decode-64k": ("decode", 65536),
+        "prefill-128k": ("prefill", 131072),
+        "decode-128k": ("decode", 131072),
         "prefill-256k": ("prefill", 262144),
         "decode-256k": ("decode", 262144),
         "prefill-1m": ("prefill", 1048576),
@@ -105,7 +111,7 @@ def test_case_ids_include_the_full_search_configuration():
 def test_point_label_contains_only_ep_degree():
     point = {"batch_size": 16, "cp": 4, "dp": 2, "ep": 8, "pp": 2}
 
-    assert _point_label(point) == "EP=8"
+    assert _point_label(point) == "B16 CP4/DP2/EP8/PP2"
 
 
 def test_case_enumeration_applies_batch_multipliers_and_limit():
@@ -660,6 +666,33 @@ def test_combined_plot_frontiers_exclude_infeasible_projection():
 
     assert [point["_plot_timing"] for point in frontier] == [
         "original", "overlapped"]
+
+
+def test_cp_plot_frontiers_keep_each_cp_curve_across_batches():
+    records = []
+    for cp, batch, user, gpu in (
+        (1, 8, 10.0, 10.0), (1, 16, 8.0, 18.0),
+        (2, 8, 12.0, 12.0), (2, 16, 9.0, 20.0),
+    ):
+        records.append({
+            "case_id": f"cp{cp}-b{batch}", "status": "ok",
+            "workload": "decode-8k", "hardware": "gb300", "n_gpus": 8,
+            "cp": cp, "batch_size": batch,
+            "tokens_per_s_user": user, "tokens_per_s_gpu": gpu,
+            "tokens_per_s_user_elapsed": user,
+            "tokens_per_s_gpu_elapsed": gpu,
+            "tokens_per_s_user_overlapped": user,
+            "tokens_per_s_gpu_overlapped": gpu,
+            "memory_feasible_elapsed": True,
+            "memory_feasible_overlapped": True,
+        })
+
+    frontiers = finder._cp_plot_frontiers(records, [1, 2, 4, 8])
+
+    assert {cp: {point["batch_size"] for point in frontiers[
+        ("decode-8k", "gb300", 8, cp)]} for cp in (1, 2)} == {
+            1: {8, 16}, 2: {8, 16}}
+    assert not any(key[-1] in (4, 8) for key in frontiers)
 
 
 def test_read_jsonl_handles_missing_blank_valid_and_invalid(tmp_path):
@@ -1247,7 +1280,7 @@ def test_main_resumes_and_optionally_reruns_failures(tmp_path, monkeypatch):
     assert parallel_calls[-1] == (
         {cases[0].case_id, cases[1].case_id},
         {("prefill-8k", "h200", 8, 1, 8, 8, (61,)): 8},
-        True,
+        {'legacy'},
     )
     assert writes[-1] == (
         existing + [{"case_id": "new", "status": "ok"}], "dsv4_pro",
@@ -1256,5 +1289,5 @@ def test_main_resumes_and_optionally_reruns_failures(tmp_path, monkeypatch):
     assert finder.main([
         "--output-dir", str(tmp_path), "--rerun-failures", "--no-plot",
     ]) == 0
-    assert parallel_calls[-1] == ({cases[0].case_id}, {}, True)
+    assert parallel_calls[-1] == ({cases[0].case_id}, {}, {'legacy'})
     assert len(writes) == 1

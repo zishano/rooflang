@@ -1,0 +1,74 @@
+{
+  "version": "kimi-dcp-latent-v1-timing-only",
+  "acceptance_scope": "User excludes numerical precision validation; dtype remains a fixed compute and byte accounting parameter. Unknown numerical details are nonblocking; missing work or cost remains blocking.",
+  "scope": "single-layer mathematical reference and proposed cost contract; not measured",
+  "B": 1,
+  "H": 96,
+  "T": 8,
+  "K_latent": 512,
+  "rope": 64,
+  "value_out": 128,
+  "partial_dtype": "fp32",
+  "lse_dtype": "fp32",
+  "final_dtype": "bf16",
+  "weights": "unchanged fp8 + ue8m0 scales",
+  "C1": {
+    "heads": 12,
+    "kv_bytes_per_rank": "576*L",
+    "kv_copies": 8,
+    "partial_bytes": 24576,
+    "lse_bytes": 48,
+    "dcp_network_bytes": 0
+  },
+  "C8": {
+    "query_heads_before_exchange": 12,
+    "query_heads_after_exchange": 96,
+    "output_heads": 12,
+    "kv_bytes_per_rank": "576*ceil_owned(L,rank,8)",
+    "kv_copies": 1,
+    "partial_bytes": 196608,
+    "lse_bytes": 384,
+    "packed_bytes": 196992,
+    "remote_send_bytes_per_rank": 172368,
+    "remote_receive_bytes_per_rank": 172368,
+    "group_remote_send_bytes": 1378944,
+    "merge_input_shape": [
+      8,
+      1,
+      12,
+      512
+    ],
+    "merged_latent_bytes": 24576,
+    "final_output_bytes": 3072,
+    "conservative_live_extra_bytes_per_rank": 619008
+  },
+  "flops": {
+    "q_absorption_per_rank": 1572864,
+    "value_projection_per_rank": 1572864,
+    "scan_per_rank": "2*B*(H*C/T)*(L/C)*(576+512)",
+    "merge": "per (B,H/T): max over C; C exponentials; C-1 sum; C weights; 512*(C multiplications+C-1 additions); transcendental cost uncalibrated"
+  },
+  "weight_bytes": {
+    "kv_b_slice_per_rank": 1572864,
+    "kv_b_scale_per_rank": 96
+  },
+  "precision_limit": "fp32 partial transport is a newly specified internal accumulation boundary; must not claim production fp8 quality validated",
+  "lifecycle": {
+    "preload": "KV stripe residency before measured decode",
+    "per_step": "Q absorption once/head then explicit Q allgather; scan; packed partial A2A; FP32 LSE merge; value projection once/head; BF16 output",
+    "allocation": "C8 conservative extra = partial+lse + send + recv + merged_latent + final_output + 12*8*4 merge weights; excludes query,KV,weights and other layer activations",
+    "pack_hbm_bytes": "read P + write P; unpack/view must be explicit; avoid counting both view and copy"
+  },
+  "unknown": [
+    "actual fp8 accumulator and quantization boundary",
+    "exact softmax scale/RoPE implementation omitted by current scalar kernel",
+    "MNNVL backend calibration",
+    "cross-kernel precision rounding equivalence"
+  ],
+  "invalid": [
+    "A=2,T=8 uses16 GPUs",
+    "B=1,A=2 violates batch partition",
+    "T=8,C=3 invalid subgroup",
+    "C=16>T invalid"
+  ]
+}

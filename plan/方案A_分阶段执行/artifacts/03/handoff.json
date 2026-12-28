@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "scope": "阶段03：限定KDA单元性能仿真的布局、投影、全局norm、状态读写与两步依赖；非数值语义验证",
+  "source_hashes": {
+    "programs/models/kimi_k3/kda_tp.py": "9ddaf24c2fe2efd5c653e4f46d12cc03e277e9e40be72af4efa0e6eff549a772",
+    "programs/models/kimi_k3/dcp.py": "9e6057ae7d06f2e507d221d577213797026797a114f52d99c68ba5edcfa3d5a6",
+    "programs/models/kimi_k3/model.py": "ccbd2f2e23252ff60defc07e851e2767abffad7b522fb9a39a31b9ee43170b51",
+    "programs/models/kimi_k3/config.py": "723f63f417577844d1dad37fdd30bb336f9e5df1060af2ff84ced20e02a12a36",
+    "language/kernels/forward.py": "693044b3acf3c2bb7212cc11509ca7574f4a83c49c89766e5804eb777b5a51d2",
+    "language/kernels/comm.py": "ae76a30241a3d757c0180189d8ab0e5c333d094ef06f7731ad28144f07fbe306",
+    "language/utils.py": "b133f4325bd9136ca95f6828e6c53fc5afdf7f114b9ee00370aaf4132f734c94",
+    "programs/presets/gb300.py": "ac43f182f475d5b450f0d912cdb987663eef594c57ea333acfe89d24f3cec2db",
+    "runtime/simulator.py": "40d6dcfc3d06513c8372480dbdf3a3f37d42996b51029525385ff6dbcd704d13",
+    "programs/experiments/kimi_k3_kda_tp.py": "3e7646f456f4a9c36b9be0476358378d0c674761f35acbfb23846aaacc5a8fb3"
+  },
+  "modified_files": [
+    "programs/models/kimi_k3/kda_tp.py",
+    "programs/experiments/kimi_k3_kda_tp.py",
+    "tests/unit_tests/programs/test_kimi_k3_kda_tp.py",
+    "plan/方案A_分阶段执行/artifacts/03/layout.md",
+    "plan/方案A_分阶段执行/artifacts/03/state_reference_report.md",
+    "plan/方案A_分阶段执行/artifacts/03/cost_checks.json",
+    "plan/方案A_分阶段执行/artifacts/03/handoff.json",
+    "plan/方案A_分阶段执行/artifacts/03/small_graph_results.jsonl",
+    "plan/方案A_分阶段执行/artifacts/03/tests.log"
+  ],
+  "commands": [
+    "env PYTHONPATH=.. .venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3_kda_tp.py tests/unit_tests/programs/test_kimi_k3_dcp.py -q -p no:cacheprovider",
+    "env PYTHONPATH=.. .venv/bin/python -m pytest tests/unit_tests/programs/test_kimi_k3.py -k 'config_matches or text_graph_layer_types' -q -p no:cacheprovider",
+    "env PYTHONPATH=.. timeout 120 .venv/bin/python -m rooflang.programs.experiments.kimi_k3_kda_tp --tp 1 --steps 2",
+    "env PYTHONPATH=.. timeout 120 .venv/bin/python -m rooflang.programs.experiments.kimi_k3_kda_tp --tp 8 --steps 2"
+  ],
+  "checks": {
+    "tests_passed": 37,
+    "stage02_hash_compatible": true,
+    "trace_checks": [
+      {
+        "tp": 1,
+        "state_writes_per_step": [
+          1,
+          1
+        ],
+        "all_writes_before_ready": true,
+        "second_step_waits": true,
+        "projection_after_start": true,
+        "global_norm_per_step": [
+          1,
+          1
+        ]
+      },
+      {
+        "tp": 8,
+        "state_writes_per_step": [
+          8,
+          8
+        ],
+        "all_writes_before_ready": true,
+        "second_step_waits": true,
+        "projection_after_start": true,
+        "global_norm_per_step": [
+          1,
+          1
+        ]
+      }
+    ],
+    "graph_placement": "PASS for TP1/8 and two steps",
+    "index_reconstruction": "12 tensor layouts",
+    "scale_partition": "aligned original 128x128 blocks; no requantization"
+  },
+  "known_limits": [
+    "仅B1、TP1/8、1或2个token的KDA单元；normalized hidden到wo输出，不含输入norm、AttnRes、残差、MLA、MoE、输出头。",
+    "连续token使用独立外部hidden输入；只验证状态跨步依赖，不是整模型自回归生成。",
+    "无数值KDA引擎；state_store继承仓库融合成本约定，未验证真实递推、卷积槽位数值轮转或checkpoint精度。",
+    "HBM峰值含preload物化与显式旧/新状态双缓冲；无跨步权重重复驻留。",
+    "runtime现有多卡CommKernel按网络流量计费，不单独计DMA端点HBM读写；逻辑端点字节另列账本。网络数值为既有模型预测，不是NCCL实测。",
+    "Reduce采用专用子类计完整50176次加法，但时间仍沿用collective瓶颈近似；trace会在8个参与设备重复展示同一collective，不能将它们相加作全局FLOPs。",
+    "无真实kernel launch/占用率、FP8缩放计算额外校准；沿用forward.py的融合KDA与激活FLOPs。",
+    "仅KDA单元相对TP1对照；没有完整模型TP8或最佳DPA的端到端比较，不能宣称方案A性能目标达成。"
+  ],
+  "blocked_items": [],
+  "next_stage_allowed": true,
+  "next_stage": "04_全模型集成_AGENT.md；需用户单独启动。进入集成不意味着数值语义或真实kernel已验证。",
+  "budget_used": {
+    "small_graph_simulations": 2,
+    "simulation_limit": 12,
+    "per_run_timeout_seconds": 120,
+    "full_model_simulations": 0,
+    "optimization_agents": 0,
+    "sandbox_launch_failures_before_python": 2
+  },
+  "precision_validation": "out_of_scope_per_user",
+  "end_to_end_speedup_validated": false
+}

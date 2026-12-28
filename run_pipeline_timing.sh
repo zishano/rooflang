@@ -22,9 +22,6 @@ export PYTHONPATH="$(dirname -- "$script_dir")${PYTHONPATH:+:$PYTHONPATH}"
 export MPLCONFIGDIR="$script_dir/.cache/matplotlib"
 export MPLBACKEND=Agg
 python_bin="${ROOFLANG_PYTHON:-$script_dir/.venv/bin/python}"
-if [[ ! -x "$python_bin" && -z "${ROOFLANG_PYTHON:-}" ]]; then
-  python_bin="/mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python"
-fi
 if [[ ! -x "$python_bin" ]]; then
   printf 'Python 不可执行：%s；请设置 ROOFLANG_PYTHON。\n' "$python_bin" >&2
   exit 1

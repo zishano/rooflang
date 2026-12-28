@@ -6,9 +6,6 @@ export MPLCONFIGDIR="$ROOFLANG_DIR/.cache/matplotlib"
 export MPLBACKEND="${MPLBACKEND:-Agg}"
 cd -- "$ROOFLANG_DIR"
 python_bin="${ROOFLANG_PYTHON:-$ROOFLANG_DIR/.venv/bin/python}"
-if [[ ! -x "$python_bin" && -z "${ROOFLANG_PYTHON:-}" ]]; then
-  python_bin="/mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python"
-fi
 exec "$python_bin" -m rooflang.programs.experiments.main "$@"
 
 # ./run.sh \

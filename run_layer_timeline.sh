@@ -27,9 +27,6 @@ export MPLCONFIGDIR="$script_dir/.cache/matplotlib"
 export MPLBACKEND=Agg
 
 python_bin="${ROOFLANG_PYTHON:-$script_dir/.venv/bin/python}"
-if [[ ! -x "$python_bin" && -z "${ROOFLANG_PYTHON:-}" ]]; then
-  python_bin="/mnt/nvme1n1/data/lmk/PROJECT/rooflang/.venv/bin/python"
-fi
 if [[ ! -x "$python_bin" ]]; then
   printf 'Python 不可执行：%s\n请通过 ROOFLANG_PYTHON 指定 Python 解释器的完整路径。\n' "$python_bin" >&2
   exit 1

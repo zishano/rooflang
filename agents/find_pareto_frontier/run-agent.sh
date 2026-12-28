@@ -16,6 +16,7 @@ results_path=${ROOFLANG_RESULTS:-}
 image=${ROOFLANG_AGENT_IMAGE:-rooflang-pareto-agent:latest}
 env_file=${ROOFLANG_AGENT_ENV_FILE:-}
 runs_root=${ROOFLANG_RUNS_ROOT:-$script_dir/runs}
+resume_dir=${ROOFLANG_RESUME_DIR:-}
 build_image=false
 
 usage() {
@@ -33,6 +34,7 @@ Required:
 Options:
   --rooflang PATH       Input Rooflang root (default: two levels above script).
   --runs-root PATH      Parent for isolated retained runs (default: ./runs).
+  --resume-dir PATH     Continue an existing retained run in place.
   --agent-model NAME    Optional model override passed to the coding-agent CLI.
   --image NAME          Docker image tag (default: rooflang-pareto-agent:latest).
   --env-file PATH       Explicit Docker env file for credentials/provider config.
@@ -71,6 +73,11 @@ while (($#)); do
         --runs-root)
             (($# >= 2)) || die "--runs-root requires a value"
             runs_root=$2
+            shift 2
+            ;;
+        --resume-dir)
+            (($# >= 2)) || die "--resume-dir requires a value"
+            resume_dir=$2
             shift 2
             ;;
         --model)
@@ -202,28 +209,42 @@ fi
     && "$runs_root" != *','* ]] \
     || die "Docker bind-mount source paths may not contain commas"
 
-run_stamp=$(date -u +%Y%m%dT%H%M%SZ)
-run_dir=$(mktemp -d "$runs_root/run-${run_stamp}-XXXXXX")
+if [[ -n "$resume_dir" ]]; then
+    run_dir=$(realpath -e -- "$resume_dir")
+    [[ -d "$run_dir" ]] || die "resume directory does not exist: $run_dir"
+else
+    run_stamp=$(date -u +%Y%m%dT%H%M%SZ)
+    run_dir=$(mktemp -d "$runs_root/run-${run_stamp}-XXXXXX")
+fi
 run_rooflang=$run_dir/rooflang
 run_task_dir=$run_dir/task
 run_artifacts_dir=$run_dir/artifacts
 trace_log=$run_dir/agent.trace.log
 
-mkdir -p -- "$run_task_dir" "$run_artifacts_dir"
-rsync "${rsync_args[@]}" "$rooflang_dir/" "$run_rooflang/"
+if [[ -n "$resume_dir" ]]; then
+    [[ -f "$run_task_dir/AGENTS.md" && -d "$run_artifacts_dir" \
+        && -f "$run_rooflang/$target_rel" && -d "$run_rooflang/$experiments_rel" \
+        && -f "$trace_log" ]] \
+        || die "resume directory is missing retained run data: $run_dir"
+else
+    mkdir -p -- "$run_task_dir" "$run_artifacts_dir"
+    rsync "${rsync_args[@]}" "$rooflang_dir/" "$run_rooflang/"
+fi
 
 run_target_file=$run_rooflang/$target_rel
 run_experiments_dir=$run_rooflang/$experiments_rel
 [[ -f "$run_target_file" ]] || die "isolated copy is missing $target_rel"
 [[ -d "$run_experiments_dir" ]] || die "isolated copy is missing $experiments_rel"
-chmod u+rw -- "$run_target_file"
-chmod -R u+rwX -- "$run_experiments_dir"
+if [[ -z "$resume_dir" ]]; then
+    chmod u+rw -- "$run_target_file"
+    chmod -R u+rwX -- "$run_experiments_dir"
 
-sed \
-    -e "s/{{MODEL}}/$model/g" \
-    -e "s/{{PRESET}}/$preset/g" \
-    "$script_dir/AGENTS.md" > "$run_task_dir/AGENTS.md"
-chmod 0444 "$run_task_dir/AGENTS.md"
+    sed \
+        -e "s/{{MODEL}}/$model/g" \
+        -e "s/{{PRESET}}/$preset/g" \
+        "$script_dir/AGENTS.md" > "$run_task_dir/AGENTS.md"
+    chmod 0444 "$run_task_dir/AGENTS.md"
+fi
 
 docker_args=(
     run
@@ -241,6 +262,9 @@ docker_args=(
 if [[ -n "$env_file" ]]; then
     docker_args+=(--env-file "$env_file")
 fi
+if [[ -n "$resume_dir" ]]; then
+    docker_args+=(--mount "type=bind,source=$script_dir/entrypoint.sh,target=/usr/local/bin/rooflang-agent,readonly")
+fi
 
 # These values deliberately follow --env-file so session locations cannot be
 # redirected to host or shared state by provider configuration.
@@ -255,6 +279,7 @@ docker_args+=(
     --env "XDG_STATE_HOME=/home/agent/.local/state"
     --env "XDG_CACHE_HOME=/tmp/cache"
     --env "ROOFLANG_ARTIFACTS=/workspace/artifacts"
+    --env "ROOFLANG_RESUME=$([[ -n "$resume_dir" ]] && echo 1 || echo 0)"
     --mount "type=bind,source=$run_artifacts_dir,target=/workspace/artifacts"
     --mount "type=bind,source=$run_task_dir/AGENTS.md,target=/workspace/task/AGENTS.md,readonly"
     --mount "type=bind,source=$run_rooflang,target=/workspace/rooflang,readonly"
@@ -276,7 +301,7 @@ docker_args+=(
     echo "Docker image:      $image"
     echo "Run directory:     $run_dir"
     echo "Trace log:         $trace_log"
-} | tee "$trace_log"
+} | if [[ -n "$resume_dir" ]]; then tee -a "$trace_log"; else tee "$trace_log"; fi
 
 set +e
 docker "${docker_args[@]}" "$image" 2>&1 | tee -a "$trace_log"

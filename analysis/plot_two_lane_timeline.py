@@ -16,6 +16,7 @@ from communication_metric_plots import export_metric_plots
 parser = argparse.ArgumentParser(description='从事件数据目录绘制计算/HBM/通信时间线')
 parser.add_argument('--input-dir', type=Path, default=Path(__file__).resolve().parents[1] / 'results/layer_timing')
 parser.add_argument('--details', action='store_true', help='额外生成逐 kernel 明细图和分页 PDF')
+parser.add_argument('--dense-labels', action='store_true', help='密集算子图：通信标签分行，精简图例，增大画布')
 args = parser.parse_args()
 OUT = args.input_dir.resolve()
 summary = json.loads((OUT / 'summary.json').read_text())
@@ -69,7 +70,7 @@ def display_group(row):
         return 'Communication'
     return row['category'] if row['category'] in palette else 'Small / local ops'
 
-fig, ax = plt.subplots(figsize=(18, 8.5))
+fig, ax = plt.subplots(figsize=(22, 12) if args.dense_labels else (18, 8.5))
 fig.patch.set_facecolor('#ffffff')
 stage_name = config.get('stage', 'decode')
 full_run_us = summary.get('full_run_us', summary.get('full_decode_us', 0.0))
@@ -142,6 +143,8 @@ def place_start_labels(items, lane_y, side, color, fontsize=6.8):
     occupied = []
     for item in items:
         x = item['x']
+        if args.dense_labels and len(item['name']) > 42:
+            item = dict(item, name=item['name'][:30]+'…'+item['name'][-10:])
         # Approximate label width in data units; keep the anchor exactly at start.
         half_width = max(span * .012, span * len(item['name']) * .0018)
         interval = (max(0, x-half_width), min(span, x+half_width))
@@ -153,12 +156,12 @@ def place_start_labels(items, lane_y, side, color, fontsize=6.8):
         if side == 'above':
             label_y = lane_y + .38 + row*.20
             ax.vlines(x, lane_y, label_y-.02, color=color, linewidth=.6, zorder=4)
-            ax.text(x, label_y, item['name'], ha='center', va='bottom',
+            ax.text(x, label_y, item['name'], ha=('right' if args.dense_labels and x > span*.85 else 'left' if args.dense_labels and x < span*.1 else 'center'), va='bottom',
                     fontsize=fontsize, color=color)
         else:
             label_y = lane_y - .30 - row*.17
             ax.vlines(x, label_y+.03, lane_y, color=color, linewidth=.6, zorder=4)
-            ax.text(x, label_y, item['name'], ha='center', va='top',
+            ax.text(x, label_y, item['name'], ha=('right' if args.dense_labels and x > span*.85 else 'left' if args.dense_labels and x < span*.1 else 'center'), va='top',
                     fontsize=fontsize, color=color)
 
 compute_labels = kernel_labels(compute, 'compute_us')
@@ -179,11 +182,20 @@ for i, r in enumerate(comm):
     else:
         text_x = mid - 1 if i == 0 else span - .3
         align = 'center' if i == 0 else 'right'
-    ax.annotate(label, xy=(mid, -1.60), xytext=(text_x, -1.85),
-                ha=align, va='top', fontsize=9,
-                color=comm_color, arrowprops={'arrowstyle':'-', 'color':comm_color})
+    text_y = -1.85
+    if args.dense_labels:
+        columns = min(6, len(comm))
+        text_x = span * ((i % columns) + .5) / columns
+        text_y -= (i // columns) * .85
+        align = 'center'
+        label = f'C{i+1:02d} '+label
+        ax.text(mid, -1.8, f'C{i+1:02d}', ha='center', va='center',
+                fontsize=6, color='#991b1b')
+    ax.annotate(label, xy=(mid, -1.60), xytext=(text_x, text_y),
+                ha=align, va='top', fontsize=8 if args.dense_labels else 9,
+                color=comm_color, arrowprops=None if args.dense_labels else {'arrowstyle':'-', 'color':comm_color})
 ax.set_xlim(0, span)
-ax.set_ylim(-3.0, 3.0)
+ax.set_ylim((-2.2 - .85*((len(comm)+5)//6), 4.0) if args.dense_labels else (-3.0, 3.0))
 ax.set_yticks([1, 0, -1.8], ['Compute demand', 'HBM / memory demand', 'Communication ops'])
 ax.tick_params(axis='y', length=0, labelsize=12, pad=12)
 ax.set_xlabel('Time since layer input (us)', fontsize=12, labelpad=8)
@@ -208,6 +220,8 @@ for group, color in palette.items():
     else:
         member_names = ', '.join(field_names)
     label = f'{group}: {member_names} (compute {elapsed:.3f} us)'
+    if args.dense_labels:
+        label = f'{group} (compute {elapsed:.3f} us)'
     handles.append(Patch(color=color, label=label))
 handles.append(Patch(facecolor='white', edgecolor='#0f172a', label='Upper bar = compute_us'))
 handles.append(Patch(color='#e3a125', label='HBM demand (hbm_us)'))
