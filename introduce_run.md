@@ -9,9 +9,11 @@ RoofLang 在本地估算大模型推理的延迟、吞吐量和显存占用。�
 | 单次仿真 | 估算生成下一个 token 的耗时 | [run_kimik3.sh](run_kimik3.sh) |
 | 本地配置搜索 | 用同一批请求比较多种现有配置 | [run_kimik3_pareto.sh](run_kimik3_pareto.sh) |
 | 原有通用 Agent | 调整计算和数据在各卡上的分布，只修改模型的 `optimization.py` 和实验代码 | [run_kimik3_agent_original.sh](run_kimik3_agent_original.sh) |
-| Kimi-K3 专用 Agent | 调整注意力计算的切分方式和卡间通信 | [run_kimik3_agent.sh](run_kimik3_agent.sh) |
+| Kimi-K3 专用 Agent | 调整注意力计算的切分方式和卡间通信，比较计算与通信理想重叠时的吞吐量 | [run_kimik3_agent.sh](run_kimik3_agent.sh) |
 | 新架构 Agent | 重新划分 GPU 组，尝试让多批请求交错执行 | [run_kimik3_agent_arch.sh](run_kimik3_agent_arch.sh) |
-| 分阶段 Hybrid Agent | 依赖 04B 冻结源码和验收数据，当前分支无法直接启动 | [独立启动脚本](agents/kimi_k3_hybrid_search/run-agent.sh) |
+| 分阶段 Hybrid Agent | 搜索混合并行配置，也可修改实现。分别按输出完成和状态更新完成的时间比较吞吐量 | [独立启动脚本](agents/kimi_k3_hybrid_search/run-agent.sh) |
+
+分阶段任务目前无法直接启动。当前分支的源码与 04B 冻结版不匹配，也缺少配套验收数据。
 
 `rooflang` 分支已有单次仿真、本地搜索和通用 Agent。`lmk_dev` 新增了表中最后三个任务和 Kimi-K3 快捷脚本。三个 `run_kimik3_agent*.sh` 都依赖仓库里没有的旧结果，首次运行请用下文的命令指定自己的结果目录。
 
@@ -55,12 +57,12 @@ Agent 用 `$BASE/raw_results.jsonl` 做对照，单次仿真的 JSON 文件不�
 
 默认镜像用 Codex 执行任务，没有安装 Claude Code。Codex 会调用外部模型服务，可能发送项目代码并产生费用。启动脚本也会复制 Git 忽略的文件，请在不含敏感文件的仓库里运行。
 
-你可以用 `TASK` 选择一个任务，用 `--agent-model 模型名` 指定 Codex 使用的模型。首次运行 Kimi-K3 专用任务时，可以先用 `WORKERS=1` 降低仿真并发。
+切换任务时，只需替换 `TASK` 的值。你可以用 `--agent-model 模型名` 指定 Codex 使用的模型。首次运行 Kimi-K3 专用任务时，可以先用 `WORKERS=1` 降低仿真并发。
 
 ```bash
-# 原有通用 Agent 用 TASK=find_pareto_frontier
-# 新架构 Agent 用 TASK=find_new_arch
-TASK=kimi_k3_search  # Kimi-K3 专用 Agent
+# TASK=find_pareto_frontier  # 原有通用 Agent
+# TASK=find_new_arch         # 新架构 Agent
+TASK=kimi_k3_search          # Kimi-K3 专用 Agent
 WORKERS=1 bash "agents/$TASK/run-agent.sh" \
   --agent codex --model kimi_k3 --preset gb300 \
   --results "${BASE:?请先生成或指定基线目录}" \
